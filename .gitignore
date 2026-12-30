@@ -1,0 +1,20 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and builds (adjust to the chosen stack)
+node_modules/
+.venv/
+dist/
+build/
+
+# Local caches
+__pycache__/
+*.pyc
+.cache/
