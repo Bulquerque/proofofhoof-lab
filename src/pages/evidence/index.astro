@@ -1,0 +1,121 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CLAIMS, CLAIM_TYPES, CLAIM_CONFIDENCE } from '../../data/claims';
+
+const byType = (t: string) => CLAIMS.filter((c) => c.type === t);
+const typeBlurb: Record<string, string> = {
+  Empirical: 'Claims about what exists, happens or has been measured. Assessed by data, documents and field evidence. Historical 2010s snapshots are treated as snapshots, not current data.',
+  Normative: 'Claims about what should be done or valued. Assessed by argument, consistency, consequences and engagement with the strongest objections.',
+  Theological: 'Claims about God, revelation and religious meaning. Assessed within a tradition’s texts and practices, and scrutinised for their consequences. Not empirical findings.',
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Claim ledger — Cow Protection Inquiry',
+  numberOfItems: CLAIMS.length,
+  itemListElement: CLAIMS.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: `${c.id}: ${c.statement}`,
+    url: new URL(`/evidence/#${c.id}`, Astro.site ?? 'http://localhost:4321').href,
+  })),
+};
+---
+
+<Base
+  title="Claim ledger: empirical, normative and theological claims labelled"
+  description="Twelve core claims of the Cow Protection Inquiry, each labelled empirical, normative or theological, with confidence, evidence, counterpoint, sources and the page where it is argued."
+  markdownPath="/evidence.md"
+  active="/evidence/"
+  jsonLd={jsonLd}
+>
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><span aria-current="page">Evidence</span>
+      </nav>
+      <p class="eyebrow">The claim ledger</p>
+      <h1>What is actually established — and how we know.</h1>
+      <p class="lede">
+        Every core claim is labelled <strong>Empirical</strong>, <strong>Normative</strong> or
+        <strong>Theological</strong>, with confidence, evidence, a counterpoint and sources. Confidence is this
+        platform’s reading of the cited evidence, not a formal systematic review.
+      </p>
+      <div class="meta">
+        <span>{CLAIMS.length} claims</span>
+        {CLAIM_TYPES.map((t) => <span>{t}: {byType(t).length}</span>)}
+        <span>✦
+          {CLAIM_CONFIDENCE.map((c) => `${c}: ${CLAIMS.filter((x) => x.confidence === c).length}`).join(' · ')}
+        </span>
+        <span>Markdown twin: <a href="/evidence.md">/evidence.md</a></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="border-top:0;padding-bottom:26px">
+    <div class="wrap">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>ID</th><th>Type</th><th>Confidence</th><th>Claim</th><th>Page</th></tr></thead>
+          <tbody>
+            {CLAIMS.map((c) => (
+              <tr>
+                <td class="mono"><a href={`#${c.id}`}><strong>{c.id}</strong></a></td>
+                <td><span class={`chip ${c.type.toLowerCase()}`}>{c.type}</span></td>
+                <td>{c.confidence}</td>
+                <td>{c.statement}</td>
+                <td><a href={c.page}>Open ↗</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:10px">
+        Machine-readable: <a href="/api/claims.json">/api/claims.json</a>. This page is the citable public record for
+        claim IDs such as <span class="mono">C-009</span>. If you think a label or confidence is wrong, use the
+        <a href="/challenges/Q-007/">red-team challenge</a>.
+      </p>
+    </div>
+  </section>
+
+  {CLAIM_TYPES.map((t) => (
+    <section class="section" id={t.toLowerCase()}>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">{t} claims · {byType(t).length}</p>
+          <h2>{t}.</h2>
+          <p>{typeBlurb[t]}</p>
+        </div>
+        <div class="grid" style="gap:16px">
+          {byType(t).map((c) => (
+            <article class="claim" id={c.id}>
+              <div class="claim-head">
+                <span class="claim-id">{c.id}</span>
+                <span class={`chip ${c.type.toLowerCase()}`}>{c.type}</span>
+                <span class="chip">Confidence: {c.confidence}</span>
+              </div>
+              <h3>{c.statement}</h3>
+              <dl>
+                <dt>Evidence</dt>
+                <dd>{c.evidence}</dd>
+                <dt>Counterpoint</dt>
+                <dd>{c.counterpoint}</dd>
+                <dt>Sources</dt>
+                <dd>
+                  {c.sources.map((s, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      <a href={`/sources/#${s}`}>{s}</a>
+                    </>
+                  ))}
+                </dd>
+                <dt>Discussed at</dt>
+                <dd><a href={c.page}>{c.page}</a></dd>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>

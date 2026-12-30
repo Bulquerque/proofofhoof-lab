@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import { FRONTIER } from '../../data/frontier';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Frontier questions — Cow Protection Inquiry',
+  numberOfItems: FRONTIER.length,
+  itemListElement: FRONTIER.map((f, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: f.title,
+    url: new URL(`/frontier/#${f.id}`, Astro.site ?? 'http://localhost:4321').href,
+  })),
+};
+---
+
+<Base
+  title="Open frontier questions: what the inquiry does not yet know"
+  description="Seven open research questions on cow care: goshala counts, true lifetime cost, replicability of anticipatory communities, testability of cultural renewal, caste and inclusion, verification protocols and end-of-life care."
+  markdownPath="/frontier.md"
+  active="/frontier/"
+  jsonLd={jsonLd}
+>
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><span aria-current="page">Frontier</span>
+      </nav>
+      <p class="eyebrow">Open frontier</p>
+      <h1>What nobody here knows yet.</h1>
+      <p class="lede">
+        Known unknowns that would move the inquiry. For each: why it is open, and what evidence or work would move it.
+        These are invitations, not rhetorical questions.
+      </p>
+      <div class="meta">
+        <span>{FRONTIER.length} open questions</span>
+        <span>Markdown twin: <a href="/frontier.md">/frontier.md</a></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="border-top:0">
+    <div class="wrap">
+      <div class="grid" style="gap:16px">
+        {FRONTIER.map((f) => (
+          <article class="claim" id={f.id}>
+            <div class="claim-head">
+              <span class="claim-id">{f.id}</span>
+              <span class="chip">Open question</span>
+            </div>
+            <h3>{f.title}</h3>
+            <p style="margin:0 0 12px;font-size:16px"><strong>{f.question}</strong></p>
+            <dl>
+              <dt>Why open</dt>
+              <dd>{f.whyOpen}</dd>
+              <dt>What would move it</dt>
+              <dd>{f.whatWouldMoveIt}</dd>
+              <dt>Related</dt>
+              <dd>{f.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>)}</dd>
+            </dl>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card static" style="padding:26px 30px">
+        <p class="eyebrow">From question to work</p>
+        <h2 style="margin:0 0 10px;font-size:28px">Turn a frontier question into a challenge.</h2>
+        <p style="margin:0 0 12px;color:var(--ink-soft);max-width:820px">
+          F-001 → <a href="/challenges/Q-004/">Q-004 Reconcile conflicting numbers</a> · F-002 → <a href="/challenges/Q-003/">Q-003 Model lifetime cost</a> ·
+          F-003 → <a href="/challenges/Q-006/">Q-006 Design an anticipatory community</a> · F-004 → <a href="/challenges/Q-002/">Q-002 Argue both sides</a> ·
+          F-005 → <a href="/challenges/Q-005/">Q-005 Synthesise a place</a> · F-006/F-007 → <a href="/challenges/Q-003/">modelling</a> and <a href="/challenges/Q-007/">red-team</a>.
+        </p>
+        <p class="small muted" style="margin:0">Machine-readable: <a href="/api/frontier.json">/api/frontier.json</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

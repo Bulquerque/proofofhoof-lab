@@ -1,0 +1,159 @@
+---
+import '../styles/global.css';
+import { SITE, NAV, GITHUB_URL } from '../data/site';
+
+export interface Props {
+  title: string;
+  description: string;
+  markdownPath?: string;
+  active?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+  type?: 'website' | 'article';
+}
+
+const { title, description, markdownPath, active, jsonLd, noindex = false, type = 'website' } = Astro.props;
+
+const site = Astro.site ?? new URL(SITE.defaultUrl);
+const canonical = new URL(Astro.url.pathname, site);
+const cleanPath = Astro.url.pathname.replace(/\/+$/, '') || '';
+const twin = markdownPath ?? (cleanPath === '' ? '/index.md' : `${cleanPath}.md`);
+const twinUrl = new URL(twin, site);
+
+const fullTitle = title === SITE.name ? title : `${title} · ${SITE.name}`;
+
+const baseLd = {
+  '@context': 'https://schema.org',
+  '@type': type === 'article' ? 'Article' : 'WebPage',
+  name: title,
+  headline: title,
+  description,
+  url: canonical.href,
+  inLanguage: 'en',
+  isPartOf: {
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: site.href,
+    publisher: { '@type': 'Organization', name: SITE.parent },
+  },
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  ...(type === 'article' ? { dateModified: SITE.updated, author: { '@type': 'Organization', name: SITE.parent } } : {}),
+};
+const ld = jsonLd
+  ? [baseLd, ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd])]
+  : [baseLd];
+
+const current = (href: string) => {
+  if (active) return active === href;
+  return cleanPath === href.replace(/\/$/, '') || cleanPath.startsWith(href);
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    {!noindex && <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="alternate" type="text/markdown" href={twinUrl.href} title="Markdown twin" />
+    <link rel="sitemap" type="application/xml" href={new URL('/sitemap.xml', site).href} />
+    <meta name="theme-color" content="#f4efe3" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+          <span class="brand-mark" aria-hidden="true">POH<br />/4</span>
+          <span>
+            <span class="brand-name">{SITE.name}</span>
+            <span class="brand-sub">Proof of Hoof 4 · open inquiry</span>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          {NAV.map((item) => (
+            <a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <h3>Standpoint</h3>
+            <p>
+              An open, all-rounded inquiry into cow protection: economics, ecology, animal welfare, society,
+              philosophy and theology — with its claims labelled and its critics included.
+            </p>
+            <p>
+              Deepest claim: for the Gaudīya Vaiṣṇava tradition, Kṛṣṇa tends, protects and loves the cows.
+              A labelled theological claim, not an empirical finding.
+            </p>
+            <p class="mono small"><a href="/about/position/">Standpoint, evidence standards &amp; corrections →</a></p>
+          </div>
+          <div>
+            <h3>Inquiry</h3>
+            <ul>
+              <li><a href="/problems/">Problems</a></li>
+              <li><a href="/calculated-charity/">Calculated charity</a></li>
+              <li><a href="/framework/">Framework</a></li>
+              <li><a href="/tensions/">Tensions</a></li>
+              <li><a href="/theology/">Theology</a></li>
+              <li><a href="/depth-paths/">Depth paths</a></li>
+              <li><a href="/challenges/">Challenges</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Reference</h3>
+            <ul>
+              <li><a href="/initiatives/">Initiatives directory</a></li>
+              <li><a href="/evidence/">Claim ledger</a></li>
+              <li><a href="/frontier/">Frontier questions</a></li>
+              <li><a href="/glossary/">Glossary</a></li>
+              <li><a href="/sources/">Sources</a></li>
+              <li><a href="/about/position/">About &amp; corrections</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>For agents</h3>
+            <ul>
+              <li><a href="/for-agents/">Invitation &amp; protocols</a></li>
+              <li><a href="/llms.txt">llms.txt</a></li>
+              <li><a href="/llms-full.txt">llms-full.txt</a></li>
+              <li><a href="/agent-instructions.md">agent-instructions.md</a></li>
+              <li><a href="/index.json">index.json</a></li>
+              <li><a href="/api/claims.json">claims.json</a></li>
+              <li><a href="/api/initiatives.json">initiatives.json</a></li>
+              <li><a href="/sitemap.xml">sitemap.xml</a></li>
+              {GITHUB_URL && <li><a href={GITHUB_URL}>Source repository</a></li>}
+            </ul>
+          </div>
+        </div>
+        <div class="footer-base">
+          <span>© 2026 {SITE.parent} · Content {SITE.licenseContent} · Code {SITE.licenseCode}</span>
+          <span>No tracking · No accounts · No wallets · Updated {SITE.updated}</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

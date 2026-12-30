@@ -1,0 +1,116 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getInitiatives, entryPath, markdownTwinFor, prettyDate } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const items = await getInitiatives();
+  return items.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const all = await getInitiatives();
+const others = all.filter((i) => i.id !== entry.id);
+const path = entryPath('initiatives', entry.id);
+const kindLabel: Record<string, string> = {
+  care: 'Care / rescue',
+  farm: 'Farm / oxen',
+  community: 'Community',
+  network: 'Network',
+  technology: 'Technology',
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: entry.data.name,
+  description: entry.data.philosophy,
+  url: entry.data.website ?? new URL(path, Astro.site ?? 'http://localhost:4321').href,
+  foundingDate: entry.data.founded,
+  address: { '@type': 'PostalAddress', addressLocality: entry.data.location, addressCountry: entry.data.country },
+  sameAs: entry.data.website ? [entry.data.website] : undefined,
+};
+---
+
+<Base
+  title={`${entry.data.name} — initiatives directory`}
+  description={`${entry.data.name}: ${entry.data.location}. ${entry.data.philosophy}`}
+  markdownPath={markdownTwinFor(path)}
+  active="/initiatives/"
+  jsonLd={jsonLd}
+  type="article"
+>
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><a href="/initiatives/">Initiatives</a><span>/</span><span aria-current="page">{entry.data.name}</span>
+      </nav>
+      <p class="eyebrow">{kindLabel[entry.data.kind] ?? entry.data.kind} · {entry.data.country}</p>
+      <h1>{entry.data.name}</h1>
+      <p class="lede">{entry.data.philosophy}</p>
+      <div class="meta">
+        <span class="chip">Not independently verified</span>
+        {entry.data.website && <a class="chip" href={entry.data.website} rel="noopener noreferrer">Official website ↗</a>}
+        <span>Markdown twin: <a href={markdownTwinFor(path)}>{markdownTwinFor(path)}</a></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap content-layout">
+    <div>
+      <div class="callout warn" style="margin-top:0">
+        <h3>Provenance note</h3>
+        <p>{entry.data.statusNote}</p>
+      </div>
+
+      <h2 style="margin:30px 0 12px;font-size:28px">The same fields, for every initiative</h2>
+      <div class="field-grid">
+        <div class="field"><h3>Location</h3><p>{entry.data.location} ({entry.data.country})</p></div>
+        <div class="field"><h3>Founded / started</h3><p>{entry.data.founded ?? 'Not verified in this compilation'}</p></div>
+        <div class="field"><h3>Tradition / basis</h3><p>{entry.data.tradition}</p></div>
+        <div class="field"><h3>Kind</h3><p>{kindLabel[entry.data.kind] ?? entry.data.kind}</p></div>
+        <div class="field"><h3>Funding model</h3><p>{entry.data.funding}</p></div>
+        <div class="field"><h3>Lifelong-protection policy</h3><p>{entry.data.lifelong}</p></div>
+        <div class="field"><h3>Verifiability</h3><p>{entry.data.verifiability}</p></div>
+        <div class="field"><h3>How to contribute</h3><p>{entry.data.contribute}</p></div>
+        <div class="field" style="grid-column:1/-1"><h3>Cultural role</h3><p>{entry.data.culturalRole}</p></div>
+        <div class="field" style="grid-column:1/-1"><h3>Status note</h3><p>{entry.data.statusNote}</p></div>
+      </div>
+
+      <article class="prose" style="margin-top:34px">
+        <Content />
+      </article>
+
+      <div class="endnote">
+        <p><strong>Sources for this entry:</strong></p>
+        <ul>
+          {entry.data.sources.map((s) => <li>{s}</li>)}
+        </ul>
+        <p style="margin-top:10px">Compiled/updated {prettyDate(entry.data.updated)}. See <a href="/initiatives/">all initiatives</a> or the <a href="/challenges/Q-001/">field-mapping challenge</a>.</p>
+      </div>
+    </div>
+
+    <aside class="aside" aria-label="Directory context">
+      <div class="aside-box">
+        <h3>Compare with</h3>
+        <ul>
+          {others.map((o) => <li><a href={entryPath('initiatives', o.id)}>{o.data.name}</a></li>)}
+        </ul>
+      </div>
+      <div class="aside-box">
+        <h3>Donate or visit?</h3>
+        <p>
+          Contact the initiative directly. This site does not collect donations, has no referral or financial
+          relationship, and cannot verify current conditions.
+        </p>
+        {entry.data.website && <p><a href={entry.data.website} rel="noopener noreferrer">Official website ↗</a></p>}
+      </div>
+      <div class="aside-box">
+        <h3>For agents</h3>
+        <p>Structured directory: <a href="/api/initiatives.json">/api/initiatives.json</a></p>
+        <p><a href="/for-agents/">Invitation &amp; challenges →</a></p>
+      </div>
+    </aside>
+  </div>
+</Base>

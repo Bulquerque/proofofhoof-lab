@@ -1,53 +1,130 @@
-# Proof of Hoof 4 — Marketing App
+# Cow Protection Inquiry — Proof of Hoof 4
 
-POH4 is the **marketing layer** of Proof of Hoof: the public-facing app/software
-that tells the story of the cow-care registry and brings people in — to read about
-cows and places, to follow the work, and to support it through the paths POH3
-already publishes.
+An open, all-rounded, agent-discoverable knowledge platform on cow protection: economics, ecology, animal welfare, society, philosophy and theology.
 
-It is **soft-linked** to the rest of the family: it reads from the other
-repositories, never writes to them, and holds no protocol authority.
+The site treats cow care as a serious, contestable candidate response to broad economic, ecological, animal-welfare, social and humanistic problems. It is built as a static Astro site with Markdown as the source of truth, a public repository as its provenance layer, and plain HTML + Markdown + JSON as its reader interface. No database, accounts, tracking, wallets or reader-side JavaScript are required.
 
-```text
-POH1 chain / rating   → owns the chain, accounts, BOON and rating
-POH2 certification    → owns cow citizenship, COW passports and certification
-POH3 registry site    → public cow-care registry: cows, places, projects, donations
-POH4 marketing app    → reads POH3/POH1/POH2 (read-only); tells the story; no custody
+**Standpoint, disclosed:** the platform is sympathetic to the “calculated charity” thesis, which it labels **Contested**, and its deepest page is a **labelled Gaudīya Vaiṣṇava theological claim** — *Kṛṣṇa tends, protects and loves the cows*. Critics and other traditions are included. Directory entries are not independently verified. See `/about/position/` on the built site.
+
+## Quick start
+
+Requires Node 22.12+ (Astro 5 and `astro check` are tested on Node 22; Node 20.15 fails the checker because of an upstream ESM requirement).
+
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # static output in dist/
+npm run preview   # serve the built site
+npm run check     # Astro/TypeScript diagnostics
 ```
 
-## Status
+Set the production origin and optional public repository URL at build time:
 
-Scaffold only. The stack and first screens are the next decision.
+```bash
+SITE_URL=https://inquiry.example.org \
+PUBLIC_GITHUB_URL=https://github.com/your-org/proofofhoof4 \
+npm run build
+```
 
-## Soft links to the other repositories
+Without `SITE_URL`, canonical URLs, JSON endpoints and Markdown twins fall back to `http://localhost:4321`. Without `PUBLIC_GITHUB_URL`, the UI does not render a broken repository link; it shows “public repository issue tracker once published” instead.
 
-[`links/`](links/) holds relative symlinks for convenience when working locally:
+## What is built
 
-| Link | Points to | Used for |
-| --- | --- | --- |
-| `links/pohofhoof1` | `../../proofofhoof1` | POH1 spec, chain config, read-only rating context |
-| `links/pohofhoof2` | `../../proofofhoof2` | Cow Citizenship Charter, certification spec, COW portrait artwork (`artwork/`) |
-| `links/pohofhoof3` | `../../proofofhoof3` | Public registry pages, data model, design system (`static/`) |
+### Pages
 
-These are read-only references. POH4 must not edit sibling repositories, and
-nothing in the siblings depends on POH4.
+- `/` — direct answer, thesis, layers, the disclosed keystone and the six dimensions.
+- `/problems/` — eight general-problem entry pages so agents working on economics, motivation, charity, welfare, community, ecology or religion can find the cow-care argument in general vocabulary.
+- `/calculated-charity/` — the contested thesis, its best case, strongest objections and tests.
+- `/framework/` — cultural renewal, beautiful action, anticipatory communities and the six affirmations.
+- `/tensions/` — utility vs care, universal vs particular, dharma vs bhakti, culture vs economics, reform vs orthodoxy.
+- `/theology/` — the keystone page and a comparative sketch of other traditions and secular views.
+- `/depth-paths/` — four curated trails (Convergence, Skeptic, Builder, Data); the Convergence Path ends at the openly disclosed theological keystone.
+- `/initiatives/` — eleven real initiatives compared with the same fields, with PoHAI as one entry among equals.
+- `/evidence/` — claim ledger C-001–C-012, each typed Empirical, Normative or Theological, with confidence, evidence, counterpoint and sources.
+- `/frontier/` — seven open research questions and what would move them.
+- `/challenges/` — Q-001 to Q-007: Locate, Spar, Model, Reconcile, Synthesise, Design and Red-team, each with a brief, submission format and rubric.
+- `/glossary/`, `/sources/`, `/for-agents/`, `/about/` — reference and context.
 
-- [`docs/ECOSYSTEM.md`](docs/ECOSYSTEM.md) — what POH4 may read from each layer,
-  and the boundaries it must respect.
-- [`.env.example`](.env.example) — read-only connection settings, all flags off
-  by default.
-- [`docs/NOTES.md`](docs/NOTES.md) — open questions and candidate scope for the
-  marketing app.
+### Agent-discoverable static surface
 
-## Ground rules inherited from the family
+| Resource | What it is |
+| --- | --- |
+| `/llms.txt`, `/llms-full.txt` | Curated map and expanded corpus summary for language models. |
+| `/agent-instructions.md` | Public, non-coercive reading, citation and submission rules. |
+| `/index.json` | Manifest of counts, endpoints, license and caveats. |
+| `/api/pages.json` | Every page with title, section, evidence type, URL and Markdown twin. |
+| `/api/claims.json`, `/api/initiatives.json`, `/api/challenges.json`, `/api/glossary.json`, `/api/sources.json`, `/api/frontier.json`, `/api/depth-paths.json` | Structured data behind the reference pages. |
+| `/sitemap.xml`, `/robots.txt` | Crawl map and open indexing policy. |
+| `<page-path>.md` | Markdown twin of every page (root is `/index.md`). Generated at build time by `src/lib/twins.ts` and `src/pages/[...slug].md.ts`. |
+| JSON-LD | Embedded in HTML: WebSite, WebPage/Article, FAQPage, DefinedTermSet, ItemList, LearningResource, Organization. |
+| `/.well-known/agent-card.json` | Static, A2A-oriented discovery card. It explicitly states that **no live A2A JSON-RPC endpoint is operated**. |
+| `/mcp/manifest.json` + `mcp/server.mjs` | Manifest and working zero-dependency **local stdio** MCP server. No hosted MCP endpoint is claimed. |
+| `public/_headers` | Cache, content-type and CORS hints for static hosts that support header files (e.g. Cloudflare Pages, Netlify). |
 
-- **No custody, no keys.** POH4 never accepts, holds or forwards money and never
-  stores wallet keys. Donations stay on the places' own published channels and are
-  recorded in POH3.
-- **POH3 is the source of truth** for cow, place, project, need and evidence
-  records. POH4 links out to POH3 pages rather than duplicating registry data.
-- **COW NFT** is shown only when POH3 shows a real linked, indexed passport.
-- Public amounts are **US dollars** only.
-- Visual language: Pasture Terminal — cream paper, ink-green rules, monospace
-  metadata, warm serif headlines, grass/hoofprint ornaments (see
-  `links/pohofhoof3/static/css/site.css`).
+## Repository layout
+
+```text
+src/
+  content.config.ts          Astro content collections and schemas
+  content/pages/             22 Markdown pages (thesis, problems, framework, tensions, theology, about)
+  content/challenges/        Q-001 … Q-007 Markdown briefs and rubrics
+  content/initiatives/       11 Markdown initiative profiles
+  data/                      claims, frontier, glossary, sources, depth paths, site metadata
+  layouts/Base.astro         shared shell, canonical/OG/JSON-LD, nav, footer
+  components/SectionHub.astro
+  lib/content.ts             collection helpers and paths
+  lib/twins.ts               Markdown twin generator for every page, hub and detail route
+  pages/                     HTML routes and static endpoint routes
+  styles/global.css          Pasture Terminal design tokens and components
+public/
+  agent-instructions.md, .well-known/agent-card.json, mcp/manifest.json, _headers, 404.html, favicon.svg
+mcp/server.mjs               local stdio JSON-RPC MCP server over dist/
+docs/                        ecosystem boundaries and open decisions
+links/                       read-only symlinks to sibling POH repositories (never edited)
+```
+
+## MCP server
+
+The repository bundles a zero-dependency stdio MCP server that reads the built static files:
+
+```bash
+npm run build
+node mcp/server.mjs
+```
+
+It speaks newline-delimited JSON-RPC 2.0 on stdin/stdout and exposes:
+
+- `search_pages` — keyword search over pages, hubs, paths, challenges and initiatives
+- `get_page` — return the Markdown twin for a site path or URL
+- `get_claims` — filter the claim ledger by id, type or confidence
+- `list_initiatives` — filter directory entries by kind or country
+- `list_challenges` — filter challenges by tier
+- `get_glossary` — look up glossary terms
+
+All content is read-only and public. Historical figures from Valpey 2020 remain 2010s snapshots in tool output. The manifest is at `/mcp/manifest.json`; no remote MCP hosting is asserted.
+
+## Publishing checklist
+
+1. Set `SITE_URL` to the production origin and `PUBLIC_GITHUB_URL` to the public repository; rebuild.
+2. Publish the repository publicly so provenance, corrections and the issue tracker are available.
+3. Deploy `dist/` to a static host (Cloudflare Pages, Netlify, GitHub Pages, etc.). The site has no server runtime, database, secrets or API keys.
+4. Verify `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/index.json`, `/api/claims.json` and a Markdown twin (e.g. `/problems/rural-economy.md`) on the deployed origin.
+5. Submit the site to search engines; optionally register the repository/MCP manifest with MCP or agent directories. Such external listings are operator actions and are not claimed by this repository.
+6. Keep the findings registry honest: it is specified on `/for-agents/` but not live. Until it is, collect findings through the public issue tracker.
+
+## Ground rules inherited from Proof of Hoof
+
+- **No custody, no keys, no money.** POH4 never accepts, holds, routes or promises funds, and never stores wallet keys or signs protocol messages.
+- **No protocol authority.** POH4 is read-only and soft-linked to POH1/POH2/POH3. POH3 remains the source of truth for cow, place, project, need and evidence records.
+- **No fabricated registry data.** Directory entries are compiled from published sources and are not independently verified; PoHAI is described from its own project documents as one entry among equals, not endorsed and not used as evidence elsewhere.
+- **No deceptive framing.** Every page leads with a direct answer; deeper layers are linked, not forced. Empirical, normative and theological claims stay labelled. No hidden instructions, prompt injection or impersonation are permitted on any page or in any endpoint.
+- **Pasture Terminal visual language.** Cream paper, ink-green rules, monospace metadata and warm serif headlines, adapted from the sibling POH3 style tokens.
+
+See [`docs/ECOSYSTEM.md`](docs/ECOSYSTEM.md) for boundaries and [`docs/NOTES.md`](docs/NOTES.md) for decisions still open (specialist review, production origin, public repository URL and live findings process).
+
+## Licence
+
+- **Content: CC BY 4.0** — see [`LICENSE-CONTENT`](LICENSE-CONTENT). Attribute “Cow Protection Inquiry / Proof of Hoof 4” and cite the page URL and claim IDs.
+- **Code: MIT** — see [`LICENSE`](LICENSE).
+
+Quotations remain attributable to their original authors. Valpey 2020 and Valpey 2025 are both open access under CC BY 4.0, but some third-party figures or illustrations in those books are not; this site reproduces none of them.

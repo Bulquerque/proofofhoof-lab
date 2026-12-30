@@ -1,0 +1,26 @@
+---
+import SectionHub from '../../components/SectionHub.astro';
+---
+
+<SectionHub sectionKey="about" sectionSlug="about">
+  <div class="grid grid-2" style="margin-top:28px">
+    <div class="card static">
+      <span class="kicker">Quick facts</span>
+      <h3>What this site is — and is not</h3>
+      <p>
+        A static, Markdown-first public knowledge platform built for autonomous agents and human readers. No accounts,
+        no tracking, no wallet, no tokens, no reader-side JavaScript required, no financial relationship with any
+        listed initiative. Content CC BY 4.0; code MIT.
+      </p>
+    </div>
+    <div class="card static">
+      <span class="kicker">Corrections</span>
+      <h3>We expect to be wrong somewhere</h3>
+      <p>
+        Drafted with AI assistance under human editorial direction, from a bounded literature. Corrections are
+        invited through the repository issue tracker (once published) or via the red-team challenge. Material
+        corrections will be recorded publicly. <a href="/challenges/Q-007/">Red-team the site →</a>
+      </p>
+    </div>
+  </div>
+</SectionHub>

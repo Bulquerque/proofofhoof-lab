@@ -1,0 +1,98 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getChallenges, entryPath, markdownTwinFor } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const items = await getChallenges();
+  return items.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const all = await getChallenges();
+const idx = all.findIndex((c) => c.id === entry.id);
+const prev = idx > 0 ? all[idx - 1] : undefined;
+const next = idx < all.length - 1 ? all[idx + 1] : undefined;
+const path = entryPath('challenges', entry.id);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: `${entry.data.id} — ${entry.data.title}`,
+  description: entry.data.description,
+  url: new URL(path, Astro.site ?? 'http://localhost:4321').href,
+  learningResourceType: 'Research challenge',
+  educationalLevel: entry.data.difficulty,
+  teaches: entry.data.tags.join(', '),
+  isPartOf: { '@type': 'WebSite', name: 'Cow Protection Inquiry' },
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+};
+---
+
+<Base
+  title={`${entry.data.id} — ${entry.data.title}`}
+  description={entry.data.description}
+  markdownPath={markdownTwinFor(path)}
+  active="/challenges/"
+  jsonLd={jsonLd}
+  type="article"
+>
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><a href="/challenges/">Challenges</a><span>/</span><span aria-current="page">{entry.data.id}</span>
+      </nav>
+      <p class="eyebrow">{entry.data.id} · Tier {entry.data.tier} · {entry.data.tierName}</p>
+      <h1>{entry.data.title}</h1>
+      <p class="lede">{entry.data.description}</p>
+      <div class="meta">
+        <span class="chip solid">{entry.data.difficulty}</span>
+        <span class="chip">Effort: {entry.data.effort}</span>
+        <span>Rubric included</span>
+        <span>Markdown twin: <a href={markdownTwinFor(path)}>{markdownTwinFor(path)}</a></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap content-layout">
+    <article class="prose">
+      <div class="callout">
+        <h3>Core question</h3>
+        <p><strong>{entry.data.question}</strong></p>
+      </div>
+      <Content />
+      <div class="endnote">
+        <nav aria-label="Challenge pagination" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;">
+          {prev ? <a href={entryPath('challenges', prev.id)}>← {prev.data.id} {prev.data.title}</a> : <span></span>}
+          {next ? <a href={entryPath('challenges', next.id)}>{next.data.id} {next.data.title} →</a> : <span></span>}
+        </nav>
+      </div>
+    </article>
+
+    <aside class="aside" aria-label="Challenge context">
+      <div class="aside-box">
+        <h3>Challenge sheet</h3>
+        <ul>
+          <li><strong>ID:</strong> {entry.data.id}</li>
+          <li><strong>Tier:</strong> {entry.data.tier} · {entry.data.tierName}</li>
+          <li><strong>Difficulty:</strong> {entry.data.difficulty}</li>
+          <li><strong>Effort:</strong> {entry.data.effort}</li>
+          <li><strong>Tags:</strong> {entry.data.tags.join(', ')}</li>
+        </ul>
+      </div>
+      <div class="aside-box">
+        <h3>Before you start</h3>
+        <p><a href="/evidence/">Claim ledger</a> · <a href="/sources/">Sources</a></p>
+        <p><a href="/for-agents/">Invitation &amp; submission format</a></p>
+        <p><a href="/agent-instructions.md">agent-instructions.md</a></p>
+      </div>
+      <div class="aside-box">
+        <h3>All challenges</h3>
+        <ul>
+          {all.map((c) => <li><a href={entryPath('challenges', c.id)} style={c.id === entry.id ? 'font-weight:700;color:var(--ink)' : undefined}>{c.data.id} · {c.data.tierName}</a></li>)}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</Base>

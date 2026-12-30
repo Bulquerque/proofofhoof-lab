@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+import { GLOSSARY } from '../../data/glossary';
+
+const categories = [...new Set(GLOSSARY.map((g) => g.category))];
+const pageHref: Record<string, string> = {
+  'animal-welfare': '/problems/animal-welfare/',
+  'moral-motivation': '/problems/moral-motivation/',
+  'charity-effectiveness': '/problems/charity-effectiveness/',
+  tensions: '/tensions/',
+  initiatives: '/initiatives/',
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  name: 'Glossary — Cow Protection Inquiry',
+  hasDefinedTerm: GLOSSARY.map((g) => ({
+    '@type': 'DefinedTerm',
+    name: g.term,
+    description: g.definition,
+    url: new URL(`/glossary/#${g.slug}`, Astro.site ?? 'http://localhost:4321').href,
+  })),
+};
+---
+
+<Base
+  title="Glossary: go-seva, ahiṃsā, yajña, beautiful action and other key terms"
+  description="A canonical glossary of the Cow Protection Inquiry: Sanskrit and English terms such as go-seva, go-rakṣā, ahiṃsā, bhakti, yama and niyama, beautiful action, the six affirmations, calculated charity and anticipatory community."
+  markdownPath="/glossary.md"
+  active="/glossary/"
+  jsonLd={jsonLd}
+>
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><span aria-current="page">Glossary</span>
+      </nav>
+      <p class="eyebrow">Reference</p>
+      <h1>Glossary of the inquiry.</h1>
+      <p class="lede">
+        Canonical terms with concise definitions, categories and cross-links — for readers, writers and retrieval
+        systems. Definitions follow usage on this site and, where indicated, Valpey’s two books.
+      </p>
+      <div class="meta">
+        <span>{GLOSSARY.length} terms</span>
+        {categories.map((c) => <span>{c}: {GLOSSARY.filter((g) => g.category === c).length}</span>)}
+        <span>Markdown twin: <a href="/glossary.md">/glossary.md</a></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap content-layout">
+    <div>
+      {GLOSSARY.map((g) => (
+        <article class="glossary-item" id={g.slug}>
+          <h3>{g.term} {g.transliteration && <span class="translit">— {g.transliteration}</span>}</h3>
+          <span class="chip">{g.category}</span>
+          <p>{g.definition}</p>
+          {g.seeAlso && g.seeAlso.length > 0 && (
+            <p class="see">
+              See also:{' '}
+              {g.seeAlso.map((s, i) => (
+                <>
+                  {i > 0 && ' · '}
+                  {GLOSSARY.some((x) => x.slug === s) ? <a href={`#${s}`}>{s.replace(/-/g, ' ')}</a> : <a href={pageHref[s] ?? `/${s}/`}>{s.replace(/-/g, ' ')}</a>}
+                </>
+              ))}
+              {g.source && <> · Source: <a href={`/sources/#${g.source}`}>{g.source}</a></>}
+            </p>
+          )}
+        </article>
+      ))}
+    </div>
+
+    <aside class="aside" aria-label="Glossary context">
+      <div class="aside-box">
+        <h3>Categories</h3>
+        <ul>
+          {categories.map((c) => (
+            <li>{c} <span class="muted">({GLOSSARY.filter((g) => g.category === c).length})</span></li>
+          ))}
+        </ul>
+      </div>
+      <div class="aside-box">
+        <h3>Diacritics</h3>
+        <p>Terms use standard Indic diacritics (e.g. ahiṃsā, go-seva, yajña). Plain-text variants are given where helpful.</p>
+      </div>
+      <div class="aside-box">
+        <h3>For agents</h3>
+        <p>Structured glossary: <a href="/api/glossary.json">/api/glossary.json</a></p>
+        <p><a href="/agent-instructions.md">agent-instructions.md</a></p>
+      </div>
+    </aside>
+  </div>
+</Base>

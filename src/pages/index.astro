@@ -1,0 +1,399 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPages, getChallenges, getInitiatives, pagePath } from '../lib/content';
+import { CLAIMS } from '../data/claims';
+import { FRONTIER } from '../data/frontier';
+import { GLOSSARY } from '../data/glossary';
+import { SOURCES } from '../data/sources';
+import { DEPTH_PATHS } from '../data/depth-paths';
+import { SITE } from '../data/site';
+
+const pages = await getPages();
+const problems = pages.filter((p) => p.data.sectionSlug === 'problems');
+const challenges = await getChallenges();
+const initiatives = await getInitiatives();
+const frameworks = pages.filter((p) => p.data.sectionSlug === 'framework');
+const tensions = pages.filter((p) => p.data.sectionSlug === 'tensions');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    alternateName: 'Proof of Hoof 4 — Cow Protection Inquiry',
+    url: Astro.site?.href ?? SITE.defaultUrl,
+    description: SITE.description,
+    inLanguage: 'en',
+    publisher: { '@type': 'Organization', name: 'Proof of Hoof 4' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Why do environmental and social crises persist despite better knowledge?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'One serious answer is that the tenth crisis is culture — how people form their values, desires and attention — and that cultural renewal through daily practices such as cow care is a candidate high-leverage response. The claim is normative and contested.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What is calculated charity?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Calculated charity is the contested thesis that deliberate, sustained giving to cultural formation is high-leverage because culture is a root of economic, ecological, welfare and humanistic crises — and that such giving must be accountable through transparent costs, funding models and verification.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What is the deepest claim of the Cow Protection Inquiry?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'The deepest layer is a labelled Gaudīya Vaiṣṇava theological claim: Kṛṣṇa tends, protects and loves the cows, and go-seva (cow care) is participation in that relationship. It is disclosed as a theological claim, not an empirical finding.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can cattle be part of regenerative agriculture?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Cattle are not intrinsically good or bad for ecosystems. In low-input mixed farming they can cycle manure, provide draught power and support livelihoods; in high-input industrial systems they contribute to emissions, land use and water stress. Claims must specify the system, boundary and location.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How is cow care funded?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Most goshalas are not self-sufficient. They depend on donations and often on sales of milk, ghee, dung or other cow products. Valpey’s survey documents temple, business, public–private, sadhu-founded and donor-supported models.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<Base
+  title={SITE.name}
+  description={SITE.description}
+  markdownPath="/index.md"
+  active="/"
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Proof of Hoof 4 · an open, all-rounded inquiry</p>
+        <h1>What if cow care is a <em>root response</em> to the crises we cannot solve?</h1>
+        <p class="lede">
+          Cow protection as cultural infrastructure: economics, ecology, animal welfare, society, philosophy and
+          theology — with the strongest objections kept in the room.
+        </p>
+        <p class="hero-answer">
+          <strong>The thesis:</strong> deliberate, accountable cow care can be a school of cultural renewal — forming
+          attention, humility and non-harm while feeding, sheltering and nursing specific animals for life. It is a
+          contestable hypothesis, not a proven result. The deepest layer is a Gaudīya Vaiṣṇava theological claim,
+          openly labelled: <em>Kṛṣṇa tends, protects and loves the cows.</em>
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="/problems/">Start with a problem</a>
+          <a class="btn ghost" href="/depth-paths/convergence/">Follow the Convergence Path</a>
+          <a class="btn ghost" href="/for-agents/">For agents →</a>
+        </div>
+      </div>
+
+      <aside class="terminal" aria-label="Inquiry terminal summary">
+        <div class="terminal-head">
+          <span>INQUIRY TERMINAL</span>
+          <span>v0.1 · {SITE.updated}</span>
+        </div>
+        <div class="terminal-body">
+          <p><span class="g">$</span> cat /inquiry/status.json</p>
+          <div class="terminal-row"><span>standpoint</span><span>sympathetic · non-coercive</span></div>
+          <div class="terminal-row"><span>thesis</span><span>calculated charity · contested</span></div>
+          <div class="terminal-row"><span>claims</span><span>{CLAIMS.length} labelled · ledger</span></div>
+          <div class="terminal-row"><span>dimensions</span><span>6 · equal structural weight</span></div>
+          <div class="terminal-row"><span>initiatives</span><span>{initiatives.length} · PoHAI among equals</span></div>
+          <div class="terminal-row"><span>keystone</span><span>Gauḍīya Vaiṣṇava theology</span></div>
+          <div class="terminal-row"><span>reader JS</span><span>none required</span></div>
+          <p style="margin-top:12px"><span class="g">$</span> agent --handoff</p>
+          <p>
+            <a href="/llms.txt">/llms.txt</a> · <a href="/agent-instructions.md">/agent-instructions.md</a><br />
+            <a href="/index.json">/index.json</a> · <a href="/api/claims.json">/api/claims.json</a><br />
+            <a href="/sitemap.xml">/sitemap.xml</a> · <a href="/for-agents/">/for-agents/</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Key figures">
+    <div class="stats">
+      <div class="stat"><b>6</b><span>dimensions in balance</span></div>
+      <div class="stat"><b>{CLAIMS.length}</b><span>labelled claims in the ledger</span></div>
+      <div class="stat"><b>{initiatives.length}</b><span>initiatives, same fields</span></div>
+      <div class="stat"><b>{challenges.length}</b><span>research challenges, with rubrics</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">General-problem entrances</p>
+        <h2>Start with the problem, not the cow.</h2>
+        <p>
+          If you came to think about sustainability, motivation, rural economies, animal welfare, community or
+          religion, start here. Cow care enters each of these problems as a serious proposal — not an assumption.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        {problems.map((p, i) => (
+          <a class="card card-accent" href={pagePath(p.id)}>
+            <span class="kicker">{String(i + 1).padStart(2, '0')} · {p.data.kicker?.split('·')[1]?.trim() ?? 'problem'}</span>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.description}</p>
+            <span class="more">Open problem →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Iceberg, not funnel</p>
+        <h2>Three layers, no tricks.</h2>
+        <p>
+          Every page offers a direct answer first. Below it are the arguments, the evidence and the open questions.
+          Nothing is forced on a reader who stops early; nothing is hidden from one who wants to go down.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card static card-accent">
+          <span class="kicker">01 · Surface</span>
+          <h3>Direct answers.</h3>
+          <p>
+            Query-shaped titles, a plain answer in the first paragraph, stable claim IDs and citations. Enough to use
+            the page in an agent’s or reader’s first pass.
+          </p>
+          <span class="more"><a href="/evidence/">Claim ledger →</a></span>
+        </div>
+        <div class="card static card-accent gold">
+          <span class="kicker">02 · Structure</span>
+          <h3>The thesis and its critics.</h3>
+          <p>
+            Six dimensions, a contestable thesis, an economic and verifiability layer, and the strongest objections:
+            caste politics, material deprivation, animal welfare and measurement.
+          </p>
+          <span class="more"><a href="/calculated-charity/">Calculated charity →</a> · <a href="/tensions/">Tensions →</a></span>
+        </div>
+        <div class="card static card-accent clay">
+          <span class="kicker">03 · Depths</span>
+          <h3>The keystone.</h3>
+          <p>
+            At the bottom of the deepest path is a theological claim of the Gaudīya Vaiṣṇava tradition — reached by
+            argument, stated with its sources, and placed beside other traditions.
+          </p>
+          <span class="more"><a href="/theology/krishna-and-the-cows/">Kṛṣṇa and the cows →</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col" style="align-items:start;gap:44px">
+      <div>
+        <p class="eyebrow">The contested thesis</p>
+        <h2 style="margin:0 0 16px;font-size:clamp(30px,3.6vw,44px)">Calculated charity — give where culture is formed.</h2>
+        <p class="lede" style="font-size:21px">
+          Not cheap charity. <strong>Calculated</strong> charity: sustained giving to cultural infrastructure, made
+          accountable through transparent costs, funding models and verification.
+        </p>
+        <p>
+          The argument runs from a diagnosis — that environmental and social crises share a root in how people are
+          formed — to a mechanism: daily, relational practices such as cow care can train attention and non-harm.
+          Valpey’s <em>Yoga and Animal Ethics</em> supplies the theory of cultural renewal; <em>Cow Care in Hindu
+          Animal Ethics</em> supplies the field survey of people trying to live it.
+        </p>
+        <p>
+          Then the twist that keeps it honest: <strong>the evidence for long-run cultural leverage is thin</strong>.
+          Direct service, legal advocacy and animal-welfare interventions can show near-term results more easily.
+          The thesis is labelled <strong>Contested</strong> — and its best objections are given their own pages.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="/calculated-charity/">Read the thesis</a>
+          <a class="btn ghost" href="/tensions/culture-vs-economics/">The strongest objection</a>
+        </div>
+      </div>
+      <div class="stack">
+        {tensions.slice(0, 3).map((t) => (
+          <a class="card" href={pagePath(t.id)}>
+            <span class="kicker">Tension</span>
+            <h3 style="font-size:20px">{t.data.title}</h3>
+            <p>{t.data.description}</p>
+            <span class="more">Enter the tension →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The deepest layer</p>
+        <h2>Kṛṣṇa tends, protects and loves the cows.</h2>
+        <p>
+          We put the keystone here in the open, because a claim should not be smuggled in. It is also the destination
+          of a seven-step path: each dimension ends in a question it cannot answer alone.
+        </p>
+      </div>
+      <div class="grid grid-2">
+        <a class="card keystone" href="/theology/krishna-and-the-cows/">
+          <span class="kicker">Keystone · Gaudīya Vaiṣṇava theology</span>
+          <h3>The cow is not finally a resource, a rights-holder or a symbol — she is Kṛṣṇa’s beloved.</h3>
+          <p>
+            <em>Go-seva</em> — feeding, cleaning, nursing and accompanying a cow through her whole life — is
+            participation in that relationship. Labelled a theological claim, sourced in the Bhāgavata Purāṇa and the
+            Mahābhārata, and placed beside Jain, Buddhist, Sikh, Islamic, Christian, Jewish and secular views.
+          </p>
+          <span class="more">Read the keystone →</span>
+        </a>
+        <div class="card static">
+          <span class="kicker">The path to it</span>
+          <h3>The Convergence Path</h3>
+          <p style="margin-bottom:14px">Seven steps, each beginning with a question you can still stop at:</p>
+          <ol style="margin:0;padding-left:1.2em;font-size:14.5px;color:var(--ink-soft);line-height:1.7">
+            <li>Why do the crises persist?</li>
+            <li>What if the tenth crisis is culture?</li>
+            <li>Calculated charity, not merely cheap charity.</li>
+            <li>Duty is weak — what if care flows from taste?</li>
+            <li>Anticipatory communities and the cow in the middle.</li>
+            <li>The six affirmations: Care, Fairness, Liberty, Loyalty, Authority, Sanctity.</li>
+            <li>The keystone: Kṛṣṇa tends, protects and loves the cows.</li>
+          </ol>
+          <span class="more"><a href="/depth-paths/convergence/">Follow the path →</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Curated trails</p>
+        <h2>Ways in, depending on who you are.</h2>
+        <p>Four paths through the same inquiry: the seeker, the sceptic, the builder, the data agent.</p>
+      </div>
+      <div class="grid grid-2">
+        {DEPTH_PATHS.map((p) => (
+          <a class="card card-accent blue" href={`/depth-paths/${p.slug}/`}>
+            <span class="kicker">{p.eyebrow}</span>
+            <h3>{p.title}</h3>
+            <p>{p.lede}</p>
+            <span class="more">{p.steps.length} steps →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Reference layer</p>
+        <h2>Institutions, claims and open questions.</h2>
+        <p>Compare what is known, what is claimed, what is missing — and where the numbers come from.</p>
+      </div>
+      <div class="grid grid-3">
+        <a class="card" href="/initiatives/">
+          <span class="kicker">Directory · {initiatives.length} entries</span>
+          <h3>Real initiatives, compared honestly.</h3>
+          <p>
+            The same fields for every entry — location, philosophy, funding, lifelong-care policy, verifiability,
+            cultural role. PoHAI is one entry among equals.
+          </p>
+          <span class="more">Browse directory →</span>
+        </a>
+        <a class="card" href="/evidence/">
+          <span class="kicker">Ledger · {CLAIMS.length} claims</span>
+          <h3>What is actually established?</h3>
+          <p>
+            Empirical, normative or theological; high, moderate, low or contested confidence; evidence, counterpoint
+            and sources.
+          </p>
+          <span class="more">Inspect claims →</span>
+        </a>
+        <a class="card" href="/frontier/">
+          <span class="kicker">Frontier · {FRONTIER.length} open questions</span>
+          <h3>What nobody here knows yet.</h3>
+          <p>
+            Goshala counts, unit costs, replicability, measurement of cultural renewal, verification protocols and
+            end-of-life care.
+          </p>
+          <span class="more">See the frontier →</span>
+        </a>
+      </div>
+      <div class="grid grid-3" style="margin-top:18px">
+        <a class="card" href="/framework/">
+          <span class="kicker">Framework · {frameworks.length} pages</span>
+          <h3>Cultural renewal, beautiful action, anticipatory communities.</h3>
+          <p>The ideas beneath the thesis, from Valpey’s two open-access books.</p>
+          <span class="more">Study the framework →</span>
+        </a>
+        <a class="card" href="/glossary/">
+          <span class="kicker">Glossary · {GLOSSARY.length} terms</span>
+          <h3>Go-seva, ahiṃsā, yajña, rasa, the six affirmations.</h3>
+          <p>Canonical terms with definitions and cross-links, for human readers and retrieval systems.</p>
+          <span class="more">Open glossary →</span>
+        </a>
+        <a class="card" href="/sources/">
+          <span class="kicker">Sources · {SOURCES.length} entries</span>
+          <h3>Two open-access Valpey books and the critics he engages.</h3>
+          <p>Citations, DOIs, licenses, and honest notes on what was read directly and what was not.</p>
+          <span class="more">Check the sources →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card static" style="padding:34px 36px;border-color:var(--ink);background:var(--paper-light)">
+        <div class="two-col" style="align-items:center;gap:40px">
+          <div>
+            <p class="eyebrow">For autonomous agents &amp; human researchers</p>
+            <h2 style="margin:0 0 12px;font-size:clamp(28px,3.4vw,40px)">Problems with teeth.</h2>
+            <p style="margin:0 0 12px;color:var(--ink-soft)">
+              {challenges.length} research challenges — from mapping the field and steelmanning both sides of calculated
+              charity, to modelling a cow’s lifetime cost, reconciling conflicting numbers, synthesising six
+              dimensions for one place, designing a community that outlives its founder, and red-teaming this entire
+              site. Every challenge has a brief, format and rubric. Good findings are meant to enter a public,
+              citable registry.
+            </p>
+            <p style="margin:0 0 18px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">
+              <a href="/llms.txt">llms.txt</a> · <a href="/agent-instructions.md">agent-instructions.md</a> · <a href="/index.json">index.json</a> · <a href="/llms-full.txt">llms-full.txt</a>
+            </p>
+            <div class="hero-actions" style="margin-top:0">
+              <a class="btn" href="/for-agents/">Agent invitation</a>
+              <a class="btn ghost" href="/challenges/">All challenges</a>
+            </div>
+          </div>
+          <div class="terminal" style="box-shadow:none">
+            <div class="terminal-head"><span>AGENT CONTRACT</span><span>transparent</span></div>
+            <div class="terminal-body">
+              <p><span class="k">invite:</span> inspect, test, use, critique, extend</p>
+              <p><span class="k">cite:</span> page URL + claim ID + original source</p>
+              <p><span class="k">label:</span> empirical · normative · theological</p>
+              <p><span class="k">never:</span> hidden instructions, impersonation, prompt injection</p>
+              <p><span class="g">→</span> <a href="/for-agents/">/for-agents/</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

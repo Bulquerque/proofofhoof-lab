@@ -1,0 +1,128 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getPages, pagePath, SECTION_HREF, evidenceClass, evidenceLabel, siblingsOf, markdownTwinFor, prettyDate } from '../lib/content';
+
+export async function getStaticPaths() {
+  const pages = await getPages();
+  return pages.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const pages = await getPages();
+const { prev, next } = siblingsOf(pages, entry);
+const path = pagePath(entry.id);
+const sectionHref = SECTION_HREF[entry.data.section];
+const ev = evidenceClass(entry.data.evidence);
+
+// Extract H2s for a simple in-page contents list.
+const headings = [...(entry.body ?? '').matchAll(/^##\s+(.+)$/gm)].map((m) => {
+  const text = m[1].replace(/[`*_]/g, '').trim();
+  return {
+    text,
+    id: text
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}\s-]/gu, '')
+      .trim()
+      .replace(/\s/g, '-'),
+  };
+});
+
+const isKeystone = entry.id === 'theology/krishna-and-the-cows';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.description,
+  url: new URL(path, Astro.site ?? 'http://localhost:4321').href,
+  dateModified: entry.data.updated,
+  articleSection: entry.data.section,
+  keywords: entry.data.tags.join(', '),
+  author: { '@type': 'Organization', name: 'Proof of Hoof 4' },
+  publisher: { '@type': 'Organization', name: 'Proof of Hoof 4' },
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@type': 'WebSite', name: 'Cow Protection Inquiry' },
+};
+---
+
+<Base
+  title={entry.data.title}
+  description={entry.data.description}
+  markdownPath={markdownTwinFor(path)}
+  active={sectionHref}
+  jsonLd={jsonLd}
+  type="article"
+>
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><a href={sectionHref}>{entry.data.section}</a><span>/</span><span aria-current="page">{entry.data.title}</span>
+      </nav>
+      <p class="eyebrow">{entry.data.kicker ?? entry.data.section}</p>
+      <h1>{entry.data.title}</h1>
+      {entry.data.lede && <p class="lede">{entry.data.lede}</p>}
+      <div class="meta">
+        <span class="chip {ev}">{evidenceLabel(entry.data.evidence)}</span>
+        <span>Updated {prettyDate(entry.data.updated)}</span>
+        <span>Markdown twin: <a href={markdownTwinFor(path)}>{markdownTwinFor(path)}</a></span>
+        <span>Reading time ≈ {Math.max(2, Math.round((entry.body ?? '').split(/\s+/).length / 220))} min</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap content-layout">
+    <article class="prose">
+      {isKeystone && (
+        <div class="callout keystone">
+          <h3>Keystone · theological claim</h3>
+          <p>
+            This page is the destination of the <a href="/depth-paths/convergence/">Convergence Path</a>. It states a
+            claim of the Gaudīya Vaiṣṇava tradition, with sources and limits. It is not an empirical finding and
+            not a demand that readers outside the tradition affirm it. <a href="/about/position/">Read the standpoint.</a>
+          </p>
+        </div>
+      )}
+      <Content />
+      <div class="endnote">
+        <p>
+          <strong>Cite this page:</strong> “{entry.data.title},” <em>Cow Protection Inquiry</em> (Proof of Hoof 4),
+          updated {prettyDate(entry.data.updated)}. Content {`CC BY 4.0`}. Markdown twin:{' '}
+          <a href={markdownTwinFor(path)}>{markdownTwinFor(path)}</a>.
+        </p>
+        <nav class="claim-link" aria-label="Section pagination" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;">
+          {prev ? <a href={pagePath(prev.id)}>← {prev.data.title}</a> : <span></span>}
+          {next ? <a href={pagePath(next.id)}>{next.data.title} →</a> : <span></span>}
+        </nav>
+      </div>
+    </article>
+
+    <aside class="aside" aria-label="Page context">
+      {headings.length > 1 && (
+        <div class="aside-box">
+          <h3>On this page</h3>
+          <ul>
+            {headings.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}
+          </ul>
+        </div>
+      )}
+      <div class="aside-box">
+        <h3>Claim discipline</h3>
+        <p>
+          {ev === 'theological' && 'This page makes theological claims. They are grounded in texts and tradition and labelled as such in the claim ledger.'}
+          {ev === 'normative' && 'This page mixes normative argument with evidence. Value judgements are labelled; check the claim ledger.'}
+          {ev === 'empirical' && 'This page centres empirical claims. Figures from Valpey 2020 are historical snapshots from the 2010s unless stated otherwise.'}
+          {ev === 'thesis' && 'This page advances the platform’s own contested thesis. Its strongest objections are stated on the page.'}
+          {ev === 'mixed' && 'This page mixes empirical, normative and theological claims. The claim ledger separates them.'}
+        </p>
+        <p><a href="/evidence/">Open the claim ledger →</a></p>
+      </div>
+      <div class="aside-box">
+        <h3>For agents</h3>
+        <p>Markdown twin: <a href={markdownTwinFor(path)}>{markdownTwinFor(path)}</a></p>
+        <p><a href="/agent-instructions.md">agent-instructions.md</a> · <a href="/for-agents/">Invitation</a></p>
+      </div>
+    </aside>
+  </div>
+</Base>

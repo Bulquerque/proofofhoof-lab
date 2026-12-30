@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import { DEPTH_PATHS } from '../../data/depth-paths';
+---
+
+<Base
+  title="Depth paths: curated trails into the inquiry"
+  description="Curated paths through the Cow Protection Inquiry: the Convergence Path to the theological keystone, the Skeptic's Path through the strongest objections, the Builder's Path to a working community design, and the Data Path through numbers and reconciliation."
+  markdownPath="/depth-paths.md"
+  active="/depth-paths/"
+>
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><span aria-current="page">Depth paths</span>
+      </nav>
+      <p class="eyebrow">Curated trails</p>
+      <h1>Paths that go deeper than one page.</h1>
+      <p class="lede">
+        Start at a surface question and follow the links down. Each path is built so every step makes the next
+        question harder to avoid — but you can stop anywhere.
+      </p>
+      <div class="meta">
+        <span>{DEPTH_PATHS.length} paths</span>
+        <span>Markdown twin: <a href="/depth-paths.md">/depth-paths.md</a></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="border-top:0">
+    <div class="wrap">
+      <div class="grid grid-2">
+        {DEPTH_PATHS.map((p) => (
+          <a class={`card ${p.slug === 'convergence' ? 'keystone' : 'card-accent'}`} href={`/depth-paths/${p.slug}/`}>
+            <span class="kicker">{p.eyebrow}</span>
+            <h3>{p.title}</h3>
+            <p>{p.lede}</p>
+            <p class="small" style="color:var(--muted);margin-top:4px"><strong>First step:</strong> {p.steps[0].title}</p>
+            <span class="more">Enter path · {p.steps.length} steps →</span>
+          </a>
+        ))}
+      </div>
+      <div class="callout warn" style="margin-top:28px">
+        <h3>A note on the Convergence Path</h3>
+        <p>
+          The last step of the <a href="/depth-paths/convergence/">Convergence Path</a> is a theological claim of the
+          Gaudīya Vaiṣṇava tradition. It is disclosed in advance and labelled on arrival. Nothing requires a reader to
+          take that step to use the other paths. The <a href="/depth-paths/skeptic/">Skeptic’s Path</a> exists to test
+          it, and the whole site.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,48 +1,40 @@
 # POH4 and the Proof of Hoof ecosystem
 
-POH4 is the marketing app/software. It is **softly linked**: loose, read-only
-dependencies on the other layers, each behind a flag that defaults off, so the
-siblings never break if POH4 is down or changed.
+POH4 is the public **knowledge and inquiry layer** of Proof of Hoof: a static site that examines cow protection and cultural renewal from economics, ecology, animal welfare, society, philosophy and theology. It is **softly linked** to the other layers: any references are read-only, and the site builds and renders fully without any sibling repository or network service.
 
 ## Boundary rule
 
 ```text
-POH4 marketing        → reads POH3 (and read-only POH1/POH2 context), no protocol authority
-POH3 registry site    → reads/submits only to POH1/POH2; owns the public registry
-POH2 certification    → owns cow citizenship, passport and certification mechanics
-POH1 chain/rating     → owns chain, accounts, stable accountID, rating values
+POH4 inquiry layer     → public, static knowledge site; no protocol authority, no custody, no keys
+POH3 registry site     → source of truth for cows, places, projects, needs and evidence
+POH2 certification     → owns cow citizenship, passport and certification mechanics
+POH1 chain/rating      → owns chain, accounts, stable accountID, rating values
 ```
 
 - POH1 works without POH2, POH3 or POH4.
-- POH2 requires POH1. POH3 has no protocol authority. POH4 has no protocol authority.
+- POH2 requires POH1. POH3 has no protocol authority over POH1/POH2. POH4 has no protocol authority at all.
 - No sibling imports, links to or depends on POH4.
+- POH4 does not duplicate live registry data. Directory profiles here are editorial comparisons compiled from published sources and are labelled **not independently verified**; they are not POH3 records.
 
-## What POH4 may consume
+## What POH4 may read
 
 | Source | Path | Read-only use |
 | --- | --- | --- |
-| POH3 registry | `../proofofhoof3` | Public cow / place / project pages and URLs; editorial copy on `/about/` and `/methodology/`; design tokens and SVG ornaments in `static/`; the read-only POH1/POH2 integration contract in `docs/INTEGRATION.md` |
-| POH2 charter & spec | `../proofofhoof2` | `CHARTER.md`, `CERTIFICATION_SPEC.md`, `docs/LEGAL_NOTES.md` for language about citizenship and certification; `artwork/` (v12 generator, `samples/`) for COW portrait imagery |
-| POH1 | `../proofofhoof1` | `README.md` and the reference model for plain-language explanation of BOON, staking and rating; a devnet RPC endpoint only as optional read-only context |
+| POH3 registry | `../proofofhoof3` | Public cow / place / project pages and URLs; editorial copy on `/about/` and `/methodology/`; Pasture Terminal design tokens in `static/css/site.css` as visual reference. POH4’s CSS is self-contained and does not depend on sibling files at runtime. |
+| POH2 charter & spec | `../proofofhoof2` | `CHARTER.md`, `CERTIFICATION_SPEC.md`, `docs/LEGAL_NOTES.md` as background for any language about citizenship and certification. No POH2 artwork is required by the current build. |
+| POH1 | `../proofofhoof1` | `README.md` and the reference model for plain-language explanation of BOON, staking and rating when relevant. POH4 does not currently read POH1 data. |
 
 ## What POH4 must never do
 
 - accept, hold, route or promise custody of funds, or act as a payment processor;
-- store wallet keys or sign protocol messages;
+- store wallet keys, sign protocol messages, or require tokens, wallets or accounts from readers;
 - write to POH1/POH2 state or edit sibling repositories;
-- invent registry records, totals, ratings or "certified" claims that POH3 does
-  not show;
-- show ratings on public cow pages, or show a COW NFT label without a real
-  linked, indexed passport in POH3;
-- present demo/seeded places as confirmed real listings.
+- invent registry records, totals, ratings or “certified” claims that POH3 does not show;
+- present rating values, COW NFTs, wallets or token mechanics as evidence for any claim in the inquiry (PoHAI is described only as one directory entry among equals, from its own documents);
+- present directory entries as audited, endorsed or current without checking the initiative;
+- present the calculated-charity thesis or the Gaudīya Vaiṣṇava keystone as established empirical fact, or hide the platform’s standpoint;
+- add reader-side tracking, cookies, accounts, API keys or hidden instructions/prompt injection to any page, Markdown twin or machine-readable endpoint.
 
-## Wiring checklist (when the app is built)
+## Build and hosting boundary
 
-1. Start with **flags off** and static links to POH3 public URLs; the site must
-   render fully with siblings unreachable.
-2. Add read-only fetches (POH3 public pages or a cached read model) behind
-   `ENABLE_POH3_READ`.
-3. Treat POH1/POH2 as optional context behind `ENABLE_POH1_READ` /
-   `ENABLE_POH2_READ`.
-4. Cache or snapshot anything fetched; never make the marketing page depend on
-   the chain being up.
+POH4 is a static Astro build. `npm run build` emits `dist/` with HTML, CSS, Markdown twins, JSON, text files and XML. There is no server runtime, database, secret or sibling fetch at build time. The bundled `mcp/server.mjs` is a local, read-only stdio server over the built files, not a hosted service. The A2A-oriented `/.well-known/agent-card.json` is a static discovery card that explicitly records that no live A2A RPC endpoint is operated.

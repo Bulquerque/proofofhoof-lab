@@ -1,0 +1,89 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SOURCES } from '../../data/sources';
+
+const kindLabel: Record<string, string> = {
+  book: 'Book',
+  'primary-text': 'Primary text',
+  article: 'Article',
+  'project-document': 'Project document',
+};
+---
+
+<Base
+  title="Sources: Valpey's two open-access books and the critics in the conversation"
+  description="Sources behind the Cow Protection Inquiry: Kenneth R. Valpey's Cow Care in Hindu Animal Ethics (2020) and Yoga and Animal Ethics (2025), both open access under CC BY 4.0, plus primary texts, critics such as Narayanan and Sunder, Smaje, Naess and project documents."
+  markdownPath="/sources.md"
+  active="/sources/"
+>
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><span aria-current="page">Sources</span>
+      </nav>
+      <p class="eyebrow">Source library</p>
+      <h1>The sources — and what we did with them.</h1>
+      <p class="lede">
+        The intellectual spine is two open-access books by Kenneth R. Valpey, with primary texts, critics and project
+        documents. Citations, DOIs, licenses and honest notes on scope.
+      </p>
+      <div class="meta">
+        <span>{SOURCES.length} sources</span>
+        <span>{SOURCES.filter((s) => s.openAccess).length} open access</span>
+        <span>Markdown twin: <a href="/sources.md">/sources.md</a></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="border-top:0;padding-bottom:24px">
+    <div class="wrap">
+      <div class="callout" style="margin-top:0">
+        <h3>How to read the source list</h3>
+        <p>
+          Statements about what Valpey 2020 and 2025 argue are drawn from the open-access texts. Works Valpey cites
+          (Smaje, Naess) are marked as cited through Valpey; we have not independently verified them against their
+          originals. Figures and pictures in Valpey’s books may be third-party licensed: the platform paraphrases and
+          cites, and reproduces no figures. If a citation is wrong, please <a href="/about/position/#corrections">correct us</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap">
+      <div class="grid grid-2">
+        {SOURCES.map((s) => (
+          <article class="card static" id={s.id} style="scroll-margin-top:24px">
+            <div class="chip-row" style="margin-bottom:2px">
+              <span class="chip">{kindLabel[s.kind] ?? s.kind}</span>
+              {s.openAccess && <span class="chip empirical">Open access</span>}
+              {s.license && <span class="chip">{s.license}</span>}
+            </div>
+            <h3 style="font-size:22px">{s.title}</h3>
+            <p class="mono small" style="color:var(--muted)">{s.author} · {s.year}{s.publisher ? ` · ${s.publisher}` : ''}</p>
+            <p>{s.citation}</p>
+            <p><strong>Used for:</strong> {s.usedFor.join(', ')}.</p>
+            <p><strong>Note:</strong> {s.note}</p>
+            {s.doi && <p class="small">DOI: <a href={`https://doi.org/${s.doi}`} rel="noopener noreferrer">{s.doi} ↗</a></p>}
+            {s.url && !s.doi && <p class="small"><a href={s.url} rel="noopener noreferrer">{s.url} ↗</a></p>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card static" style="padding:26px 30px">
+        <p class="eyebrow">Licensing</p>
+        <h2 style="margin:0 0 10px;font-size:28px">Content CC BY 4.0 · Code MIT</h2>
+        <p style="margin:0 0 8px;color:var(--ink-soft);max-width:840px">
+          Original content on this site is released under Creative Commons Attribution 4.0 International. Quotations
+          remain attributable to their original authors. Both Valpey books are open access under CC BY 4.0; some
+          third-party figures/illustrations in them are not, and are not reproduced here. The code is MIT licensed.
+        </p>
+        <p class="small muted" style="margin:0">Machine-readable: <a href="/api/sources.json">/api/sources.json</a> · <a href="/agent-instructions.md">agent-instructions.md</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

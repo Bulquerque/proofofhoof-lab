@@ -1,0 +1,127 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getInitiatives, entryPath } from '../../lib/content';
+
+const initiatives = await getInitiatives();
+const kindLabel: Record<string, string> = {
+  care: 'Care / rescue',
+  farm: 'Farm / oxen',
+  community: 'Community',
+  network: 'Network',
+  technology: 'Technology',
+};
+const counts = initiatives.reduce<Record<string, number>>((acc, i) => {
+  acc[i.data.kind] = (acc[i.data.kind] ?? 0) + 1;
+  return acc;
+}, {});
+---
+
+<Base
+  title="Initiatives directory: real cow-care projects, compared honestly"
+  description="A directory of cow-care and related initiatives — goshalas, farm communities and technology projects including PoHAI — each described with the same fields: location, tradition, funding, lifelong-care policy, verifiability, how to contribute and cultural role."
+  markdownPath="/initiatives.md"
+  active="/initiatives/"
+>
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><span aria-current="page">Initiatives</span>
+      </nav>
+      <p class="eyebrow">Directory</p>
+      <h1>Real initiatives, compared honestly.</h1>
+      <p class="lede">
+        Every entry uses the same fields: where it is, what it does, its philosophy, funding model, lifelong-care
+        policy, verifiability, how to contribute and its cultural role.
+        <strong>PoHAI is one entry among equals.</strong>
+      </p>
+      <div class="meta">
+        <span>{initiatives.length} entries</span>
+        {Object.entries(counts).map(([k, n]) => <span>{kindLabel[k] ?? k}: {n}</span>)}
+        <span>Markdown twin: <a href="/initiatives.md">/initiatives.md</a></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="border-top:0;padding-bottom:30px">
+    <div class="wrap">
+      <div class="callout warn" style="margin-top:0">
+        <h3>Read this before using the directory</h3>
+        <p>
+          Entries are compiled from Valpey 2020 and public websites/documents. They are <strong>not independently
+          verified</strong> by this platform. Scale, finance and herd figures from the book are <strong>historical
+          snapshots from the 2010s</strong>, not current data. Inclusion is not endorsement. No entry has paid for
+          listing, and this site has no financial relationship with any initiative. Historical websites may change or
+          go offline; always check with the initiative before donating.
+        </p>
+      </div>
+
+      <h2 style="margin:28px 0 12px;font-size:28px">At a glance</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Initiative</th><th>Location</th><th>Tradition / basis</th><th>Kind</th><th>Founded</th><th>Website</th></tr>
+          </thead>
+          <tbody>
+            {initiatives.map((i) => (
+              <tr>
+                <td><a href={entryPath('initiatives', i.id)}><strong>{i.data.name}</strong></a></td>
+                <td>{i.data.location}</td>
+                <td>{i.data.tradition}</td>
+                <td>{kindLabel[i.data.kind] ?? i.data.kind}</td>
+                <td>{i.data.founded ?? '—'}</td>
+                <td>{i.data.website ? <a href={i.data.website} rel="noopener noreferrer">Visit ↗</a> : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:10px">Kind labels: care/rescue (shelter and lifelong care), farm/oxen (working farm), community (integrated intentional community), technology (digital protocol, no direct animal care).</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:26px">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The entries</p>
+        <h2>Same fields, different answers.</h2>
+        <p>The comparison is in the differences: who pays, what happens when an animal stops producing, and what a stranger can actually check.</p>
+      </div>
+      <div class="grid grid-2">
+        {initiatives.map((i) => (
+          <a class="card dir-card card-accent" href={entryPath('initiatives', i.id)}>
+            <span class="kicker">{kindLabel[i.data.kind] ?? i.data.kind}{i.data.founded ? ` · founded ${i.data.founded}` : ''}</span>
+            <h3>{i.data.name}</h3>
+            <div class="dir-meta">
+              <span>{i.data.location}</span>
+            </div>
+            <p>{i.data.philosophy}</p>
+            <div style="display:grid;gap:6px;margin-top:4px;font-size:13.5px;line-height:1.5;color:var(--ink-soft)">
+              <div><strong class="mono" style="font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green)">Funding.</strong> {i.data.funding.length > 170 ? `${i.data.funding.slice(0, 167)}…` : i.data.funding}</div>
+              <div><strong class="mono" style="font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green)">Verifiability.</strong> {i.data.verifiability.length > 150 ? `${i.data.verifiability.slice(0, 147)}…` : i.data.verifiability}</div>
+            </div>
+            <span class="more">Full profile →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card static" style="padding:26px 30px">
+        <p class="eyebrow">How we compare</p>
+        <h2 style="margin:0 0 10px;font-size:28px">The six affirmations as questions</h2>
+        <p style="margin:0 0 10px;color:var(--ink-soft);max-width:860px">
+          Valpey’s six affirmations — <a href="/framework/six-affirmations/">Care, Fairness, Liberty, Loyalty, Authority,
+          Sanctity</a> — are not a certificate. They are a lens on the directory fields: Does the initiative feed,
+          shelter and nurse animals for life? Who pays and who works? Is lifelong commitment real when productivity
+          falls? Is governance competent and transparent? Is the animal treated as a subject or a symbol?
+        </p>
+        <p class="small muted" style="margin:0">
+          Have a correction or an initiative to suggest? See <a href="/about/position/#corrections">corrections</a> and
+          the <a href="/challenges/Q-001/">field-mapping challenge</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

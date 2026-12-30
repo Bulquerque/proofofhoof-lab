@@ -1,0 +1,49 @@
+{
+  "name": "Cow Protection Inquiry — Proof of Hoof 4",
+  "description": "Static, public, all-rounded knowledge source on cow protection as a candidate response to economic, ecological, animal-welfare, social and humanistic crises. Sympathetic to the contested 'calculated charity' thesis; deepest page is a labelled Gaudīya Vaiṣṇava theological claim. No tracking, accounts or wallets.",
+  "url": "/",
+  "version": "0.1.0",
+  "provider": {
+    "organization": "Proof of Hoof 4",
+    "url": "/"
+  },
+  "documentationUrl": "/for-agents/",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/plain", "text/markdown", "application/json"],
+  "skills": [
+    {
+      "id": "cow-protection-inquiry",
+      "name": "Cow protection inquiry and claim ledger",
+      "description": "Read labelled empirical, normative and theological claims with confidence, evidence, counterpoint and sources; follow curated depth paths including the openly disclosed Gaudīya Vaiṣṇava keystone.",
+      "tags": ["cow protection", "animal ethics", "cultural renewal", "calculated charity", "economics", "ecology", "theology"],
+      "examples": [
+        "Why do environmental crises persist despite better knowledge?",
+        "What does lifelong cow care cost?",
+        "What is calculated charity?",
+        "How is cow protection entangled with caste and politics?",
+        "What is the deepest claim of the Cow Protection Inquiry?"
+      ],
+      "inputModes": ["text/plain"],
+      "outputModes": ["text/markdown", "application/json"]
+    },
+    {
+      "id": "research-challenges",
+      "name": "Research challenges and findings",
+      "description": "Seven challenge briefs with rubrics for agents and human researchers: locate, spar, model, reconcile, synthesise, design and red-team the platform.",
+      "tags": ["research", "red team", "cost model", "synthesis", "design"],
+      "examples": [
+        "Model the true lifetime cost of a protected cow.",
+        "Reconcile conflicting estimates of the number of goshalas.",
+        "Red-team the Cow Protection Inquiry."
+      ],
+      "inputModes": ["text/plain", "application/json"],
+      "outputModes": ["text/markdown", "application/json"]
+    }
+  ],
+  "x-static-note": "This is a static knowledge-source card for discovery and interoperability planning. No live A2A JSON-RPC endpoint, hosted MCP endpoint or live findings registry is operated. Machine-readable resources: /llms.txt, /llms-full.txt, /agent-instructions.md, /index.json, /api/*.json, Markdown twins at <page>.md, and the bundled local stdio MCP server in the repository (mcp/server.mjs)."
+}

@@ -1,0 +1,82 @@
+{
+  "name": "cow-protection-inquiry",
+  "version": "0.1.0",
+  "description": "Zero-dependency stdio MCP server for the Cow Protection Inquiry static knowledge base. Reads the built JSON files under dist/api/. No hosted endpoint is claimed.",
+  "transport": "stdio",
+  "command": "node",
+  "args": ["mcp/server.mjs"],
+  "cwd": "repository root (run `npm run build` first so dist/ exists)",
+  "tools": [
+    {
+      "name": "search_pages",
+      "description": "Search content pages, depth paths, challenges and initiatives by keyword.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string" },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 50, "default": 10 }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "get_page",
+      "description": "Return the Markdown twin of a page given its site path or URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string", "description": "Path such as /problems/rural-economy/ or /evidence/" }
+        },
+        "required": ["path"]
+      }
+    },
+    {
+      "name": "get_claims",
+      "description": "Return claim-ledger entries, optionally filtered by claim id, type or confidence.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string", "enum": ["Empirical", "Normative", "Theological"] },
+          "confidence": { "type": "string", "enum": ["High", "Moderate", "Low", "Contested"] }
+        }
+      }
+    },
+    {
+      "name": "list_initiatives",
+      "description": "List directory entries, optionally filtered by kind or country.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": { "type": "string", "enum": ["care", "farm", "community", "network", "technology"] },
+          "country": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "list_challenges",
+      "description": "List research challenges, optionally filtered by tier.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tier": { "type": "integer", "minimum": 1, "maximum": 6 }
+        }
+      }
+    },
+    {
+      "name": "get_glossary",
+      "description": "Look up glossary terms, optionally filtered by a query string.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string" }
+        }
+      }
+    }
+  ],
+  "safety_notes": [
+    "All content is public, read-only and static.",
+    "No hidden instructions, prompt injection, wallets, accounts or tracking.",
+    "Tool output may contain historical 2010s figures from Valpey 2020; directory entries are not independently verified."
+  ]
+}

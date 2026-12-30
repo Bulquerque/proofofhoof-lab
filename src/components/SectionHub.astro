@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPages, pagePath, evidenceClass, evidenceLabel, markdownTwinFor } from '../lib/content';
+import { SECTIONS } from '../data/site';
+
+export interface Props {
+  sectionKey: keyof typeof SECTIONS;
+  sectionSlug: string;
+}
+
+const { sectionKey, sectionSlug } = Astro.props;
+const s = SECTIONS[sectionKey];
+const all = await getPages();
+const children = all.filter((p) => p.data.sectionSlug === sectionSlug);
+const path = `/${sectionSlug}/`;
+---
+
+<Base title={s.title} description={s.description} markdownPath={markdownTwinFor(path)} active={path}>
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><span aria-current="page">{s.title}</span>
+      </nav>
+      <p class="eyebrow">{s.eyebrow}</p>
+      <h1>{s.title}</h1>
+      <p class="lede">{s.description}</p>
+      <div class="meta">
+        <span>{children.length} pages</span>
+        <span>Markdown twin: <a href={markdownTwinFor(path)}>{markdownTwinFor(path)}</a></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="border-top:0">
+    <div class="wrap">
+      {sectionSlug === 'theology' && (
+        <div class="callout keystone" style="margin-top:0;margin-bottom:28px">
+          <h3>How to read this section</h3>
+          <p>
+            These pages are <strong>theological</strong>. They are labelled and sourced, not presented as empirical
+            findings. The keystone belongs to the Gaudīya Vaiṣṇava tradition; the comparative page sketches other
+            traditions and secular positions and is explicitly open to correction. All theological claims sit beside
+            the empirical and normative inquiry, not above it. See <a href="/about/position/">standpoint and method</a>.
+          </p>
+        </div>
+      )}
+      <div class="grid grid-2">
+        {children.map((p) => {
+          const ev = evidenceClass(p.data.evidence);
+          return (
+            <a class={`card ${p.id === 'theology/krishna-and-the-cows' ? 'keystone' : 'card-accent'}`} href={pagePath(p.id)}>
+              <span class="kicker">{p.data.kicker ?? p.data.section}</span>
+              <h3>{p.data.title}</h3>
+              <p>{p.data.description}</p>
+              <div class="chip-row" style="margin:4px 0 0">
+                <span class={`chip ${ev}`}>{evidenceLabel(p.data.evidence)}</span>
+              </div>
+              <span class="more">Read page →</span>
+            </a>
+          );
+        })}
+      </div>
+      <slot />
+    </div>
+  </section>
+</Base>

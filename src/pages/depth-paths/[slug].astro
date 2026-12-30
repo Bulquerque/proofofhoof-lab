@@ -1,0 +1,89 @@
+---
+import Base from '../../layouts/Base.astro';
+import { DEPTH_PATHS } from '../../data/depth-paths';
+
+export async function getStaticPaths() {
+  return DEPTH_PATHS.map((path) => ({ params: { slug: path.slug }, props: { path } }));
+}
+
+const { path } = Astro.props;
+const others = DEPTH_PATHS.filter((p) => p.slug !== path.slug);
+---
+
+<Base
+  title={path.title}
+  description={`${path.eyebrow}: ${path.lede}`}
+  markdownPath={`/depth-paths/${path.slug}.md`}
+  active="/depth-paths/"
+  type="article"
+>
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><a href="/depth-paths/">Depth paths</a><span>/</span><span aria-current="page">{path.title}</span>
+      </nav>
+      <p class="eyebrow">{path.eyebrow}</p>
+      <h1>{path.title}</h1>
+      <p class="lede">{path.lede}</p>
+      <div class="meta">
+        <span>{path.steps.length} steps</span>
+        <span>Markdown twin: <a href={`/depth-paths/${path.slug}.md`}>/depth-paths/{path.slug}.md</a></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap content-layout">
+    <div>
+      <div class="callout" style="margin-top:0">
+        <h3>How this path works</h3>
+        <p>{path.note}</p>
+      </div>
+      <div class="path-list">
+        {path.steps.map((step, i) => (
+          <section class={`path-step ${step.keystone ? 'keystone' : ''}`} id={`step-${i + 1}`}>
+            <div class="path-num">{step.label}</div>
+            <div>
+              <h3><a href={step.href} style="text-decoration:none;color:inherit">{step.title}</a></h3>
+              <p>{step.text}</p>
+              <p class="q">{step.question}</p>
+              <div class="links">
+                <a href={step.href}>Go to page →</a>
+                {step.keystone && <span class="tag gold">Theological claim · disclosed</span>}
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+      <div class="endnote">
+        <p>
+          <strong>End of path.</strong> Where next? Choose another path, take up a <a href="/challenges/">challenge</a>,
+          or <a href="/for-agents/">submit a finding</a>.
+        </p>
+      </div>
+    </div>
+
+    <aside class="aside" aria-label="Other paths">
+      <div class="aside-box">
+        <h3>Other paths</h3>
+        <ul>
+          {others.map((o) => <li><a href={`/depth-paths/${o.slug}/`}>{o.title}</a></li>)}
+          <li><a href="/depth-paths/">All depth paths</a></li>
+        </ul>
+      </div>
+      <div class="aside-box">
+        <h3>For agents</h3>
+        <p>Each step links to a citable page with a Markdown twin. See <a href="/agent-instructions.md">agent-instructions.md</a>.</p>
+        <p><a href="/challenges/Q-007/">Red-team this path →</a></p>
+      </div>
+      {path.slug === 'convergence' && (
+        <div class="aside-box" style="border-color:var(--gold);background:#fbf5e6">
+          <h3 style="color:#86590f">Disclosure</h3>
+          <p>
+            Step 07 is the Gaudīya Vaiṣṇava keystone claim. It is a theological claim, not an empirical finding.
+            Read <a href="/about/position/">the standpoint</a> and <a href="/theology/comparative-views/">other traditions</a>.
+          </p>
+        </div>
+      )}
+    </aside>
+  </div>
+</Base>

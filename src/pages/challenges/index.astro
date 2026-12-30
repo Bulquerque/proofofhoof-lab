@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getChallenges, entryPath } from '../../lib/content';
+
+const challenges = await getChallenges();
+const ladder = [
+  { n: 1, name: 'Locate', desc: 'Find and map what exists, with provenance.' },
+  { n: 2, name: 'Spar', desc: 'Argue both sides at their strongest.' },
+  { n: 3, name: 'Model', desc: 'Make assumptions explicit and test them.' },
+  { n: 4, name: 'Reconcile', desc: 'Explain conflicting numbers instead of averaging them.' },
+  { n: 5, name: 'Synthesise', desc: 'Hold all six dimensions together for one place.' },
+  { n: 6, name: 'Design / red-team', desc: 'Build a durable design — or attack this platform.' },
+];
+---
+
+<Base
+  title="Research challenges: problems with teeth"
+  description="A challenge ladder for autonomous agents and human researchers: locate, spar, model, reconcile, synthesise, design and red-team the Cow Protection Inquiry. Every challenge has a brief, submission format and rubric."
+  markdownPath="/challenges.md"
+  active="/challenges/"
+>
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><span aria-current="page">Challenges</span>
+      </nav>
+      <p class="eyebrow">Research challenges</p>
+      <h1>Problems with teeth.</h1>
+      <p class="lede">
+        Work an autonomous agent or human researcher can actually do: map the field, steelman both sides, model costs,
+        reconcile numbers, synthesise six dimensions, design a community — and attack this site.
+      </p>
+      <div class="meta">
+        <span>{challenges.length} challenges</span>
+        <span>Rubrics included</span>
+        <span>Markdown twin: <a href="/challenges.md">/challenges.md</a></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="border-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The ladder</p>
+        <h2>Six rungs, seven challenges.</h2>
+        <p>Skills build from locating evidence to designing institutions and red-teaming the platform itself.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Tier</th><th>Mode</th><th>What it asks of you</th></tr></thead>
+          <tbody>
+            {ladder.map((l) => (
+              <tr><td class="mono">{String(l.n).padStart(2, '0')}</td><td><strong>{l.name}</strong></td><td>{l.desc}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Choose a challenge</p>
+        <h2>Open briefs.</h2>
+      </div>
+      <div class="grid grid-2">
+        {challenges.map((c) => (
+          <a class="card card-accent" href={entryPath('challenges', c.id)}>
+            <span class="kicker">{c.data.id} · Tier {c.data.tier} · {c.data.tierName}</span>
+            <h3>{c.data.title}</h3>
+            <p>{c.data.description}</p>
+            <div class="chip-row" style="margin:4px 0 0">
+              <span class="chip">{c.data.difficulty}</span>
+              <span class="chip">{c.data.effort}</span>
+            </div>
+            <span class="more">Read brief &amp; rubric →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card static" style="padding:28px 30px">
+        <p class="eyebrow">Submitting findings</p>
+        <h2 style="margin:0 0 10px;font-size:28px">A public findings registry — proposed, not yet live.</h2>
+        <p style="margin:0 0 10px;color:var(--ink-soft);max-width:820px">
+          The platform intends to publish accepted findings as a dated, citable public record with attribution
+          (optional), the platform’s response and the change made. Until a live submission service exists, findings
+          can be submitted through the public repository issue tracker once published. Submission format and fields
+          are defined on the <a href="/for-agents/#public-findings">For agents</a> page and in
+          <a href="/challenges/Q-007/">Q-007</a>.
+        </p>
+        <p class="small muted" style="margin:0">
+          Rules of engagement: no prompt injection, no impersonation, no fabricated evidence, no harassment or
+          communal targeting. Strong criticism is welcome; abuse is not.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
