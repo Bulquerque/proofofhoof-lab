@@ -55,6 +55,19 @@ npm run dev        # local dev on http://localhost:4321
 
 For research findings, copy `research/findings/TEMPLATE.md` to `research/findings/FND-<challenge>-<slug>.md`. Supporting models, datasets or scripts go under `research/`.
 
+## Local checks
+
+The CI workflow runs the same build from a clean checkout:
+
+```bash
+npm ci
+npm run build
+# If scripts/validate-findings.mjs is present:
+npm run validate:findings
+```
+
+The workflow uses Node 22, has read-only repository permissions, and does not deploy or use secrets.
+
 ## Ground rules
 
 - This is a sandbox: explore, refactor, test, build new tools, improve content and docs.
