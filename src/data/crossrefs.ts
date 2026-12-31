@@ -1,0 +1,221 @@
+export type RelatedLink = { label: string; href: string };
+
+export const CLAIM_RELATED: Record<string, RelatedLink[]> = {
+  'C-001': [
+    { label: 'C-003 Kamdhenu Dham costs', href: '/evidence/#C-003' },
+    { label: 'C-011 governance risk', href: '/evidence/#C-011' },
+    { label: 'Rural economy', href: '/problems/rural-economy/' },
+    { label: 'Q-003 lifetime cost model', href: '/challenges/Q-003/' },
+  ],
+  'C-002': [
+    { label: 'F-001 goshala count', href: '/frontier/#F-001' },
+    { label: 'Q-004 reconcile numbers', href: '/challenges/Q-004/' },
+    { label: 'Charity effectiveness', href: '/problems/charity-effectiveness/' },
+    { label: 'C-011 governance risk', href: '/evidence/#C-011' },
+  ],
+  'C-003': [
+    { label: 'C-001 donation dependence', href: '/evidence/#C-001' },
+    { label: 'C-011 governance risk', href: '/evidence/#C-011' },
+    { label: 'Rural economy', href: '/problems/rural-economy/' },
+    { label: 'Kamdhenu Dham profile', href: '/initiatives/kamdhenu-dham/' },
+    { label: 'Q-003 lifetime cost model', href: '/challenges/Q-003/' },
+  ],
+  'C-004': [
+    { label: 'C-011 governance risk', href: '/evidence/#C-011' },
+    { label: 'Six affirmations', href: '/framework/six-affirmations/' },
+    { label: 'Utility vs care', href: '/tensions/utility-vs-care/' },
+    { label: 'Glossary: lifelong cow care', href: '/glossary/#lifelong-cow-care' },
+  ],
+  'C-005': [
+    { label: 'Reform vs orthodoxy', href: '/tensions/reform-vs-orthodoxy/' },
+    { label: 'Universal vs particular', href: '/tensions/universal-vs-particular/' },
+    { label: 'Glossary: three guṇas', href: '/glossary/#sattva-rajas-tamas' },
+    { label: 'Community problem', href: '/problems/community/' },
+  ],
+  'C-006': [
+    { label: 'Kṛṣṇa and the cows', href: '/theology/krishna-and-the-cows/' },
+    { label: 'Comparative views', href: '/theology/comparative-views/' },
+    { label: 'Convergence Path', href: '/depth-paths/convergence/' },
+    { label: 'Glossary: go-seva', href: '/glossary/#go-seva' },
+  ],
+  'C-007': [
+    { label: 'Beautiful action', href: '/framework/beautiful-action/' },
+    { label: 'Moral motivation', href: '/problems/moral-motivation/' },
+    { label: 'Glossary: rasa', href: '/glossary/#rasa' },
+    { label: 'Convergence Path', href: '/depth-paths/convergence/' },
+  ],
+  'C-008': [
+    { label: 'Cultural renewal framework', href: '/framework/cultural-renewal/' },
+    { label: 'Cultural renewal problem', href: '/problems/cultural-renewal/' },
+    { label: 'C-009 calculated charity', href: '/evidence/#C-009' },
+    { label: 'Convergence Path', href: '/depth-paths/convergence/' },
+  ],
+  'C-009': [
+    { label: 'Calculated Charity thesis', href: '/calculated-charity/' },
+    { label: 'Q-002 argue both sides', href: '/challenges/Q-002/' },
+    { label: 'Q-003 lifetime cost model', href: '/challenges/Q-003/' },
+    { label: 'Charity effectiveness', href: '/problems/charity-effectiveness/' },
+    { label: 'C-008 cultural renewal', href: '/evidence/#C-008' },
+    { label: 'C-001 donation dependence', href: '/evidence/#C-001' },
+  ],
+  'C-010': [
+    { label: 'Kṛṣṇa and the cows', href: '/theology/krishna-and-the-cows/' },
+    { label: 'Comparative views', href: '/theology/comparative-views/' },
+    { label: 'C-006 theological keystone', href: '/evidence/#C-006' },
+    { label: 'Glossary: ahiṃsā', href: '/glossary/#ahimsa' },
+  ],
+  'C-011': [
+    { label: 'Initiatives directory', href: '/initiatives/' },
+    { label: 'Q-001 locate and map', href: '/challenges/Q-001/' },
+    { label: 'Utility vs care', href: '/tensions/utility-vs-care/' },
+    { label: 'C-004 lifelong care norm', href: '/evidence/#C-004' },
+    { label: 'Glossary: goshala', href: '/glossary/#goshala' },
+  ],
+  'C-012': [
+    { label: 'Anticipatory communities', href: '/framework/anticipatory-communities/' },
+    { label: 'Q-006 design a community', href: '/challenges/Q-006/' },
+    { label: 'Initiatives directory', href: '/initiatives/' },
+    { label: 'Builder’s Path', href: '/depth-paths/builder/' },
+  ],
+};
+
+export const GLOSSARY_RELATED: Record<string, RelatedLink[]> = {
+  ahimsa: [
+    { label: 'Animal welfare problem', href: '/problems/animal-welfare/' },
+    { label: 'Six affirmations', href: '/framework/six-affirmations/' },
+    { label: 'Claim C-004', href: '/evidence/#C-004' },
+    { label: 'Claim C-010', href: '/evidence/#C-010' },
+  ],
+  bhakti: [
+    { label: 'Kṛṣṇa and the cows', href: '/theology/krishna-and-the-cows/' },
+    { label: 'Beautiful action', href: '/framework/beautiful-action/' },
+    { label: 'Glossary: rasa', href: '/glossary/#rasa' },
+    { label: 'Glossary: bhakti-yoga', href: '/glossary/#bhakti-yoga' },
+  ],
+  'bhakti-yoga': [
+    { label: 'Kṛṣṇa and the cows', href: '/theology/krishna-and-the-cows/' },
+    { label: 'Anticipatory communities', href: '/framework/anticipatory-communities/' },
+    { label: 'Glossary: bhakti', href: '/glossary/#bhakti' },
+    { label: 'Glossary: rasa', href: '/glossary/#rasa' },
+  ],
+  'beautiful-action': [
+    { label: 'Beautiful action page', href: '/framework/beautiful-action/' },
+    { label: 'Moral motivation', href: '/problems/moral-motivation/' },
+    { label: 'Claim C-007', href: '/evidence/#C-007' },
+    { label: 'Convergence Path', href: '/depth-paths/convergence/' },
+  ],
+  'calculated-charity': [
+    { label: 'Calculated Charity thesis', href: '/calculated-charity/' },
+    { label: 'Claim C-009', href: '/evidence/#C-009' },
+    { label: 'Q-002 argue both sides', href: '/challenges/Q-002/' },
+    { label: 'Q-003 lifetime cost model', href: '/challenges/Q-003/' },
+    { label: 'Charity effectiveness', href: '/problems/charity-effectiveness/' },
+  ],
+  'cow-protection': [
+    { label: 'Reform vs orthodoxy', href: '/tensions/reform-vs-orthodoxy/' },
+    { label: 'Initiatives directory', href: '/initiatives/' },
+    { label: 'Claim C-005', href: '/evidence/#C-005' },
+    { label: 'Claim C-004', href: '/evidence/#C-004' },
+  ],
+  'cultural-renewal': [
+    { label: 'Cultural renewal framework', href: '/framework/cultural-renewal/' },
+    { label: 'Cultural root problem', href: '/problems/cultural-renewal/' },
+    { label: 'Claim C-008', href: '/evidence/#C-008' },
+    { label: 'Convergence Path', href: '/depth-paths/convergence/' },
+  ],
+  dharma: [
+    { label: 'Six affirmations', href: '/framework/six-affirmations/' },
+    { label: 'Dharma vs bhakti', href: '/tensions/dharma-vs-bhakti/' },
+    { label: 'Glossary: six affirmations', href: '/glossary/#six-affirmations' },
+  ],
+  'dharma-based-communitarianism': [
+    { label: 'Anticipatory communities', href: '/framework/anticipatory-communities/' },
+    { label: 'Builder’s Path', href: '/depth-paths/builder/' },
+    { label: 'Initiatives directory', href: '/initiatives/' },
+    { label: 'Glossary: anticipatory community', href: '/glossary/#anticipatory-community' },
+  ],
+  'dignity-of-bulls': [
+    { label: 'Animal welfare problem', href: '/problems/animal-welfare/' },
+    { label: 'Utility vs care', href: '/tensions/utility-vs-care/' },
+    { label: 'Claim C-004', href: '/evidence/#C-004' },
+  ],
+  'equal-vision': [
+    { label: 'Comparative views', href: '/theology/comparative-views/' },
+    { label: 'Kṛṣṇa and the cows', href: '/theology/krishna-and-the-cows/' },
+    { label: 'Animal welfare problem', href: '/problems/animal-welfare/' },
+  ],
+  'go-seva': [
+    { label: 'Six affirmations', href: '/framework/six-affirmations/' },
+    { label: 'Kṛṣṇa and the cows', href: '/theology/krishna-and-the-cows/' },
+    { label: 'Claim C-004', href: '/evidence/#C-004' },
+    { label: 'Claim C-006', href: '/evidence/#C-006' },
+    { label: 'Convergence Path', href: '/depth-paths/convergence/' },
+  ],
+  'gopala-govinda': [
+    { label: 'Kṛṣṇa and the cows', href: '/theology/krishna-and-the-cows/' },
+    { label: 'Convergence Path', href: '/depth-paths/convergence/' },
+    { label: 'Glossary: bhakti', href: '/glossary/#bhakti' },
+  ],
+  goshala: [
+    { label: 'Initiatives directory', href: '/initiatives/' },
+    { label: 'Rural economy problem', href: '/problems/rural-economy/' },
+    { label: 'Claim C-001', href: '/evidence/#C-001' },
+    { label: 'Claim C-011', href: '/evidence/#C-011' },
+    { label: 'Q-001 locate and map', href: '/challenges/Q-001/' },
+  ],
+  govardhana: [
+    { label: 'Anticipatory communities', href: '/framework/anticipatory-communities/' },
+    { label: 'Glossary: linked leadership', href: '/glossary/#linked-leadership' },
+    { label: 'Kṛṣṇa and the cows', href: '/theology/krishna-and-the-cows/' },
+  ],
+  'krishna-and-the-cows': [
+    { label: 'Kṛṣṇa and the cows page', href: '/theology/krishna-and-the-cows/' },
+    { label: 'Comparative views', href: '/theology/comparative-views/' },
+    { label: 'Claim C-006', href: '/evidence/#C-006' },
+    { label: 'Convergence Path', href: '/depth-paths/convergence/' },
+  ],
+  'lifelong-cow-care': [
+    { label: 'Six affirmations', href: '/framework/six-affirmations/' },
+    { label: 'Claim C-004', href: '/evidence/#C-004' },
+    { label: 'Utility vs care', href: '/tensions/utility-vs-care/' },
+    { label: 'Initiatives directory', href: '/initiatives/' },
+  ],
+  'linked-leadership': [
+    { label: 'Anticipatory communities', href: '/framework/anticipatory-communities/' },
+    { label: 'Glossary: Govardhana', href: '/glossary/#govardhana' },
+    { label: 'Builder’s Path', href: '/depth-paths/builder/' },
+  ],
+  rasa: [
+    { label: 'Beautiful action', href: '/framework/beautiful-action/' },
+    { label: 'Moral motivation', href: '/problems/moral-motivation/' },
+    { label: 'Glossary: beautiful action', href: '/glossary/#beautiful-action' },
+  ],
+  'sattva-rajas-tamas': [
+    { label: 'Reform vs orthodoxy', href: '/tensions/reform-vs-orthodoxy/' },
+    { label: 'Six affirmations', href: '/framework/six-affirmations/' },
+    { label: 'Glossary: dharma', href: '/glossary/#dharma' },
+  ],
+  'six-affirmations': [
+    { label: 'Six affirmations page', href: '/framework/six-affirmations/' },
+    { label: 'Claim C-004', href: '/evidence/#C-004' },
+    { label: 'Convergence Path', href: '/depth-paths/convergence/' },
+    { label: 'Glossary: lifelong cow care', href: '/glossary/#lifelong-cow-care' },
+  ],
+  'anticipatory-community': [
+    { label: 'Anticipatory communities page', href: '/framework/anticipatory-communities/' },
+    { label: 'Initiatives directory', href: '/initiatives/' },
+    { label: 'Q-006 design a community', href: '/challenges/Q-006/' },
+    { label: 'Builder’s Path', href: '/depth-paths/builder/' },
+    { label: 'Claim C-012', href: '/evidence/#C-012' },
+  ],
+  yajna: [
+    { label: 'Anticipatory communities', href: '/framework/anticipatory-communities/' },
+    { label: 'Rural economy problem', href: '/problems/rural-economy/' },
+    { label: 'Glossary: go-seva', href: '/glossary/#go-seva' },
+  ],
+  'yama-and-niyama': [
+    { label: 'Beautiful action', href: '/framework/beautiful-action/' },
+    { label: 'Moral motivation', href: '/problems/moral-motivation/' },
+    { label: 'Glossary: ahiṃsā', href: '/glossary/#ahimsa' },
+  ],
+};

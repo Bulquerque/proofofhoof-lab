@@ -7,6 +7,7 @@ import { GLOSSARY } from '../../data/glossary';
 import { FRONTIER } from '../../data/frontier';
 import { SOURCES } from '../../data/sources';
 import { CHANGELOG } from '../../data/changelog';
+import { CLAIM_RELATED, GLOSSARY_RELATED } from '../../data/crossrefs';
 
 const plain = (value: unknown) =>
   String(value ?? '')
@@ -145,7 +146,7 @@ export const GET: APIRoute = async ({ site }) => {
       kind: 'claim',
       title: `${c.id} — ${c.statement}`,
       description: `${c.type} claim · confidence: ${c.confidence}`,
-      text: `${c.statement} ${c.evidence} ${c.counterpoint} ${c.layers.map((l) => `${l.role}: ${l.text}`).join(' ')}`,
+      text: `${c.statement} ${c.evidence} ${c.counterpoint} ${c.layers.map((l) => `${l.role}: ${l.text}`).join(' ')} ${(CLAIM_RELATED[c.id] ?? []).map((l) => l.label).join(' ')}`,
       path,
       url: abs(path),
       markdown: '/evidence.md',
@@ -164,7 +165,7 @@ export const GET: APIRoute = async ({ site }) => {
       kind: 'glossary',
       title: `${g.term}${g.transliteration ? ` — ${g.transliteration}` : ''}`,
       description: g.definition,
-      text: `${g.term} ${g.transliteration ?? ''} ${g.definition} ${(g.seeAlso ?? []).join(' ')}`,
+      text: `${g.term} ${g.transliteration ?? ''} ${g.definition} ${(g.seeAlso ?? []).join(' ')} ${(GLOSSARY_RELATED[g.slug] ?? []).map((l) => l.label).join(' ')}`,
       path,
       url: abs(path),
       markdown: '/glossary.md',

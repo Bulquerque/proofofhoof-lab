@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { CLAIMS, CLAIM_TYPES, CLAIM_CONFIDENCE } from '../../data/claims';
+import { CLAIM_RELATED } from '../../data/crossrefs';
 
 const byType = (t: string) => CLAIMS.filter((c) => c.type === t);
 const typeBlurb: Record<string, string> = {
@@ -108,6 +109,19 @@ const jsonLd = {
                     <dd>{layer.text}</dd>
                   </>
                 ))}
+                {CLAIM_RELATED[c.id]?.length > 0 && (
+                  <>
+                    <dt>Related</dt>
+                    <dd>
+                      {CLAIM_RELATED[c.id].map((l, i) => (
+                        <>
+                          {i > 0 && ' · '}
+                          <a href={l.href}>{l.label}</a>
+                        </>
+                      ))}
+                    </dd>
+                  </>
+                )}
                 <dt>Sources</dt>
                 <dd>
                   {c.sources.map((s, i) => (

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { GLOSSARY } from '../../data/glossary';
+import { GLOSSARY_RELATED } from '../../data/crossrefs';
 
 const categories = [...new Set(GLOSSARY.map((g) => g.category))];
 const pageHref: Record<string, string> = {
@@ -66,6 +67,17 @@ const jsonLd = {
                 </>
               ))}
               {g.source && <> · Source: <a href={`/sources/#${g.source}`}>{g.source}</a></>}
+            </p>
+          )}
+          {GLOSSARY_RELATED[g.slug]?.length > 0 && (
+            <p class="see">
+              Related:{' '}
+              {GLOSSARY_RELATED[g.slug].map((l, i) => (
+                <>
+                  {i > 0 && ' · '}
+                  <a href={l.href}>{l.label}</a>
+                </>
+              ))}
             </p>
           )}
         </article>

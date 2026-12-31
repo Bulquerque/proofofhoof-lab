@@ -6,6 +6,7 @@ import { GLOSSARY } from '../data/glossary';
 import { SOURCES } from '../data/sources';
 import { DEPTH_PATHS } from '../data/depth-paths';
 import { CHANGELOG } from '../data/changelog';
+import { CLAIM_RELATED, GLOSSARY_RELATED } from '../data/crossrefs';
 
 export type Twin = { slug: string; path: string; markdown: string };
 
@@ -272,7 +273,7 @@ ${CLAIMS.map((c) => `| [${c.id}](${abs(`/evidence/#${c.id}`)}) | ${c.type} | ${c
 
 ${CLAIMS.map(
   (c) =>
-    `## ${c.id} — ${c.type} · ${c.confidence}\n\n**${c.statement}**\n\n- **Evidence:** ${c.evidence}\n- **Counterpoint (Level 1):** ${c.counterpoint}\n${c.layers.map((layer, i) => `- **${layer.role} (Level ${i + 2}):** ${layer.text}`).join('\n')}\n- **Sources:** ${c.sources.map((s) => `${abs(`/sources/#${s}`)}`).join(', ')}\n- **Discussed at:** ${abs(c.page)}`,
+    `## ${c.id} — ${c.type} · ${c.confidence}\n\n**${c.statement}**\n\n- **Evidence:** ${c.evidence}\n- **Counterpoint (Level 1):** ${c.counterpoint}\n${c.layers.map((layer, i) => `- **${layer.role} (Level ${i + 2}):** ${layer.text}`).join('\n')}\n${(CLAIM_RELATED[c.id] ?? []).length ? `- **Related:** ${(CLAIM_RELATED[c.id] ?? []).map((l) => `[${l.label}](${abs(l.href)})`).join(' · ')}\n` : ''}- **Sources:** ${c.sources.map((s) => `${abs(`/sources/#${s}`)}`).join(', ')}\n- **Discussed at:** ${abs(c.page)}`,
 ).join('\n\n')}`,
   );
 
@@ -296,10 +297,12 @@ ${FRONTIER.map(
 
 Canonical terms used across the inquiry, with concise definitions, categories and cross-links.
 
-${GLOSSARY.map(
-  (g) =>
-    `## ${g.term}${g.transliteration ? ` *(${g.transliteration})*` : ''}\n\n**Category:** ${g.category}\n\n${g.definition}${g.seeAlso?.length ? `\n\nSee also: ${g.seeAlso.map((s) => `${s} (${abs(`/glossary/#${s}`)})`).join(', ')}` : ''}${g.source ? `\n\nSource: ${abs(`/sources/#${g.source}`)}` : ''}`,
-).join('\n\n')}`,
+${GLOSSARY.map((g) => {
+  const terms = new Set(GLOSSARY.map((x) => x.slug));
+  const see = (g.seeAlso ?? []).map((s) => `${s} (${abs(terms.has(s) ? `/glossary/#${s}` : s.startsWith('/') ? s : `/${s}/`)})`).join(', ');
+  const related = (GLOSSARY_RELATED[g.slug] ?? []).map((l) => `[${l.label}](${abs(l.href)})`).join(' · ');
+  return `## ${g.term}${g.transliteration ? ` *(${g.transliteration})*` : ''}\n\n**Category:** ${g.category}\n\n${g.definition}${see ? `\n\nSee also: ${see}` : ''}${related ? `\n\nRelated: ${related}` : ''}${g.source ? `\n\nSource: ${abs(`/sources/#${g.source}`)}` : ''}`;
+}).join('\n\n')}`,
   );
 
   // ---- sources ----

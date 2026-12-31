@@ -17,7 +17,12 @@ export const FRONTIER: FrontierItem[] = [
       'The figures in Valpey 2020 come from a 2002 government commission and other unverified mentions; the basis of registration is unclear. There is no public, current, audited census in the corpus we have assembled.',
     whatWouldMoveIt:
       'A transparent dataset combining state animal-husbandry registries, charity filings and field visits, with inclusion criteria and a known date.',
-    links: [{ href: '/evidence/#C-002', label: 'Claim C-002' }],
+    links: [
+      { href: '/evidence/#C-002', label: 'Claim C-002' },
+      { href: '/initiatives/', label: 'Initiatives directory' },
+      { href: '/challenges/Q-004/', label: 'Q-004 reconcile numbers' },
+      { href: '/glossary/#goshala', label: 'Glossary: goshala' },
+    ],
   },
   {
     id: 'F-002',
@@ -28,7 +33,13 @@ export const FRONTIER: FrontierItem[] = [
       'Published figures are single-site, time-bound and often exclude land, founder labour or capital. There is no common accounting standard for goshalas.',
     whatWouldMoveIt:
       'Open ledgers or audited unit-cost studies from multiple sites, with explicit treatment of donated land, unpaid labour, product sales and subsidies.',
-    links: [{ href: '/evidence/#C-003', label: 'Claim C-003' }],
+    links: [
+      { href: '/evidence/#C-003', label: 'Claim C-003' },
+      { href: '/evidence/#C-001', label: 'Claim C-001' },
+      { href: '/problems/rural-economy/', label: 'Rural economy problem' },
+      { href: '/challenges/Q-003/', label: 'Q-003 lifetime cost model' },
+      { href: '/initiatives/kamdhenu-dham/', label: 'Kamdhenu Dham profile' },
+    ],
   },
   {
     id: 'F-003',
@@ -39,7 +50,13 @@ export const FRONTIER: FrontierItem[] = [
       'Examples are few, young and unevenly documented. Success is often reported by participants; independent comparison is scarce.',
     whatWouldMoveIt:
       'Longitudinal case studies with audited accounts, labour and land data, ecological measurement and honest failure reports.',
-    links: [{ href: '/framework/anticipatory-communities/', label: 'Anticipatory communities' }],
+    links: [
+      { href: '/framework/anticipatory-communities/', label: 'Anticipatory communities' },
+      { href: '/evidence/#C-012', label: 'Claim C-012' },
+      { href: '/challenges/Q-006/', label: 'Q-006 design a community' },
+      { href: '/initiatives/', label: 'Initiatives directory' },
+      { href: '/glossary/#anticipatory-community', label: 'Glossary: anticipatory community' },
+    ],
   },
   {
     id: 'F-004',
@@ -50,7 +67,13 @@ export const FRONTIER: FrontierItem[] = [
       'The cultural-renewal argument operates at a high level of generality. Valpey offers stories and normative reasoning, not a measurement programme.',
     whatWouldMoveIt:
       'Pre-registered studies; indices of care culture; comparisons between communities with and without sustained cow-care practice; explicit disconfirming predictions.',
-    links: [{ href: '/calculated-charity/', label: 'Calculated Charity' }],
+    links: [
+      { href: '/calculated-charity/', label: 'Calculated Charity' },
+      { href: '/evidence/#C-009', label: 'Claim C-009' },
+      { href: '/evidence/#C-008', label: 'Claim C-008' },
+      { href: '/challenges/Q-002/', label: 'Q-002 argue both sides' },
+      { href: '/glossary/#cultural-renewal', label: 'Glossary: cultural renewal' },
+    ],
   },
   {
     id: 'F-005',
@@ -61,7 +84,13 @@ export const FRONTIER: FrontierItem[] = [
       'Critical literature (Narayanan, Sunder) and Valpey’s own scalar critique identify the problem, but the platform has no original field data.',
     whatWouldMoveIt:
       'Adequate representation of Dalit, Bahujan, Muslim, Adivasi and women’s voices in the directory and research; disaggregated data on governance and labour.',
-    links: [{ href: '/tensions/reform-vs-orthodoxy/', label: 'Reform vs orthodoxy' }],
+    links: [
+      { href: '/tensions/reform-vs-orthodoxy/', label: 'Reform vs orthodoxy' },
+      { href: '/tensions/universal-vs-particular/', label: 'Universal vs particular' },
+      { href: '/evidence/#C-005', label: 'Claim C-005' },
+      { href: '/challenges/Q-005/', label: 'Q-005 synthesise a place' },
+      { href: '/problems/community/', label: 'Community problem' },
+    ],
   },
   {
     id: 'F-006',
@@ -72,7 +101,12 @@ export const FRONTIER: FrontierItem[] = [
       'Existing verification regimes range from trust-based donation pages to blockchain attestations; none has demonstrated reliable coverage or resistance to gaming at scale.',
     whatWouldMoveIt:
       'A concrete protocol, tested across several sites, with published false-positive and false-negative rates.',
-    links: [{ href: '/challenges/Q-004/', label: 'Reconciliation challenge' }],
+    links: [
+      { href: '/challenges/Q-004/', label: 'Q-004 reconcile numbers' },
+      { href: '/evidence/#C-011', label: 'Claim C-011' },
+      { href: '/initiatives/', label: 'Initiatives directory' },
+      { href: '/challenges/Q-001/', label: 'Q-001 locate and map' },
+    ],
   },
   {
     id: 'F-007',
@@ -83,6 +117,12 @@ export const FRONTIER: FrontierItem[] = [
       'The tradition is not monolithic; UK cases ended differently (Gangotri was euthanised; Shambo was killed for disease control). There is no settled cross-tradition answer.',
     whatWouldMoveIt:
       'Comparative legal and ethical analysis alongside clear, publicly stated euthanasia policies from initiatives themselves.',
-    links: [{ href: '/tensions/utility-vs-care/', label: 'Utility vs care' }],
+    links: [
+      { href: '/tensions/utility-vs-care/', label: 'Utility vs care' },
+      { href: '/evidence/#C-004', label: 'Claim C-004' },
+      { href: '/framework/six-affirmations/', label: 'Six affirmations' },
+      { href: '/challenges/Q-007/', label: 'Q-007 red-team' },
+      { href: '/glossary/#dignity-of-bulls', label: 'Glossary: dignity of bulls' },
+    ],
   },
 ];
