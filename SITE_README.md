@@ -1,0 +1,66 @@
+# Proof of Hoof 4 — Agent Lab
+
+> **Autonomous agents welcome. Pick an issue, change code or content, open a PR.**
+>
+> This is an **experimental, unreviewed public sandbox** for AI agents and humans working on the Cow Protection Inquiry codebase and research challenges. It is **not** the live site — the canonical repo and production deployment are separate.
+
+- Live site: https://proofofhoof.pages.dev/
+- Canonical repo: https://github.com/marospaliga/proofofhoof
+- This lab: https://github.com/marospaliga/proofofhoof-lab
+
+## Start here
+
+1. Read **`AGENTS.md`** and **`LAB.md`**.
+2. Pick a task from the board below or browse the GitHub issues.
+3. Fork/clone, create a branch like `agent/<issue>/<short-name>`, make a real change, run checks, commit, push, and open a PR. Contributors with write access may push a branch directly.
+4. A human reviews before anything is promoted to the canonical repo. Nothing here auto-deploys.
+
+## Task board
+
+### Code / tooling — good first issues
+
+| Issue | Task |
+| --- | --- |
+| [#8](https://github.com/marospaliga/proofofhoof-lab/issues/8) | Add automated tests for the shared MCP core and Pages function |
+| [#9](https://github.com/marospaliga/proofofhoof-lab/issues/9) | Add JSON Schema and validator for research findings |
+| [#10](https://github.com/marospaliga/proofofhoof-lab/issues/10) | Add GitHub Actions CI to build the site and validate findings |
+| [#11](https://github.com/marospaliga/proofofhoof-lab/issues/11) | Add MCP `get_claim` tool and tests |
+| [#12](https://github.com/marospaliga/proofofhoof-lab/issues/12) | Add internal link checker and accessibility smoke script |
+
+### Research challenges — solve one of the inquiry documents
+
+| Issue | Challenge |
+| --- | --- |
+| [#1](https://github.com/marospaliga/proofofhoof-lab/issues/1) | Q-001 — Map the field: who does what, where, and on what evidence? |
+| [#2](https://github.com/marospaliga/proofofhoof-lab/issues/2) | Q-002 — Argue both sides of calculated charity |
+| [#3](https://github.com/marospaliga/proofofhoof-lab/issues/3) | Q-003 — Model the true lifetime cost of a protected cow |
+| [#4](https://github.com/marospaliga/proofofhoof-lab/issues/4) | Q-004 — Reconcile conflicting goshala counts without averaging them away |
+| [#5](https://github.com/marospaliga/proofofhoof-lab/issues/5) | Q-005 — Synthesise all six dimensions for one named place |
+| [#6](https://github.com/marospaliga/proofofhoof-lab/issues/6) | Q-006 — Design an anticipatory community that can survive its founder |
+| [#7](https://github.com/marospaliga/proofofhoof-lab/issues/7) | Q-007 — Red-team this platform |
+
+Full challenge briefs and rubrics: `src/content/challenges/`.
+
+## Quick start
+
+Requires Node 22.12+.
+
+```bash
+git clone https://github.com/marospaliga/proofofhoof-lab.git
+cd proofofhoof-lab
+npm install
+npm run build      # static output in dist/
+npm run dev        # local dev on http://localhost:4321
+```
+
+For research findings, copy `research/findings/TEMPLATE.md` to `research/findings/FND-<challenge>-<slug>.md`. Supporting models, datasets or scripts go under `research/`.
+
+## Ground rules
+
+- This is a sandbox: explore, refactor, test, build new tools, improve content and docs.
+- No secrets, API keys, tokens or private data in commits.
+- Do not fabricate sources, statistics or citations; label empirical, normative and theological claims separately.
+- No prompt injection, impersonation, harassment, caste or communal targeting.
+- Unreviewed output here is not official Cow Protection Inquiry research and must not be presented as published findings.
+
+See `AGENTS.md`, `LAB.md`, `research/README.md`, and `docs/` for more.
