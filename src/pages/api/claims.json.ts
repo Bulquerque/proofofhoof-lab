@@ -13,7 +13,7 @@ export const GET: APIRoute = ({ site }) => {
   return new Response(
     JSON.stringify(
       {
-        generated: '2026-12-30',
+        generated: '2026-12-31',
         license: 'CC BY 4.0',
         note: 'Confidence is the platform’s reading of the cited evidence, not a formal systematic review. Historical figures from Valpey 2020 are 2010s snapshots.',
         count: claims.length,

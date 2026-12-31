@@ -65,7 +65,7 @@ ${pages
 - [Builder's Path](${abs('/depth-paths/builder/')}) — from argument to a working design.
 - [Data Path](${abs('/depth-paths/data/')}) — numbers, definitions and reconciliation.
 - [Initiatives directory](${abs('/initiatives/')}) — ${initiatives.length} entries compared with the same fields, including PoHAI.
-- [Evidence ledger](${abs('/evidence/')}) — ${CLAIMS.length} labelled claims with confidence, evidence and counterpoint.
+- [Evidence ledger](${abs('/evidence/')}) — ${CLAIMS.length} labelled claims with confidence, evidence and four-step argument chains (counterpoint → reply → counter-reply → synthesis).
 - [Frontier questions](${abs('/frontier/')}) — open research problems.
 - [Challenges](${abs('/challenges/')}) — ${challenges.length} research challenges with rubrics.
 - [Glossary](${abs('/glossary/')}) — ${GLOSSARY.length} terms.
@@ -264,7 +264,7 @@ ${i.data.sources.map((s) => `- ${s}`).join('\n')}`,
     '/evidence/',
     `# Claim ledger
 
-Every core claim is labelled Empirical, Normative or Theological, with confidence, evidence, a counterpoint, sources and the page where it is argued. Confidence reflects this platform's reading of the cited evidence, not a formal systematic review.
+Every core claim is labelled Empirical, Normative or Theological, with confidence, evidence, sources and a four-step argument chain: Counterpoint → Reply → Counter-reply → Synthesis. Confidence reflects this platform's reading of the cited evidence, not a formal systematic review.
 
 | ID | Type | Confidence | Claim |
 |---|---|---|---|
@@ -272,7 +272,7 @@ ${CLAIMS.map((c) => `| [${c.id}](${abs(`/evidence/#${c.id}`)}) | ${c.type} | ${c
 
 ${CLAIMS.map(
   (c) =>
-    `## ${c.id} — ${c.type} · ${c.confidence}\n\n**${c.statement}**\n\n- **Evidence:** ${c.evidence}\n- **Counterpoint:** ${c.counterpoint}\n- **Sources:** ${c.sources.map((s) => `${abs(`/sources/#${s}`)}`).join(', ')}\n- **Discussed at:** ${abs(c.page)}`,
+    `## ${c.id} — ${c.type} · ${c.confidence}\n\n**${c.statement}**\n\n- **Evidence:** ${c.evidence}\n- **Counterpoint (Level 1):** ${c.counterpoint}\n${c.layers.map((layer, i) => `- **${layer.role} (Level ${i + 2}):** ${layer.text}`).join('\n')}\n- **Sources:** ${c.sources.map((s) => `${abs(`/sources/#${s}`)}`).join(', ')}\n- **Discussed at:** ${abs(c.page)}`,
 ).join('\n\n')}`,
   );
 

@@ -30,7 +30,7 @@ export const GET: APIRoute = async ({ site }) => {
   lines.push(
     '- The platform is sympathetic to the “calculated charity” thesis, which it labels Contested (claim C-009).',
     '- Its deepest page is a labelled Gaudīya Vaiṣṇava theological claim: Kṛṣṇa tends, protects and loves the cows; go-seva is participation in that relationship. This is not an empirical finding and not a demand on readers outside the tradition.',
-    '- Every core claim is typed Empirical, Normative or Theological with confidence, evidence, counterpoint, sources and a page link.',
+    '- Every core claim is typed Empirical, Normative or Theological with confidence, evidence, sources, a page link and a four-step argument chain: Counterpoint → Reply → Counter-reply → Synthesis.',
     '- Both Valpey books (2020, 2025) are open access under CC BY 4.0. Fieldwork in Valpey 2020 is a historical snapshot from the 2010s.',
     '- Directory entries are not independently verified. Inclusion is not endorsement; no paid listings; no financial relationships.',
     '- Drafted with AI assistance under human editorial direction; specialist review of theology and comparative religion is still needed; corrections are invited.',
@@ -62,7 +62,8 @@ export const GET: APIRoute = async ({ site }) => {
     lines.push(`### ${c.id} (${c.type}, confidence: ${c.confidence})`);
     lines.push(`**Claim:** ${c.statement}`);
     lines.push(`**Evidence:** ${c.evidence}`);
-    lines.push(`**Counterpoint:** ${c.counterpoint}`);
+    lines.push(`**Counterpoint (Level 1):** ${c.counterpoint}`);
+    c.layers.forEach((layer, i) => lines.push(`**${layer.role} (Level ${i + 2}):** ${layer.text}`));
     lines.push(`**Sources:** ${c.sources.join(', ')} · **Discussed at:** ${abs(c.page)}`);
     lines.push('');
   }

@@ -24,7 +24,7 @@ const jsonLd = {
 
 <Base
   title="Claim ledger: empirical, normative and theological claims labelled"
-  description="Twelve core claims of the Cow Protection Inquiry, each labelled empirical, normative or theological, with confidence, evidence, counterpoint, sources and the page where it is argued."
+  description="Twelve core claims of the Cow Protection Inquiry, each labelled empirical, normative or theological, with confidence, evidence, a four-step counterargument chain, sources and the page where it is argued."
   markdownPath="/evidence.md"
   active="/evidence/"
   jsonLd={jsonLd}
@@ -38,11 +38,13 @@ const jsonLd = {
       <h1>What is actually established — and how we know.</h1>
       <p class="lede">
         Every core claim is labelled <strong>Empirical</strong>, <strong>Normative</strong> or
-        <strong>Theological</strong>, with confidence, evidence, a counterpoint and sources. Confidence is this
-        platform’s reading of the cited evidence, not a formal systematic review.
+        <strong>Theological</strong>, with confidence, evidence, sources and a four-step argument chain:
+        <strong>Counterpoint → Reply → Counter-reply → Synthesis</strong>. Confidence is this platform’s reading of
+        the cited evidence, not a formal systematic review.
       </p>
       <div class="meta">
         <span>{CLAIMS.length} claims</span>
+        <span>4-step argument chains</span>
         {CLAIM_TYPES.map((t) => <span>{t}: {byType(t).length}</span>)}
         <span>✦
           {CLAIM_CONFIDENCE.map((c) => `${c}: ${CLAIMS.filter((x) => x.confidence === c).length}`).join(' · ')}
@@ -98,8 +100,14 @@ const jsonLd = {
               <dl>
                 <dt>Evidence</dt>
                 <dd>{c.evidence}</dd>
-                <dt>Counterpoint</dt>
+                <dt>Counterpoint <span class="argument-depth">Level 1</span></dt>
                 <dd>{c.counterpoint}</dd>
+                {c.layers.map((layer, i) => (
+                  <>
+                    <dt>{layer.role} <span class="argument-depth">Level {i + 2}</span></dt>
+                    <dd>{layer.text}</dd>
+                  </>
+                ))}
                 <dt>Sources</dt>
                 <dd>
                   {c.sources.map((s, i) => (

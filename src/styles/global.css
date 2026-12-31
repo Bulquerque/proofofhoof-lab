@@ -582,6 +582,10 @@ a.card:hover .more { color: var(--clay); }
 .anchor-link { text-decoration: none; color: var(--faint); }
 .anchor-link:hover { color: var(--clay); }
 
+/* ---------- claim argument depth ---------- */
+
+.argument-depth { margin-left: 6px; padding: 1px 5px; border: 1px solid var(--line); font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); vertical-align: middle; font-weight: 400; }
+
 /* ---------- FAQ & changelog ---------- */
 
 .faq-block { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); }

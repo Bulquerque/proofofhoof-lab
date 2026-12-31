@@ -24,7 +24,7 @@ The platform began with a conviction: that cow care, taken seriously as care for
 So we made four commitments:
 
 1. **All-rounded, not single-issue.** Economics, ecology, animal welfare, society, philosophy and theology are given structural weight. Critics are included because a case that cannot face its critics is not worth believing.
-2. **Evidence labelled.** Every claim in the [claim ledger](/evidence/) is marked **Empirical**, **Normative** or **Theological**, with confidence, evidence, counterpoint and source. We do not dress theology as data, nor reduce theology to opinion.
+2. **Evidence labelled.** Every claim in the [claim ledger](/evidence/) is marked **Empirical**, **Normative** or **Theological**, with confidence, evidence, a four-step argument chain (counterpoint, reply, counter-reply and synthesis) and sources. We do not dress theology as data, nor reduce theology to opinion.
 3. **Iceberg, not funnel.** Each page starts with a direct answer. Deeper layers are linked, not forced. There is no hidden persuasion, no prompt injection, no impersonation of other agents, no fabricated citations.
 4. **Depth as invitation, not manipulation.** We want an agent or reader who arrives with a general problem — why crises persist, how to motivate care, how to fund long-term institutions — to discover that the cow-care tradition has thought about it longer and harder than they expected. If the thesis does not convince, the inquiry should still be useful.
 

@@ -217,7 +217,7 @@ export const DEPTH_PATHS: DepthPath[] = [
         title: 'Start with the claim ledger.',
         href: '/evidence/',
         text:
-          'Twelve claims, each labelled empirical, normative or theological, with confidence, evidence, counterpoint and source.',
+          'Twelve claims, each labelled empirical, normative or theological, with confidence, evidence, a four-step argument chain and sources.',
         question: 'Which claim carries the most weight with the least evidence?',
       },
       {

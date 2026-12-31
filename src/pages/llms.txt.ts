@@ -70,7 +70,7 @@ export const GET: APIRoute = async ({ site }) => {
   for (const i of initiatives) {
     lines.push(`  - [${i.data.name}](${abs(entryPath('initiatives', i.id))}): ${i.data.location}; ${i.data.kind}.`);
   }
-  lines.push(`- [Claim ledger](${abs('/evidence/')}): empirical, normative and theological claims with confidence, evidence, counterpoint and sources.`);
+  lines.push(`- [Claim ledger](${abs('/evidence/')}): empirical, normative and theological claims with confidence, evidence, sources and four-step argument chains (counterpoint → reply → counter-reply → synthesis).`);
   lines.push(`- [Frontier questions](${abs('/frontier/')}): what the inquiry does not yet know.`);
   lines.push(`- [Glossary](${abs('/glossary/')}): canonical terms.`);
   lines.push(`- [Sources](${abs('/sources/')}): Valpey 2020 and 2025 (both open access, CC BY 4.0), primary texts, critics, project documents.`);
