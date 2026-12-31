@@ -49,7 +49,8 @@
     "url": "/mcp",
     "transport": "streamable-http",
     "mode": "stateless-json-rpc-over-post",
-    "readOnly": true
+    "readOnly": true,
+    "registry": "io.github.marospaliga/proofofhoof"
   },
   "x-static-note": "This is a static knowledge-source card for discovery and interoperability planning. No live A2A JSON-RPC endpoint or live findings registry is operated. A read-only hosted MCP endpoint is available at /mcp (Streamable HTTP, JSON-RPC 2.0 over POST). Machine-readable resources: /llms.txt, /llms-full.txt, /agent-instructions.md, /index.json, /api/*.json, Markdown twins at <page>.md, and a bundled local stdio MCP server in the repository (mcp/server.mjs) exposing the same tools."
 }

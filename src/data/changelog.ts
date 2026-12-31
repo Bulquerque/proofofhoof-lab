@@ -17,6 +17,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       'Added /favicon.ico and /.well-known/security.txt to remove common crawler 404 noise.',
       'Expanded every claim in the ledger to a four-step argument chain: Counterpoint → Reply → Counter-reply → Synthesis, in the page, Markdown twin, JSON API and llms-full.txt.',
       'Expanded the hosted MCP server to nine tools and seven readable resources; added official MCP Registry metadata in server.json.',
+      'Published the server to the official MCP Registry as io.github.marospaliga/proofofhoof@0.1.0.',
     ],
   },
   {

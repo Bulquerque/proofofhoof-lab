@@ -89,7 +89,7 @@ links/                       read-only symlinks to sibling POH repositories (nev
 
 ## MCP server
 
-A hosted read-only MCP endpoint is available at `https://proofofhoof.pages.dev/mcp` (stateless Streamable HTTP JSON-RPC 2.0 over POST, JSON responses). It is implemented in `functions/mcp.js` and deployed with the Cloudflare Pages site.
+A hosted read-only MCP endpoint is available at `https://proofofhoof.pages.dev/mcp` (stateless Streamable HTTP JSON-RPC 2.0 over POST, JSON responses). It is implemented in `functions/mcp.js` and deployed with the Cloudflare Pages site. The server is listed in the official MCP Registry as `io.github.marospaliga/proofofhoof` (metadata in `server.json`).
 
 ### Connect via MCP
 

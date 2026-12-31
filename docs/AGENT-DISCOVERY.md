@@ -90,7 +90,7 @@ Local stdio alternative:
 
 Submit only after confirming the current rules on each service; these are operator actions.
 
-- [x] Official MCP Registry metadata prepared in root `server.json` (`io.github.marospaliga/proofofhoof`); publish/verify with `mcp-publisher validate` and `mcp-publisher publish`.
+- [x] Official MCP Registry — published `io.github.marospaliga/proofofhoof@0.1.0` from root `server.json`; verified via `https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.marospaliga/proofofhoof`.
 - [ ] Smithery — submit the hosted Streamable HTTP endpoint and/or repository.
 - [ ] Glama — submit the MCP server listing.
 - [ ] mcp.so — submit the server with endpoint manifest.
