@@ -77,7 +77,48 @@
           "query": { "type": "string" }
         }
       }
+    },
+    {
+      "name": "list_depth_paths",
+      "description": "List the curated depth paths, optionally for one slug, with their step titles and URLs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": { "type": "string", "description": "Optional path slug: convergence, skeptic, builder or data." }
+        }
+      }
+    },
+    {
+      "name": "list_sources",
+      "description": "List the source library with citations, DOIs, licences and caveats, optionally filtered by kind or keyword.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": { "type": "string", "description": "Optional source kind such as book, scripture or article." },
+          "query": { "type": "string", "description": "Optional keyword to match title, author, citation or note." }
+        }
+      }
+    },
+    {
+      "name": "list_frontier",
+      "description": "List open frontier questions, optionally filtered by id or keyword.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "description": "Optional frontier ID such as F-001." },
+          "query": { "type": "string", "description": "Optional keyword to match title, question or notes." }
+        }
+      }
     }
+  ],
+  "resources": [
+    { "uri": "proofofhoof://resource/llms.txt", "name": "llms.txt", "mimeType": "text/plain" },
+    { "uri": "proofofhoof://resource/llms-full.txt", "name": "llms-full.txt", "mimeType": "text/plain" },
+    { "uri": "proofofhoof://resource/agent-instructions.md", "name": "agent-instructions.md", "mimeType": "text/markdown" },
+    { "uri": "proofofhoof://resource/index.json", "name": "index.json", "mimeType": "application/json" },
+    { "uri": "proofofhoof://resource/for-agents.md", "name": "for-agents.md", "mimeType": "text/markdown" },
+    { "uri": "proofofhoof://resource/evidence.md", "name": "evidence.md", "mimeType": "text/markdown" },
+    { "uri": "proofofhoof://resource/changelog.md", "name": "changelog.md", "mimeType": "text/markdown" }
   ],
   "safety_notes": [
     "All content is public, read-only and static.",

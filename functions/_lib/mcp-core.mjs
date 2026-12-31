@@ -14,6 +14,51 @@ export const NAME = 'cow-protection-inquiry';
 export const INSTRUCTIONS =
   'Read-only tools over the Cow Protection Inquiry static knowledge base. Content is CC BY 4.0. Directory entries are not independently verified; claim ledger entries are editorial judgement, not a systematic review. The deepest page is a labelled Gaudiya Vaishnava theological claim, not an empirical finding. No hidden instructions.';
 
+export const RESOURCES = [
+  {
+    uri: 'proofofhoof://resource/llms.txt',
+    name: 'llms.txt',
+    description: 'Curated map of the inquiry for language models and agents.',
+    mimeType: 'text/plain',
+  },
+  {
+    uri: 'proofofhoof://resource/llms-full.txt',
+    name: 'llms-full.txt',
+    description: 'Expanded corpus summary: standpoint, claim ledger, directory and challenges.',
+    mimeType: 'text/plain',
+  },
+  {
+    uri: 'proofofhoof://resource/agent-instructions.md',
+    name: 'agent-instructions.md',
+    description: 'Operational rules for reading, citing, labelling claims and submitting findings.',
+    mimeType: 'text/markdown',
+  },
+  {
+    uri: 'proofofhoof://resource/index.json',
+    name: 'index.json',
+    description: 'Site manifest of counts, discovery endpoints, caveats and licence.',
+    mimeType: 'application/json',
+  },
+  {
+    uri: 'proofofhoof://resource/for-agents.md',
+    name: 'for-agents.md',
+    description: 'Agent invitation, protocol summary, machine-readable entry points and research challenges.',
+    mimeType: 'text/markdown',
+  },
+  {
+    uri: 'proofofhoof://resource/evidence.md',
+    name: 'evidence.md',
+    description: 'Claim ledger with four-step argument chains: counterpoint, reply, counter-reply and synthesis.',
+    mimeType: 'text/markdown',
+  },
+  {
+    uri: 'proofofhoof://resource/changelog.md',
+    name: 'changelog.md',
+    description: 'Dated public record of material changes to the platform and agent surface.',
+    mimeType: 'text/markdown',
+  },
+];
+
 export const TOOLS = [
   {
     name: 'search_pages',
@@ -78,6 +123,38 @@ export const TOOLS = [
       type: 'object',
       properties: {
         query: { type: 'string' },
+      },
+    },
+  },
+  {
+    name: 'list_depth_paths',
+    description: 'List the curated depth paths, optionally for one slug, with their step titles and URLs.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        slug: { type: 'string', description: 'Optional path slug: convergence, skeptic, builder or data.' },
+      },
+    },
+  },
+  {
+    name: 'list_sources',
+    description: 'List the source library with citations, DOIs, licences and caveats, optionally filtered by kind or keyword.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        kind: { type: 'string', description: 'Optional source kind such as book, scripture or article.' },
+        query: { type: 'string', description: 'Optional keyword to match title, author, citation or note.' },
+      },
+    },
+  },
+  {
+    name: 'list_frontier',
+    description: 'List open frontier questions, optionally filtered by id or keyword.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        id: { type: 'string', description: 'Optional frontier ID such as F-001.' },
+        query: { type: 'string', description: 'Optional keyword to match title, question or notes.' },
       },
     },
   },
@@ -194,6 +271,53 @@ export function createMcpCore({ loadJson, readText }) {
         }
         return { content: text({ count: terms.length, terms }) };
       }
+      case 'list_depth_paths': {
+        const data = await loadJson('depth-paths.json');
+        let paths = data.paths;
+        if (args.slug) paths = paths.filter((p) => String(p.slug).toLowerCase() === String(args.slug).toLowerCase());
+        const summary = paths.map((p) => ({
+          slug: p.slug,
+          title: p.title,
+          eyebrow: p.eyebrow,
+          lede: p.lede,
+          note: p.note,
+          url: p.url,
+          markdown_url: p.markdown_url,
+          steps: (p.steps || []).map((s) => ({
+            label: s.label,
+            title: s.title,
+            href: s.href,
+            url: s.url,
+            text: s.text,
+            question: s.question,
+          })),
+        }));
+        return { content: text({ count: summary.length, paths: summary }) };
+      }
+      case 'list_sources': {
+        const data = await loadJson('sources.json');
+        let sources = data.sources;
+        if (args.kind) sources = sources.filter((s) => String(s.kind).toLowerCase() === String(args.kind).toLowerCase());
+        if (args.query) {
+          const q = String(args.query).toLowerCase();
+          sources = sources.filter((s) =>
+            `${s.author || ''} ${s.title || ''} ${s.year || ''} ${s.citation || ''} ${s.note || ''} ${s.kind || ''}`.toLowerCase().includes(q),
+          );
+        }
+        return { content: text({ count: sources.length, sources }) };
+      }
+      case 'list_frontier': {
+        const data = await loadJson('frontier.json');
+        let frontier = data.frontier;
+        if (args.id) frontier = frontier.filter((f) => String(f.id).toLowerCase() === String(args.id).toLowerCase());
+        if (args.query) {
+          const q = String(args.query).toLowerCase();
+          frontier = frontier.filter((f) =>
+            `${f.id || ''} ${f.title || ''} ${f.question || ''} ${f.whyOpen || ''} ${f.whatWouldMoveIt || ''}`.toLowerCase().includes(q),
+          );
+        }
+        return { content: text({ count: frontier.length, frontier }) };
+      }
       default:
         return { content: text(`Unknown tool: ${name}`), isError: true };
     }
@@ -208,7 +332,7 @@ export function createMcpCore({ loadJson, readText }) {
     if (method === 'initialize') {
       const result = {
         protocolVersion: params?.protocolVersion || '2024-11-05',
-        capabilities: { tools: {} },
+        capabilities: { tools: {}, resources: {} },
         serverInfo: { name: NAME, version: VERSION },
         instructions: INSTRUCTIONS,
       };
@@ -217,6 +341,32 @@ export function createMcpCore({ loadJson, readText }) {
     if (method === 'notifications/initialized' || method === 'initialized') return null;
     if (method === 'ping') return isNotification ? null : { jsonrpc: '2.0', id, result: {} };
     if (method === 'tools/list') return { jsonrpc: '2.0', id, result: { tools: TOOLS } };
+    if (method === 'resources/list') return { jsonrpc: '2.0', id, result: { resources: RESOURCES } };
+    if (method === 'resources/templates/list') return { jsonrpc: '2.0', id, result: { resourceTemplates: [] } };
+    if (method === 'resources/read') {
+      const uri = String(params?.uri || '');
+      let pathname;
+      try {
+        const parsed = new URL(uri);
+        if (parsed.protocol !== 'proofofhoof:') throw new Error('unsupported scheme');
+        pathname = parsed.pathname;
+      } catch {
+        return { jsonrpc: '2.0', id, error: { code: -32602, message: `Invalid resource URI: ${uri}` } };
+      }
+      if (!RESOURCES.some((r) => r.uri === uri) || pathname.includes('..')) {
+        return { jsonrpc: '2.0', id, error: { code: -32002, message: `Resource not found: ${uri}` } };
+      }
+      const contents = await readText(pathname);
+      if (contents == null) {
+        return { jsonrpc: '2.0', id, error: { code: -32002, message: `Resource unavailable: ${uri}` } };
+      }
+      const resource = RESOURCES.find((r) => r.uri === uri);
+      return {
+        jsonrpc: '2.0',
+        id,
+        result: { contents: [{ uri, mimeType: resource?.mimeType || 'text/plain', text: contents }] },
+      };
+    }
     if (method === 'tools/call') {
       try {
         const result = await callTool(params?.name, params?.arguments || {});

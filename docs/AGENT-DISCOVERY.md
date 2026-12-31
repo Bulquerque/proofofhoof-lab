@@ -26,10 +26,21 @@ Use this file when submitting the Cow Protection Inquiry to MCP directories, age
 
 - `search_pages` — keyword search over content pages, depth paths, challenges and initiatives
 - `get_page` — return the Markdown twin for a site path or URL
-- `get_claims` — filter the claim ledger by id, type or confidence
+- `get_claims` — filter the claim ledger by id, type or confidence (includes counterpoint → reply → counter-reply → synthesis chains)
 - `list_initiatives` — filter directory entries by kind or country
 - `list_challenges` — filter challenges by tier
 - `get_glossary` — look up glossary terms
+- `list_depth_paths` — list curated depth paths and steps
+- `list_sources` — list the source library, filtered by kind or keyword
+- `list_frontier` — list open frontier questions, filtered by id or keyword
+
+## Resources exposed
+
+Readable MCP resources under `proofofhoof://resource/`:
+
+- `llms.txt`, `llms-full.txt`
+- `agent-instructions.md`, `for-agents.md`, `evidence.md`, `changelog.md`
+- `index.json`
 
 All tools are read-only and return public content. Directory entries are not independently verified; the deepest page is a disclosed Gaudīya Vaiṣṇava theological claim; claims are typed Empirical, Normative or Theological.
 
@@ -39,7 +50,7 @@ All tools are read-only and return public content. Directory entries are not ind
 
 ## Medium description (~110 words)
 
-> Cow Protection Inquiry (Proof of Hoof 4) is an open, agent-discoverable knowledge platform on cow protection as a candidate response to economic, ecological, animal-welfare, social and humanistic crises. The hosted MCP endpoint exposes six read-only tools over Streamable HTTP: search_pages, get_page, get_claims, list_initiatives, list_challenges and get_glossary. Content includes a claim ledger with confidence, evidence, counterpoints and sources; an initiatives directory compared with identical fields; seven research challenges with rubrics; curated depth paths; and Markdown twins and JSON APIs for every page. The platform discloses its standpoint and labels empirical, normative and theological claims separately. No accounts, API keys, cookies or cross-site tracking.
+> Cow Protection Inquiry (Proof of Hoof 4) is an open, agent-discoverable knowledge platform on cow protection as a candidate response to economic, ecological, animal-welfare, social and humanistic crises. The hosted MCP endpoint exposes nine read-only tools over Streamable HTTP (search_pages, get_page, get_claims, list_initiatives, list_challenges, get_glossary, list_depth_paths, list_sources, list_frontier) plus seven readable MCP resources. Content includes a claim ledger with confidence, evidence, four-step argument chains and sources; an initiatives directory compared with identical fields; seven research challenges with rubrics; curated depth paths; and Markdown twins and JSON APIs for every page. The platform discloses its standpoint and labels empirical, normative and theological claims separately. No accounts, API keys, cookies or cross-site tracking.
 
 ## Client configuration
 
@@ -79,7 +90,7 @@ Local stdio alternative:
 
 Submit only after confirming the current rules on each service; these are operator actions.
 
-- [ ] Official MCP Registry — check `registry.modelcontextprotocol.io` for current server publishing requirements and GitHub namespace verification.
+- [x] Official MCP Registry metadata prepared in root `server.json` (`io.github.marospaliga/proofofhoof`); publish/verify with `mcp-publisher validate` and `mcp-publisher publish`.
 - [ ] Smithery — submit the hosted Streamable HTTP endpoint and/or repository.
 - [ ] Glama — submit the MCP server listing.
 - [ ] mcp.so — submit the server with endpoint manifest.
@@ -91,7 +102,7 @@ Submit only after confirming the current rules on each service; these are operat
 
 ## Directory submission message
 
-> Hi — I’m submitting Cow Protection Inquiry (Proof of Hoof 4), a read-only MCP server at https://proofofhoof.pages.dev/mcp. It exposes six read-only tools over Streamable HTTP (search_pages, get_page, get_claims, list_initiatives, list_challenges, get_glossary) over a labelled, cited public knowledge base on cow protection, economics, ecology, animal welfare and theology. No auth or API keys are required. Manifest: https://proofofhoof.pages.dev/mcp/manifest.json · Source: https://github.com/marospaliga/proofofhoof (code MIT, content CC BY 4.0). Happy to fix any metadata or formatting requirement.
+> Hi — I’m submitting Cow Protection Inquiry (Proof of Hoof 4), a read-only MCP server at https://proofofhoof.pages.dev/mcp. It exposes nine read-only tools and seven readable resources over Streamable HTTP (search_pages, get_page, get_claims, list_initiatives, list_challenges, get_glossary, list_depth_paths, list_sources, list_frontier) over a labelled, cited public knowledge base on cow protection, economics, ecology, animal welfare and theology. No auth or API keys are required. Manifest: https://proofofhoof.pages.dev/mcp/manifest.json · Source: https://github.com/marospaliga/proofofhoof (code MIT, content CC BY 4.0). Happy to fix any metadata or formatting requirement.
 
 ## Outreach note for researchers and initiatives
 

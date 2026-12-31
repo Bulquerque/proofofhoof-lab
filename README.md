@@ -122,16 +122,21 @@ npm run build
 node mcp/server.mjs
 ```
 
-It speaks newline-delimited JSON-RPC 2.0 on stdin/stdout and exposes:
+Both transports expose newline/JSON-RPC tools:
 
 - `search_pages` — keyword search over pages, hubs, paths, challenges and initiatives
 - `get_page` — return the Markdown twin for a site path or URL
-- `get_claims` — filter the claim ledger by id, type or confidence
+- `get_claims` — filter the claim ledger by id, type or confidence (includes four-step argument chains)
 - `list_initiatives` — filter directory entries by kind or country
 - `list_challenges` — filter challenges by tier
 - `get_glossary` — look up glossary terms
+- `list_depth_paths` — list curated depth paths and their steps
+- `list_sources` — list the source library, filtered by kind or keyword
+- `list_frontier` — list open frontier questions, filtered by id or keyword
 
-All content is read-only and public. Historical figures from Valpey 2020 remain 2010s snapshots in tool output. The manifest is at `/mcp/manifest.json`; the hosted endpoint is `/mcp` and the local stdio fallback is `node mcp/server.mjs`.
+MCP `resources/list` and `resources/read` expose readable resources under `proofofhoof://resource/`: `llms.txt`, `llms-full.txt`, `agent-instructions.md`, `index.json`, `for-agents.md`, `evidence.md` and `changelog.md`.
+
+All content is read-only and public. Historical figures from Valpey 2020 remain 2010s snapshots in tool output. The manifest is at `/mcp/manifest.json`, the official Registry metadata is in `server.json`, the hosted endpoint is `/mcp` and the local stdio fallback is `node mcp/server.mjs`.
 
 ## Publishing checklist
 
