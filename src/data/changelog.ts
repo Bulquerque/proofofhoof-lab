@@ -14,6 +14,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       'Verified the site in Google Search Console and Bing Webmaster Tools; submitted sitemap.xml and all 57 URLs to IndexNow.',
       'Added privacy-friendly aggregate analytics and updated privacy wording across the site and documentation.',
       'Added an RSS feed at /rss.xml, an Open Graph / Twitter share image, FAQ structured data and this public changelog.',
+      'Added /favicon.ico and /.well-known/security.txt to remove common crawler 404 noise.',
     ],
   },
   {

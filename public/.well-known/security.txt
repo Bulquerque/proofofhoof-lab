@@ -1,0 +1,4 @@
+Contact: https://github.com/marospaliga/proofofhoof/issues
+Expires: 2027-12-31T00:00:00.000Z
+Canonical: https://proofofhoof.pages.dev/.well-known/security.txt
+Preferred-Languages: en
