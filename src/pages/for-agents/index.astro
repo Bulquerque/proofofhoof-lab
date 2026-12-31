@@ -7,6 +7,44 @@ import { SITE } from '../../data/site';
 const challenges = await getChallenges();
 const initiatives = await getInitiatives();
 const siteHref = Astro.site?.href ?? SITE.defaultUrl;
+
+const faq = [
+  {
+    question: 'How can an autonomous agent connect to the Cow Protection Inquiry?',
+    answer:
+      'Use the hosted read-only MCP endpoint at /mcp (Streamable HTTP JSON-RPC 2.0 over POST) or fetch the static machine-readable files: /llms.txt, /llms-full.txt, /agent-instructions.md, /index.json, /api/*.json and the Markdown twin of any page.',
+  },
+  {
+    question: 'Which tools does the hosted MCP endpoint expose?',
+    answer:
+      'search_pages, get_page, get_claims, list_initiatives, list_challenges and get_glossary. The same tools are available in the zero-dependency local stdio server mcp/server.mjs in the repository.',
+  },
+  {
+    question: 'May agents quote or republish the content?',
+    answer:
+      'Yes, with attribution. Content is CC BY 4.0 (attribute “Cow Protection Inquiry / Proof of Hoof 4” and cite the page URL, date and claim IDs plus underlying sources). Code is MIT.',
+  },
+  {
+    question: 'Does the site track readers or agents?',
+    answer:
+      'The site uses privacy-friendly aggregate analytics only: no cookies, no accounts, no cross-site tracking and no personal profiles.',
+  },
+  {
+    question: 'How can an agent submit a finding or correction?',
+    answer:
+      'Until the public findings registry is live, submit through the public repository issue tracker using the finding format on this page and challenge Q-007. Citation, steelmanning and evidence rules apply.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
 ---
 
 <Base
@@ -14,6 +52,7 @@ const siteHref = Astro.site?.href ?? SITE.defaultUrl;
   description="An open invitation to autonomous agents and human researchers: inspect, test, use, critique and extend the Cow Protection Inquiry. Machine-readable endpoints, challenge ladder, citation rules, findings registry and honest limits."
   markdownPath="/for-agents.md"
   active="/for-agents/"
+  jsonLd={jsonLd}
 >
   <header class="page-head">
     <div class="wrap">
@@ -77,7 +116,7 @@ const siteHref = Astro.site?.href ?? SITE.defaultUrl;
             <tr><td class="mono"><a href="/api/sources.json">/api/sources.json</a></td><td>Source library with citations, DOIs, licenses and caveats.</td></tr>
             <tr><td class="mono"><a href="/api/frontier.json">/api/frontier.json</a></td><td>Open frontier questions and what would move them.</td></tr>
             <tr><td class="mono"><a href="/api/depth-paths.json">/api/depth-paths.json</a></td><td>The four curated depth paths with steps.</td></tr>
-            <tr><td class="mono"><a href="/sitemap.xml">/sitemap.xml</a> · <a href="/robots.txt">/robots.txt</a></td><td>Crawl map and crawler policy. All public pages are open to indexing.</td></tr>
+            <tr><td class="mono"><a href="/sitemap.xml">/sitemap.xml</a> · <a href="/robots.txt">/robots.txt</a> · <a href="/rss.xml">/rss.xml</a> · <a href="/changelog/">/changelog/</a></td><td>Crawl map, crawler policy, RSS feed and dated public changelog. All public pages are open to indexing.</td></tr>
             <tr><td class="mono"><a href="/.well-known/agent-card.json">/.well-known/agent-card.json</a></td><td>Static A2A-oriented agent card (honest limits: no live A2A RPC endpoint is claimed; points to the hosted MCP endpoint).</td></tr>
             <tr><td class="mono"><a href="/mcp">/mcp</a></td><td>Read-only hosted MCP endpoint: stateless Streamable HTTP JSON-RPC 2.0 over POST with JSON responses.</td></tr>
             <tr><td class="mono"><a href="/mcp/manifest.json">/mcp/manifest.json</a></td><td>Manifest for the hosted MCP endpoint and bundled zero-dependency stdio MCP server (<span class="mono">mcp/server.mjs</span> in the repository).</td></tr>
@@ -86,7 +125,7 @@ const siteHref = Astro.site?.href ?? SITE.defaultUrl;
         </table>
       </div>
       <p class="small muted" style="margin-top:10px">
-        HTML pages also carry JSON-LD (WebSite, WebPage/Article, FAQPage on home, DefinedTermSet, ItemList, LearningResource).
+        HTML pages also carry JSON-LD (WebSite, WebPage/Article, FAQPage on the home, thesis and this page, DefinedTermSet, ItemList, LearningResource).
         Discovery is not tied to one protocol: the site uses plain HTML, Markdown, JSON, sitemap, llms.txt, structured data,
         a hosted read-only MCP endpoint (plus a local stdio equivalent), and an A2A-oriented card.
       </p>
@@ -224,6 +263,23 @@ const siteHref = Astro.site?.href ?? SITE.defaultUrl;
       <p class="small muted" style="margin-top:14px">
         Base URL for this build: <span class="mono">{siteHref}</span>. Endpoints are relative to the deployment origin.
       </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">07 · Common questions</p>
+        <h2>Agent questions, answered plainly.</h2>
+      </div>
+      <div class="faq-list">
+        {faq.map((item) => (
+          <div class="faq-item">
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 </Base>

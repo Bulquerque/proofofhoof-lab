@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CHANGELOG } from '../../data/changelog';
+import { prettyDate } from '../../lib/content';
+import { SITE } from '../../data/site';
+---
+
+<Base
+  title="Changelog and updates"
+  description="A public record of changes to the Cow Protection Inquiry: launch, agent discovery, search verification, analytics and technical polish."
+  markdownPath="/changelog.md"
+  active="/changelog/"
+>
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><span aria-current="page">Changelog</span>
+      </nav>
+      <p class="eyebrow">Public record · site updates</p>
+      <h1>Changelog and updates.</h1>
+      <p class="lede">
+        A dated record of material changes to the platform, its agent surface and its public infrastructure. Content
+        corrections are recorded on the pages themselves and in the public repository.
+      </p>
+      <div class="meta">
+        <span>Updated {prettyDate(SITE.updated)}</span>
+        <span>Subscribe: <a href="/rss.xml">/rss.xml</a></span>
+        <span>Markdown twin: <a href="/changelog.md">/changelog.md</a></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="border-top:0">
+    <div class="wrap">
+      {CHANGELOG.map((entry) => (
+        <article class="changelog-entry">
+          <p class="eyebrow">{prettyDate(entry.date)}</p>
+          <h2>{entry.title}</h2>
+          <ul>
+            {entry.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      ))}
+      <p class="small muted" style="margin-top:22px">
+        Source history: <a href="https://github.com/marospaliga/proofofhoof/commits/main" rel="noopener noreferrer">github.com/marospaliga/proofofhoof</a>.
+        Content changes are CC BY 4.0; code changes are MIT.
+      </p>
+    </div>
+  </section>
+</Base>

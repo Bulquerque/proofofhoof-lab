@@ -89,7 +89,7 @@ export const GET: APIRoute = async ({ site }) => {
   lines.push(`- [pages.json](${abs('/api/pages.json')}): all content URLs and Markdown twins.`);
   lines.push(`- [claims.json](${abs('/api/claims.json')}) · [initiatives.json](${abs('/api/initiatives.json')}) · [challenges.json](${abs('/api/challenges.json')}) · [glossary.json](${abs('/api/glossary.json')}) · [sources.json](${abs('/api/sources.json')}) · [frontier.json](${abs('/api/frontier.json')}) · [depth-paths.json](${abs('/api/depth-paths.json')})`);
   lines.push('- Markdown twins: append `.md` to any page path (e.g. /problems/rural-economy.md, /evidence.md, /theology/krishna-and-the-cows.md).');
-  lines.push(`- [sitemap.xml](${abs('/sitemap.xml')}) · [robots.txt](${abs('/robots.txt')})`);
+  lines.push(`- [sitemap.xml](${abs('/sitemap.xml')}) · [robots.txt](${abs('/robots.txt')}) · [RSS feed](${abs('/rss.xml')}) · [Changelog](${abs('/changelog/')})`);
   lines.push(`- [Agent card](${abs('/.well-known/agent-card.json')}) (static, A2A-oriented; no live A2A RPC endpoint claimed) · [MCP manifest](${abs('/mcp/manifest.json')}) (hosted endpoint plus bundled stdio server in repo).`);
   lines.push(`- [Hosted MCP endpoint](${abs('/mcp')}): read-only Streamable HTTP JSON-RPC 2.0 over POST (stateless, JSON responses), tools: search_pages, get_page, get_claims, list_initiatives, list_challenges, get_glossary. Local stdio equivalent: \`node mcp/server.mjs\` in the repository.`);
   lines.push('');

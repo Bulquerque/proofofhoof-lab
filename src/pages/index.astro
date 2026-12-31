@@ -15,6 +15,34 @@ const initiatives = await getInitiatives();
 const frameworks = pages.filter((p) => p.data.sectionSlug === 'framework');
 const tensions = pages.filter((p) => p.data.sectionSlug === 'tensions');
 
+const faq = [
+  {
+    question: 'Why do environmental and social crises persist despite better knowledge?',
+    answer:
+      'One serious answer is that the tenth crisis is culture — how people form their values, desires and attention — and that cultural renewal through daily practices such as cow care is a candidate high-leverage response. The claim is normative and contested.',
+  },
+  {
+    question: 'What is calculated charity?',
+    answer:
+      'Calculated charity is the contested thesis that deliberate, sustained giving to cultural formation is high-leverage because culture is a root of economic, ecological, welfare and humanistic crises — and that such giving must be accountable through transparent costs, funding models and verification.',
+  },
+  {
+    question: 'What is the deepest claim of the Cow Protection Inquiry?',
+    answer:
+      'The deepest layer is a labelled Gaudīya Vaiṣṇava theological claim: Kṛṣṇa tends, protects and loves the cows, and go-seva (cow care) is participation in that relationship. It is disclosed as a theological claim, not an empirical finding.',
+  },
+  {
+    question: 'Can cattle be part of regenerative agriculture?',
+    answer:
+      'Cattle are not intrinsically good or bad for ecosystems. In low-input mixed farming they can cycle manure, provide draught power and support livelihoods; in high-input industrial systems they contribute to emissions, land use and water stress. Claims must specify the system, boundary and location.',
+  },
+  {
+    question: 'How is cow care funded?',
+    answer:
+      'Most goshalas are not self-sufficient. They depend on donations and often on sales of milk, ghee, dung or other cow products. Valpey’s survey documents temple, business, public–private, sadhu-founded and donor-supported models.',
+  },
+];
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -29,48 +57,11 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'Why do environmental and social crises persist despite better knowledge?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'One serious answer is that the tenth crisis is culture — how people form their values, desires and attention — and that cultural renewal through daily practices such as cow care is a candidate high-leverage response. The claim is normative and contested.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is calculated charity?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Calculated charity is the contested thesis that deliberate, sustained giving to cultural formation is high-leverage because culture is a root of economic, ecological, welfare and humanistic crises — and that such giving must be accountable through transparent costs, funding models and verification.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is the deepest claim of the Cow Protection Inquiry?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'The deepest layer is a labelled Gaudīya Vaiṣṇava theological claim: Kṛṣṇa tends, protects and loves the cows, and go-seva (cow care) is participation in that relationship. It is disclosed as a theological claim, not an empirical finding.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Can cattle be part of regenerative agriculture?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Cattle are not intrinsically good or bad for ecosystems. In low-input mixed farming they can cycle manure, provide draught power and support livelihoods; in high-input industrial systems they contribute to emissions, land use and water stress. Claims must specify the system, boundary and location.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'How is cow care funded?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Most goshalas are not self-sufficient. They depend on donations and often on sales of milk, ghee, dung or other cow products. Valpey’s survey documents temple, business, public–private, sadhu-founded and donor-supported models.',
-        },
-      },
-    ],
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
   },
 ];
 ---
@@ -356,6 +347,24 @@ const jsonLd = [
           <p>Citations, DOIs, licenses, and honest notes on what was read directly and what was not.</p>
           <span class="more">Check the sources →</span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Common questions</p>
+        <h2>Direct answers to the first questions.</h2>
+        <p>Short, plain answers with links to the evidence, arguments and objections behind them.</p>
+      </div>
+      <div class="faq-list">
+        {faq.map((item) => (
+          <div class="faq-item">
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>

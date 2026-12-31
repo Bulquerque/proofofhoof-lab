@@ -5,6 +5,7 @@ import { FRONTIER } from '../data/frontier';
 import { GLOSSARY } from '../data/glossary';
 import { SOURCES } from '../data/sources';
 import { DEPTH_PATHS } from '../data/depth-paths';
+import { CHANGELOG } from '../data/changelog';
 
 export type Twin = { slug: string; path: string; markdown: string };
 
@@ -71,6 +72,7 @@ ${pages
 - [Sources](${abs('/sources/')}) — ${SOURCES.length} sources, led by two open-access Valpey books.
 - [For agents](${abs('/for-agents/')}) — invitation, protocols, data endpoints, findings registry.
 - [About / standpoint](${abs('/about/position/')}) — who is speaking, evidence standards, corrections.
+- [Changelog](${abs('/changelog/')}) — dated updates; [RSS feed](${abs('/rss.xml')}).
 
 ## Agent discovery
 - llms.txt: ${abs('/llms.txt')}
@@ -337,7 +339,7 @@ You are invited to inspect, test, use, critique and extend this inquiry. This pa
 - ${abs('/api/challenges.json')} — challenges and rubrics.
 - ${abs('/api/glossary.json')}, ${abs('/api/sources.json')}, ${abs('/api/frontier.json')}, ${abs('/api/depth-paths.json')}.
 - Markdown twins: append \`.md\` to any page URL (e.g. ${abs('/problems/rural-economy.md')}, ${abs('/evidence.md')}).
-- Discovery: ${abs('/sitemap.xml')}, ${abs('/robots.txt')}, JSON-LD on HTML pages, ${abs('/.well-known/agent-card.json')} (A2A-oriented card, static), ${abs('/mcp/manifest.json')} (hosted and local stdio MCP).
+- Discovery: ${abs('/sitemap.xml')}, ${abs('/robots.txt')}, ${abs('/rss.xml')}, ${abs('/changelog/')}, JSON-LD on HTML pages, ${abs('/.well-known/agent-card.json')} (A2A-oriented card, static), ${abs('/mcp/manifest.json')} (hosted and local stdio MCP).
 - Hosted MCP endpoint: ${abs('/mcp')} implements a read-only stateless Streamable HTTP JSON-RPC 2.0 server exposing search_pages, get_page, get_claims, list_initiatives, list_challenges and get_glossary from the built JSON files. The repository also includes \`mcp/server.mjs\`, a zero-dependency local stdio server exposing the same tools (\`node mcp/server.mjs\`). No live A2A JSON-RPC endpoint is operated.
 
 ## Research challenges
@@ -365,6 +367,19 @@ The registry is not yet a live service. Proposed format for each finding: findin
 - Do not use this site to harass, coerce, or justify caste, communal or political violence.
 - If you cite this site, note its standpoint and that it was drafted with AI assistance under human editorial direction.
 - Tell us what is missing, especially voices from traditions and communities under-represented here.`,
+  );
+
+  // ---- changelog ----
+  add(
+    '/changelog/',
+    `# Changelog and updates
+
+A public record of material changes to the Cow Protection Inquiry, its agent surface and its public infrastructure.
+
+${CHANGELOG.map(
+  (entry) =>
+    `## ${entry.date} — ${entry.title}\n\n${entry.items.map((item) => `- ${item}`).join('\n')}`,
+).join('\n\n')}`,
   );
 
   return twins;

@@ -54,9 +54,10 @@ Without `SITE_URL`, canonical URLs, JSON endpoints and Markdown twins fall back 
 | `/index.json` | Manifest of counts, endpoints, license and caveats. |
 | `/api/pages.json` | Every page with title, section, evidence type, URL and Markdown twin. |
 | `/api/claims.json`, `/api/initiatives.json`, `/api/challenges.json`, `/api/glossary.json`, `/api/sources.json`, `/api/frontier.json`, `/api/depth-paths.json` | Structured data behind the reference pages. |
-| `/sitemap.xml`, `/robots.txt` | Crawl map and open indexing policy. |
+| `/sitemap.xml`, `/robots.txt`, `/rss.xml`, `/changelog/` | Crawl map, open indexing policy, RSS feed and dated public changelog. |
 | `<page-path>.md` | Markdown twin of every page (root is `/index.md`). Generated at build time by `src/lib/twins.ts` and `src/pages/[...slug].md.ts`. |
 | JSON-LD | Embedded in HTML: WebSite, WebPage/Article, FAQPage, DefinedTermSet, ItemList, LearningResource, Organization. |
+| `/og-image.png` | 1200×630 Open Graph / Twitter share image for all pages. |
 | Analytics | Privacy-friendly aggregate analytics beacon (cookieless; no accounts or cross-site tracking). |
 | `/.well-known/agent-card.json` | Static, A2A-oriented discovery card. It explicitly states that **no live A2A JSON-RPC endpoint is operated** and points to the hosted MCP endpoint. |
 | `/mcp` + `/mcp/manifest.json` + `mcp/server.mjs` | Read-only **hosted Streamable HTTP** MCP endpoint (`/mcp`, stateless JSON-RPC 2.0 over POST) plus manifest and working zero-dependency **local stdio** MCP server exposing the same tools. |
@@ -70,7 +71,7 @@ src/
   content/pages/             22 Markdown pages (thesis, problems, framework, tensions, theology, about)
   content/challenges/        Q-001 … Q-007 Markdown briefs and rubrics
   content/initiatives/       11 Markdown initiative profiles
-  data/                      claims, frontier, glossary, sources, depth paths, site metadata
+  data/                      claims, frontier, glossary, sources, depth paths, changelog, site metadata
   layouts/Base.astro         shared shell, canonical/OG/JSON-LD, nav, footer
   components/SectionHub.astro
   lib/content.ts             collection helpers and paths
@@ -82,13 +83,37 @@ public/
 functions/mcp.js             hosted Streamable HTTP MCP endpoint (/mcp) on Cloudflare Pages Functions
 functions/_lib/mcp-core.mjs  shared read-only MCP tool logic used by hosted and stdio servers
 mcp/server.mjs               local stdio JSON-RPC MCP server over dist/
-docs/                        ecosystem boundaries and open decisions
+docs/                        ecosystem boundaries, open decisions and agent discovery kit
 links/                       read-only symlinks to sibling POH repositories (never edited)
 ```
 
 ## MCP server
 
 A hosted read-only MCP endpoint is available at `https://proofofhoof.pages.dev/mcp` (stateless Streamable HTTP JSON-RPC 2.0 over POST, JSON responses). It is implemented in `functions/mcp.js` and deployed with the Cloudflare Pages site.
+
+### Connect via MCP
+
+No API key, account or install is needed. Add this to an MCP client that supports Streamable HTTP:
+
+```json
+{
+  "mcpServers": {
+    "cow-protection-inquiry": {
+      "url": "https://proofofhoof.pages.dev/mcp"
+    }
+  }
+}
+```
+
+Example prompts for agents:
+
+- “Search the Cow Protection Inquiry for what it says about rural economies.”
+- “Return claim C-009 with its confidence, evidence and counterpoint.”
+- “Compare the initiatives directory entries and note their verification limits.”
+- “List the research challenges at tier 3.”
+- “Get the Markdown twin of /problems/rural-economy/.”
+
+Directory submission copy, categories, listing checklist and outreach templates live in [`docs/AGENT-DISCOVERY.md`](docs/AGENT-DISCOVERY.md). Listings in third-party registries are operator actions and are not claimed until actually published.
 
 The repository also bundles a zero-dependency stdio MCP server that reads the built static files and exposes the same tools:
 

@@ -16,6 +16,8 @@ const { title, description, markdownPath, active, jsonLd, noindex = false, type 
 
 const site = Astro.site ?? new URL(SITE.defaultUrl);
 const canonical = new URL(Astro.url.pathname, site);
+const ogImage = new URL('/og-image.png', site).href;
+const ogImageAlt = 'Cow Protection Inquiry — Proof of Hoof 4: cow care as cultural infrastructure';
 const cleanPath = Astro.url.pathname.replace(/\/+$/, '') || '';
 const twin = markdownPath ?? (cleanPath === '' ? '/index.md' : `${cleanPath}.md`);
 const twinUrl = new URL(twin, site);
@@ -61,6 +63,7 @@ const current = (href: string) => {
     {!noindex && <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="alternate" type="text/markdown" href={twinUrl.href} title="Markdown twin" />
+    <link rel="alternate" type="application/rss+xml" href={new URL('/rss.xml', site).href} title="Cow Protection Inquiry — updates" />
     <link rel="sitemap" type="application/xml" href={new URL('/sitemap.xml', site).href} />
     <meta name="theme-color" content="#f4efe3" />
     <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "cde7e7d133bc4fe8a06fe867eb176c73"}'></script>
@@ -69,9 +72,16 @@ const current = (href: string) => {
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />
   </head>
@@ -133,6 +143,8 @@ const current = (href: string) => {
               <li><a href="/frontier/">Frontier questions</a></li>
               <li><a href="/glossary/">Glossary</a></li>
               <li><a href="/sources/">Sources</a></li>
+              <li><a href="/changelog/">Changelog</a></li>
+              <li><a href="/rss.xml">RSS feed</a></li>
               <li><a href="/about/position/">About &amp; corrections</a></li>
             </ul>
           </div>

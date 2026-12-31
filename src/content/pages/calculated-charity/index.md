@@ -12,6 +12,15 @@ tags:
   - cost effectiveness
   - thesis
 evidence: "thesis"
+faq:
+  - question: "Is calculated charity the same as cheap charity?"
+    answer: "No. Calculated charity is not about giving less; it is about giving deliberately to cultural formation and making the giving accountable through transparent costs, funding models and verification."
+  - question: "What evidence supports calculated charity?"
+    answer: "The platform treats it as a contested thesis (claim C-009). Valpey’s Yoga and Animal Ethics (2025) supplies the theory of cultural renewal, and Cow Care in Hindu Animal Ethics (2020) documents how goshalas actually operate. Long-run cultural leverage is not established by controlled evidence here, and direct service or animal-welfare interventions may show nearer-term results."
+  - question: "What are the strongest objections?"
+    answer: "Material deprivation can make ‘culture is the root’ seem evasive; direct service can show results sooner; cow protection is entangled with caste and politics; some goshalas have welfare problems; and ‘culture’ is hard to measure. Each objection is stated on the page or linked from it."
+  - question: "What would make the thesis true or false?"
+    answer: "Evidence of durable formation through cow care, spillover into families and institutions, favourable leverage compared with alternatives, and no displacement of harm onto vulnerable people or animals. None is established by a single study, and this platform has not run original field trials."
 ---
 
 **Calculated charity is the hypothesis that deliberate, sustained giving to cultural formation is high-leverage — because culture is the root that economic, ecological, welfare and humanistic crises share — and that such giving must be made accountable through transparent costs, funding models and verification.** On this site, cow care is the central worked example of that hypothesis, not a proven conclusion.

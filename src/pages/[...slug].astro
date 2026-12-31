@@ -30,21 +30,37 @@ const headings = [...(entry.body ?? '').matchAll(/^##\s+(.+)$/gm)].map((m) => {
 });
 
 const isKeystone = entry.id === 'theology/krishna-and-the-cows';
+const faq = entry.data.faq ?? [];
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: entry.data.title,
-  description: entry.data.description,
-  url: new URL(path, Astro.site ?? 'http://localhost:4321').href,
-  dateModified: entry.data.updated,
-  articleSection: entry.data.section,
-  keywords: entry.data.tags.join(', '),
-  author: { '@type': 'Organization', name: 'Proof of Hoof 4' },
-  publisher: { '@type': 'Organization', name: 'Proof of Hoof 4' },
-  license: 'https://creativecommons.org/licenses/by/4.0/',
-  isPartOf: { '@type': 'WebSite', name: 'Cow Protection Inquiry' },
-};
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: entry.data.title,
+    description: entry.data.description,
+    url: new URL(path, Astro.site ?? 'http://localhost:4321').href,
+    dateModified: entry.data.updated,
+    articleSection: entry.data.section,
+    keywords: entry.data.tags.join(', '),
+    author: { '@type': 'Organization', name: 'Proof of Hoof 4' },
+    publisher: { '@type': 'Organization', name: 'Proof of Hoof 4' },
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    isPartOf: { '@type': 'WebSite', name: 'Cow Protection Inquiry' },
+  },
+  ...(faq.length > 0
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faq.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: { '@type': 'Answer', text: item.answer },
+          })),
+        },
+      ]
+    : []),
+];
 ---
 
 <Base
@@ -85,6 +101,19 @@ const jsonLd = {
         </div>
       )}
       <Content />
+      {faq.length > 0 && (
+        <section class="faq-block" aria-label="Frequently asked questions">
+          <h2>Common questions</h2>
+          <div class="faq-list">
+            {faq.map((item) => (
+              <div class="faq-item">
+                <h3>{item.question}</h3>
+                <p>{item.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
       <div class="endnote">
         <p>
           <strong>Cite this page:</strong> “{entry.data.title},” <em>Cow Protection Inquiry</em> (Proof of Hoof 4),

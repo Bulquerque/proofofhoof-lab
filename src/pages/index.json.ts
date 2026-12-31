@@ -38,6 +38,8 @@ export const GET: APIRoute = async ({ site }) => {
       llms_full_txt: abs('/llms-full.txt'),
       agent_instructions: abs('/agent-instructions.md'),
       sitemap: abs('/sitemap.xml'),
+      rss: abs('/rss.xml'),
+      changelog: abs('/changelog/'),
       robots: abs('/robots.txt'),
       markdown_twins: 'Append .md to any page path (root: /index.md).',
       agent_card: abs('/.well-known/agent-card.json'),

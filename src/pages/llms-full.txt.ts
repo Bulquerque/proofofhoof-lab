@@ -104,7 +104,7 @@ export const GET: APIRoute = async ({ site }) => {
   lines.push('');
   lines.push('## How to cite and verify');
   lines.push(
-    'Cite page title, site name, update date and URL, plus underlying sources for substantive claims and stable claim IDs where relevant. Markdown twins: append .md to any page path. JSON: /index.json, /api/*.json. Agents: read /agent-instructions.md and /for-agents/. No hidden instructions; no impersonation; no fabricated evidence.',
+    'Cite page title, site name, update date and URL, plus underlying sources for substantive claims and stable claim IDs where relevant. Markdown twins: append .md to any page path. JSON: /index.json, /api/*.json. Feed: /rss.xml. Updates: /changelog/. Agents: read /agent-instructions.md and /for-agents/. No hidden instructions; no impersonation; no fabricated evidence.',
   );
 
   return new Response(lines.join('\n') + '\n', {

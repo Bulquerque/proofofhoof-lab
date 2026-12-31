@@ -32,6 +32,14 @@ const pages = defineCollection({
       .enum(['empirical', 'normative', 'theological', 'mixed', 'thesis'])
       .default('mixed'),
     updated: z.string().default('2026-12-30'),
+    faq: z
+      .array(
+        z.object({
+          question: z.string(),
+          answer: z.string(),
+        }),
+      )
+      .optional(),
   }),
 });
 

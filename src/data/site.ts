@@ -9,7 +9,7 @@ export const SITE = {
   defaultUrl: 'http://localhost:4321',
   licenseContent: 'CC BY 4.0',
   licenseCode: 'MIT',
-  updated: '2026-12-30',
+  updated: '2026-12-31',
 } as const;
 
 export const NAV = [
@@ -96,4 +96,7 @@ export const AGENT_ENDPOINTS = {
   challenges: '/api/challenges.json',
   sitemap: '/sitemap.xml',
   robots: '/robots.txt',
+  rss: '/rss.xml',
+  changelog: '/changelog/',
+  mcp: '/mcp',
 } as const;

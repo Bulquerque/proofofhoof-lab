@@ -1,0 +1,36 @@
+export type ChangelogEntry = {
+  date: string;
+  title: string;
+  items: string[];
+};
+
+export const CHANGELOG: ChangelogEntry[] = [
+  {
+    date: '2026-12-31',
+    title: 'Agent discovery, search verification and sharing polish',
+    items: [
+      'Added a read-only hosted MCP endpoint at /mcp (stateless Streamable HTTP JSON-RPC 2.0 over POST) exposing the same six tools as the bundled local stdio server.',
+      'Updated the MCP manifest, A2A-oriented agent card, llms.txt, llms-full.txt and agent instructions to describe the hosted endpoint honestly.',
+      'Verified the site in Google Search Console and Bing Webmaster Tools; submitted sitemap.xml and all 57 URLs to IndexNow.',
+      'Added privacy-friendly aggregate analytics and updated privacy wording across the site and documentation.',
+      'Added an RSS feed at /rss.xml, an Open Graph / Twitter share image, FAQ structured data and this public changelog.',
+    ],
+  },
+  {
+    date: '2026-12-31',
+    title: 'Published on Cloudflare Pages with a public repository',
+    items: [
+      'Deployed the static site to Cloudflare Pages at https://proofofhoof.pages.dev.',
+      'Published the source repository at https://github.com/marospaliga/proofofhoof under MIT (code) and CC BY 4.0 (content).',
+      'Added the Google Search Console HTML verification file and BingSiteAuth.xml.',
+    ],
+  },
+  {
+    date: '2026-12-30',
+    title: 'Initial Cow Protection Inquiry build',
+    items: [
+      'Built the static Astro site with 22 Markdown pages, 12 labelled claims, 11 initiative profiles, 7 research challenges and 4 curated depth paths.',
+      'Published the agent-discoverable static surface: llms.txt, llms-full.txt, agent-instructions.md, index.json, /api/*.json, Markdown twins, sitemap.xml, robots.txt, JSON-LD and the local stdio MCP server.',
+    ],
+  },
+];
