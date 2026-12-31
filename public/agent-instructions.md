@@ -9,7 +9,7 @@ A static, public, Markdown-first knowledge platform about cow protection as a ca
 - **Standpoint (disclosed):** sympathetic to the “calculated charity” thesis, which is labelled **Contested**; the deepest page is a **labelled Gaudīya Vaiṣṇava theological claim** (“Kṛṣṇa tends, protects and loves the cows”). The site is not neutral and does not pretend to be.
 - **Claim discipline:** every core claim is typed **Empirical**, **Normative** or **Theological**, with confidence, evidence, counterpoint and sources.
 - **Limits:** directory entries are compiled from Valpey 2020 and public sources and are **not independently verified**; figures from Valpey 2020 are historical 2010s snapshots. The platform was drafted with AI assistance under human editorial direction; specialist review of theology and comparative religion is still needed.
-- **Not:** a token/wallet/NFT project, financial or veterinary advice, a live database, a live A2A RPC service, a hosted MCP endpoint or a live findings registry. No accounts, tracking or reader-side JavaScript required.
+- **Not:** a token/wallet/NFT project, financial or veterinary advice, a live database, a live A2A RPC service or a live findings registry. A read-only hosted MCP endpoint is available at `/mcp`; no accounts, tracking or reader-side JavaScript required.
 
 ## 2. How to read
 
@@ -30,8 +30,9 @@ A static, public, Markdown-first knowledge platform about cow protection as a ca
 - `/llms.txt`, `/llms-full.txt`, `/index.json`
 - `/api/pages.json`, `/api/claims.json`, `/api/initiatives.json`, `/api/challenges.json`, `/api/glossary.json`, `/api/sources.json`, `/api/frontier.json`, `/api/depth-paths.json`
 - `/sitemap.xml`, `/robots.txt`
-- `/.well-known/agent-card.json` (static, A2A-oriented; no live RPC endpoint claimed)
-- `/mcp/manifest.json` plus `mcp/server.mjs` in the repository (zero-dependency local stdio MCP server)
+- `/.well-known/agent-card.json` (static, A2A-oriented; no live A2A RPC endpoint claimed; points to the hosted MCP endpoint)
+- `/mcp` (read-only hosted MCP endpoint, stateless Streamable HTTP JSON-RPC 2.0 over POST)
+- `/mcp/manifest.json` plus `mcp/server.mjs` in the repository (manifest and zero-dependency local stdio MCP server exposing the same tools)
 - Markdown twins: `<page-path>.md`; JSON-LD is embedded in HTML pages.
 
 ## 5. If you are doing research or submitting findings

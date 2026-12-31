@@ -41,6 +41,7 @@ export const GET: APIRoute = async ({ site }) => {
       robots: abs('/robots.txt'),
       markdown_twins: 'Append .md to any page path (root: /index.md).',
       agent_card: abs('/.well-known/agent-card.json'),
+      mcp_endpoint: abs('/mcp'),
       mcp_manifest: abs('/mcp/manifest.json'),
       json_ld: 'Embedded in HTML pages (WebSite, WebPage, Article, FAQPage, DefinedTermSet, ItemList, LearningResource, Organization).',
     },
@@ -59,7 +60,7 @@ export const GET: APIRoute = async ({ site }) => {
       'Directory entries are not independently verified.',
       'Figures from Valpey 2020 are historical snapshots from the 2010s, not current data.',
       'Confidence in the claim ledger is editorial judgement, not a systematic review.',
-      'No live A2A JSON-RPC endpoint, hosted MCP endpoint or live findings registry is claimed.',
+      'No live A2A JSON-RPC endpoint or live findings registry is claimed. A read-only hosted MCP endpoint (Streamable HTTP) is available at /mcp.',
       'Nothing here is legal, financial or veterinary advice.',
     ],
   };

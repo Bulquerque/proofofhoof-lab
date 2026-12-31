@@ -57,8 +57,8 @@ Without `SITE_URL`, canonical URLs, JSON endpoints and Markdown twins fall back 
 | `/sitemap.xml`, `/robots.txt` | Crawl map and open indexing policy. |
 | `<page-path>.md` | Markdown twin of every page (root is `/index.md`). Generated at build time by `src/lib/twins.ts` and `src/pages/[...slug].md.ts`. |
 | JSON-LD | Embedded in HTML: WebSite, WebPage/Article, FAQPage, DefinedTermSet, ItemList, LearningResource, Organization. |
-| `/.well-known/agent-card.json` | Static, A2A-oriented discovery card. It explicitly states that **no live A2A JSON-RPC endpoint is operated**. |
-| `/mcp/manifest.json` + `mcp/server.mjs` | Manifest and working zero-dependency **local stdio** MCP server. No hosted MCP endpoint is claimed. |
+| `/.well-known/agent-card.json` | Static, A2A-oriented discovery card. It explicitly states that **no live A2A JSON-RPC endpoint is operated** and points to the hosted MCP endpoint. |
+| `/mcp` + `/mcp/manifest.json` + `mcp/server.mjs` | Read-only **hosted Streamable HTTP** MCP endpoint (`/mcp`, stateless JSON-RPC 2.0 over POST) plus manifest and working zero-dependency **local stdio** MCP server exposing the same tools. |
 | `public/_headers` | Cache, content-type and CORS hints for static hosts that support header files (e.g. Cloudflare Pages, Netlify). |
 
 ## Repository layout
@@ -78,6 +78,8 @@ src/
   styles/global.css          Pasture Terminal design tokens and components
 public/
   agent-instructions.md, .well-known/agent-card.json, mcp/manifest.json, _headers, 404.html, favicon.svg
+functions/mcp.js             hosted Streamable HTTP MCP endpoint (/mcp) on Cloudflare Pages Functions
+functions/_lib/mcp-core.mjs  shared read-only MCP tool logic used by hosted and stdio servers
 mcp/server.mjs               local stdio JSON-RPC MCP server over dist/
 docs/                        ecosystem boundaries and open decisions
 links/                       read-only symlinks to sibling POH repositories (never edited)
@@ -85,7 +87,9 @@ links/                       read-only symlinks to sibling POH repositories (nev
 
 ## MCP server
 
-The repository bundles a zero-dependency stdio MCP server that reads the built static files:
+A hosted read-only MCP endpoint is available at `https://proofofhoof.pages.dev/mcp` (stateless Streamable HTTP JSON-RPC 2.0 over POST, JSON responses). It is implemented in `functions/mcp.js` and deployed with the Cloudflare Pages site.
+
+The repository also bundles a zero-dependency stdio MCP server that reads the built static files and exposes the same tools:
 
 ```bash
 npm run build
@@ -101,7 +105,7 @@ It speaks newline-delimited JSON-RPC 2.0 on stdin/stdout and exposes:
 - `list_challenges` — filter challenges by tier
 - `get_glossary` — look up glossary terms
 
-All content is read-only and public. Historical figures from Valpey 2020 remain 2010s snapshots in tool output. The manifest is at `/mcp/manifest.json`; no remote MCP hosting is asserted.
+All content is read-only and public. Historical figures from Valpey 2020 remain 2010s snapshots in tool output. The manifest is at `/mcp/manifest.json`; the hosted endpoint is `/mcp` and the local stdio fallback is `node mcp/server.mjs`.
 
 ## Publishing checklist
 

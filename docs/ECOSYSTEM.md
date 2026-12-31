@@ -37,4 +37,4 @@ POH1 chain/rating      → owns chain, accounts, stable accountID, rating values
 
 ## Build and hosting boundary
 
-POH4 is a static Astro build. `npm run build` emits `dist/` with HTML, CSS, Markdown twins, JSON, text files and XML. There is no server runtime, database, secret or sibling fetch at build time. The bundled `mcp/server.mjs` is a local, read-only stdio server over the built files, not a hosted service. The A2A-oriented `/.well-known/agent-card.json` is a static discovery card that explicitly records that no live A2A RPC endpoint is operated.
+POH4 is a static Astro build. `npm run build` emits `dist/` with HTML, CSS, Markdown twins, JSON, text files and XML. There is no database, secret or sibling fetch at build time. Cloudflare Pages serves the static site and runs one read-only Pages Function at `/mcp` (stateless Streamable HTTP JSON-RPC 2.0 over POST) exposing the same tools as the bundled local stdio server `mcp/server.mjs`. The A2A-oriented `/.well-known/agent-card.json` is a static discovery card that points to `/mcp` and explicitly records that no live A2A RPC endpoint is operated.

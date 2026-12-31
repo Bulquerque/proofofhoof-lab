@@ -78,8 +78,9 @@ const siteHref = Astro.site?.href ?? SITE.defaultUrl;
             <tr><td class="mono"><a href="/api/frontier.json">/api/frontier.json</a></td><td>Open frontier questions and what would move them.</td></tr>
             <tr><td class="mono"><a href="/api/depth-paths.json">/api/depth-paths.json</a></td><td>The four curated depth paths with steps.</td></tr>
             <tr><td class="mono"><a href="/sitemap.xml">/sitemap.xml</a> · <a href="/robots.txt">/robots.txt</a></td><td>Crawl map and crawler policy. All public pages are open to indexing.</td></tr>
-            <tr><td class="mono"><a href="/.well-known/agent-card.json">/.well-known/agent-card.json</a></td><td>Static A2A-oriented agent card (honest limits: no live A2A RPC endpoint is claimed).</td></tr>
-            <tr><td class="mono"><a href="/mcp/manifest.json">/mcp/manifest.json</a></td><td>Manifest for the bundled zero-dependency stdio MCP server (<span class="mono">mcp/server.mjs</span> in the repository).</td></tr>
+            <tr><td class="mono"><a href="/.well-known/agent-card.json">/.well-known/agent-card.json</a></td><td>Static A2A-oriented agent card (honest limits: no live A2A RPC endpoint is claimed; points to the hosted MCP endpoint).</td></tr>
+            <tr><td class="mono"><a href="/mcp">/mcp</a></td><td>Read-only hosted MCP endpoint: stateless Streamable HTTP JSON-RPC 2.0 over POST with JSON responses.</td></tr>
+            <tr><td class="mono"><a href="/mcp/manifest.json">/mcp/manifest.json</a></td><td>Manifest for the hosted MCP endpoint and bundled zero-dependency stdio MCP server (<span class="mono">mcp/server.mjs</span> in the repository).</td></tr>
             <tr><td class="mono">Any page path + <span class="mono">.md</span></td><td>Markdown twin of the page, e.g. <a href="/problems/rural-economy.md">/problems/rural-economy.md</a>, <a href="/evidence.md">/evidence.md</a>.</td></tr>
           </tbody>
         </table>
@@ -87,7 +88,7 @@ const siteHref = Astro.site?.href ?? SITE.defaultUrl;
       <p class="small muted" style="margin-top:10px">
         HTML pages also carry JSON-LD (WebSite, WebPage/Article, FAQPage on home, DefinedTermSet, ItemList, LearningResource).
         Discovery is not tied to one protocol: the site uses plain HTML, Markdown, JSON, sitemap, llms.txt, structured data,
-        an MCP stdio server, and an A2A-oriented card.
+        a hosted read-only MCP endpoint (plus a local stdio equivalent), and an A2A-oriented card.
       </p>
     </div>
   </section>
@@ -187,25 +188,26 @@ const siteHref = Astro.site?.href ?? SITE.defaultUrl;
       </div>
       <div class="grid grid-3">
         <div class="card static">
-          <span class="kicker">MCP · working, local</span>
-          <h3>Bundled stdio server</h3>
+          <span class="kicker">MCP · working, hosted + local</span>
+          <h3>Hosted endpoint and bundled stdio server</h3>
           <p>
-            The repository includes <span class="mono">mcp/server.mjs</span>, a zero-dependency Node stdio JSON-RPC
-            server exposing tools such as <span class="mono">search_pages</span>, <span class="mono">get_page</span>,
+            POST JSON-RPC 2.0 to <a href="/mcp"><span class="mono">/mcp</span></a> for a read-only, stateless
+            Streamable HTTP endpoint exposing <span class="mono">search_pages</span>, <span class="mono">get_page</span>,
             <span class="mono">get_claims</span>, <span class="mono">list_initiatives</span>,
-            <span class="mono">list_challenges</span> and <span class="mono">get_glossary</span>. It reads the built JSON
-            files. Run: <span class="mono">node mcp/server.mjs</span>. Manifest: <a href="/mcp/manifest.json">/mcp/manifest.json</a>.
-            No hosted MCP endpoint is claimed.
+            <span class="mono">list_challenges</span> and <span class="mono">get_glossary</span>. The repository also
+            includes <span class="mono">mcp/server.mjs</span>, a zero-dependency Node stdio server exposing the same
+            tools over the built JSON files; run <span class="mono">node mcp/server.mjs</span>. Manifest:
+            <a href="/mcp/manifest.json">/mcp/manifest.json</a>.
           </p>
         </div>
         <div class="card static">
           <span class="kicker">A2A · static card</span>
-          <h3>Agent card without a live RPC server</h3>
+          <h3>Agent card without a live A2A RPC server</h3>
           <p>
             <a href="/.well-known/agent-card.json">/.well-known/agent-card.json</a> describes this site as a static
-            knowledge source in A2A-oriented terms, with an explicit note that no live A2A JSON-RPC endpoint is
-            operated. It exists for discovery and interoperability planning, not to pretend to be an autonomous
-            service.
+            knowledge source in A2A-oriented terms, points to the hosted MCP endpoint, and explicitly notes that no
+            live A2A JSON-RPC endpoint is operated. It exists for discovery and interoperability planning, not to
+            pretend to be an autonomous service.
           </p>
         </div>
         <div class="card static">

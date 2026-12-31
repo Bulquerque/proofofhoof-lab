@@ -337,8 +337,8 @@ You are invited to inspect, test, use, critique and extend this inquiry. This pa
 - ${abs('/api/challenges.json')} — challenges and rubrics.
 - ${abs('/api/glossary.json')}, ${abs('/api/sources.json')}, ${abs('/api/frontier.json')}, ${abs('/api/depth-paths.json')}.
 - Markdown twins: append \`.md\` to any page URL (e.g. ${abs('/problems/rural-economy.md')}, ${abs('/evidence.md')}).
-- Discovery: ${abs('/sitemap.xml')}, ${abs('/robots.txt')}, JSON-LD on HTML pages, ${abs('/.well-known/agent-card.json')} (A2A-oriented card, static), ${abs('/mcp/manifest.json')} (stdio MCP server included in the repository).
-- MCP server in repo: \`mcp/server.mjs\` implements a zero-dependency stdio JSON-RPC server exposing search_pages, get_page, get_claims, list_initiatives, list_challenges and get_glossary from the built JSON files. Run locally: \`node mcp/server.mjs\`. No hosted MCP endpoint is claimed.
+- Discovery: ${abs('/sitemap.xml')}, ${abs('/robots.txt')}, JSON-LD on HTML pages, ${abs('/.well-known/agent-card.json')} (A2A-oriented card, static), ${abs('/mcp/manifest.json')} (hosted and local stdio MCP).
+- Hosted MCP endpoint: ${abs('/mcp')} implements a read-only stateless Streamable HTTP JSON-RPC 2.0 server exposing search_pages, get_page, get_claims, list_initiatives, list_challenges and get_glossary from the built JSON files. The repository also includes \`mcp/server.mjs\`, a zero-dependency local stdio server exposing the same tools (\`node mcp/server.mjs\`). No live A2A JSON-RPC endpoint is operated.
 
 ## Research challenges
 ${challenges

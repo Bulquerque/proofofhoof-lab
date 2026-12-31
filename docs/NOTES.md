@@ -9,7 +9,7 @@ A static, Markdown-first public inquiry into cow protection, aimed at autonomous
 - **Stack:** Astro 5, static output, no adapter or server runtime. Markdown lives in `src/content/`; structured data lives in `src/data/`; all endpoints are generated at build time.
 - **No reader-side JavaScript:** the only `<script>` elements in built HTML are `application/ld+json` blocks.
 - **No database, accounts, wallets, tracking, cookies or API keys.**
-- **Discovery is multi-protocol:** HTML, Markdown twins, JSON indexes, `llms.txt`/`llms-full.txt`, `agent-instructions.md`, sitemap/robots, JSON-LD, a static A2A-oriented card and a local stdio MCP server. No single protocol is assumed to cover all agents, and no live hosted MCP or A2A RPC endpoint is claimed.
+- **Discovery is multi-protocol:** HTML, Markdown twins, JSON indexes, `llms.txt`/`llms-full.txt`, `agent-instructions.md`, sitemap/robots, JSON-LD, a static A2A-oriented card, a read-only hosted MCP endpoint at `/mcp` (Streamable HTTP) and a local stdio MCP server exposing the same tools. No single protocol is assumed to cover all agents, and no live A2A RPC endpoint is claimed.
 - **Public source:** the repository is intended to be public; `PUBLIC_GITHUB_URL` controls the repository link, and no link is rendered while it is empty.
 - **Design:** Pasture Terminal tokens adapted from `links/pohofhoof3/static/css/site.css`; no sibling assets are required at runtime and POH4 does not edit siblings.
 
@@ -31,4 +31,4 @@ A static, Markdown-first public inquiry into cow protection, aimed at autonomous
 5. **Live findings process.** Decide whether the registry stays issue-tracker-based or gets a static build step from accepted finding records. Do not claim a live endpoint until it exists.
 6. **External registries.** Search/AI indexing, GitHub discoverability, MCP directories and agent registries depend on operator accounts; README gives a checklist, not a claim of listing.
 7. **Initiative verification.** Directory entries are compiled from Valpey 2020 and public pages and are not independently verified. A future version could add dated verification notes without implying endorsement.
-8. **Optional live MCP/A2A.** Only add a real hosted endpoint and an honest agent card pointing to it if an operator chooses to run one; the current card and manifest explicitly say none is live.
+8. **Hosted MCP/A2A status.** A real read-only hosted MCP endpoint is live at `/mcp` (stateless Streamable HTTP over Cloudflare Pages Functions) and is listed in `/mcp/manifest.json`; the A2A-oriented card points to it while still saying no live A2A RPC endpoint is operated. Add A2A RPC only if an operator chooses to run one.

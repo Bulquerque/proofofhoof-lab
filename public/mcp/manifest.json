@@ -1,11 +1,16 @@
 {
   "name": "cow-protection-inquiry",
   "version": "0.1.0",
-  "description": "Zero-dependency stdio MCP server for the Cow Protection Inquiry static knowledge base. Reads the built JSON files under dist/api/. No hosted endpoint is claimed.",
-  "transport": "stdio",
-  "command": "node",
-  "args": ["mcp/server.mjs"],
-  "cwd": "repository root (run `npm run build` first so dist/ exists)",
+  "description": "Read-only MCP server for the Cow Protection Inquiry static knowledge base. Hosted Streamable HTTP endpoint at https://proofofhoof.pages.dev/mcp (stateless JSON-RPC 2.0 over POST); a zero-dependency local stdio server is also bundled in the repository.",
+  "transport": "streamable-http",
+  "endpoint": "https://proofofhoof.pages.dev/mcp",
+  "protocol": "MCP Streamable HTTP (stateless JSON-RPC 2.0 over POST, JSON responses; no SSE stream)",
+  "local": {
+    "transport": "stdio",
+    "command": "node",
+    "args": ["mcp/server.mjs"],
+    "cwd": "repository root (run `npm run build` first so dist/ exists)"
+  },
   "tools": [
     {
       "name": "search_pages",
