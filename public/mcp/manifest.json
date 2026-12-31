@@ -15,7 +15,7 @@
   "tools": [
     {
       "name": "search_pages",
-      "description": "Search content pages, depth paths, challenges and initiatives by keyword.",
+      "description": "Full-text search across pages, claims, glossary, challenges, initiatives, depth paths, frontier questions and sources by keyword or phrase. Returns ranked snippets and paths.",
       "inputSchema": {
         "type": "object",
         "properties": {

@@ -62,7 +62,8 @@ export const RESOURCES = [
 export const TOOLS = [
   {
     name: 'search_pages',
-    description: 'Search Cow Protection Inquiry content pages, depth paths, challenges and initiatives by keyword.',
+    description:
+      'Search the full text of Cow Protection Inquiry pages, claims, glossary, challenges, initiatives, depth paths, frontier questions and sources by keyword or phrase.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -190,29 +191,80 @@ export function createMcpCore({ loadJson, readText }) {
       case 'search_pages': {
         const q = String(args.query || '').trim().toLowerCase();
         if (!q) return { content: text('query is required'), isError: true };
-        const terms = q.split(/\s+/).filter(Boolean);
+        const terms = [...new Set(q.split(/\s+/).filter(Boolean))];
         const limit = Math.min(50, Math.max(1, Number(args.limit) || 10));
-        const data = await loadJson('pages.json');
-        const hits = data.pages
-          .map((p) => {
-            const hay = `${p.title || ''} ${p.description || ''} ${p.section || ''} ${(p.tags || []).join(' ')} ${p.id || ''}`.toLowerCase();
+        let entries;
+        try {
+          const index = await loadJson('search-index.json');
+          entries = index.entries;
+        } catch {
+          const data = await loadJson('pages.json');
+          entries = data.pages.map((p) => ({ ...p, type: p.kind, text: `${p.description || ''} ${p.title || ''}` }));
+        }
+        const makeSnippet = (entry) => {
+          const source = String(entry.text || entry.description || '');
+          if (!source) return '';
+          const lower = source.toLowerCase();
+          let at = -1;
+          for (const t of terms) {
+            const pos = lower.indexOf(t);
+            if (pos >= 0 && (at < 0 || pos < at)) at = pos;
+          }
+          if (at < 0) return source.slice(0, 220).trim() + (source.length > 220 ? '…' : '');
+          const start = Math.max(0, at - 80);
+          const end = Math.min(source.length, at + 180);
+          return `${start > 0 ? '…' : ''}${source.slice(start, end).trim()}${end < source.length ? '…' : ''}`;
+        };
+        const hits = entries
+          .map((entry) => {
+            const title = String(entry.title || '').toLowerCase();
+            const description = String(entry.description || '').toLowerCase();
+            const tags = String((entry.tags || []).join(' ')).toLowerCase();
+            const body = String(entry.text || '').toLowerCase();
             let score = 0;
+            let matched = 0;
             for (const t of terms) {
-              if (!hay.includes(t)) return { p, score: 0 };
-              score += (p.title || '').toLowerCase().includes(t) ? 3 : 1;
+              let hit = false;
+              if (title.includes(t)) {
+                score += 6;
+                hit = true;
+              }
+              if (tags.includes(t)) {
+                score += 3;
+                hit = true;
+              }
+              if (description.includes(t)) {
+                score += 3;
+                hit = true;
+              }
+              if (body.includes(t)) {
+                score += 1;
+                hit = true;
+              }
+              if (hit) matched++;
             }
-            return { p, score };
+            if (matched === 0) return null;
+            if (matched === terms.length) score += 4;
+            if (`${title} ${description} ${body}`.includes(q)) score += 5;
+            return { entry, score, matched };
           })
-          .filter((x) => x.score > 0)
-          .sort((a, b) => b.score - a.score)
+          .filter(Boolean)
+          .sort((a, b) => b.score - a.score || String(a.entry.title).localeCompare(String(b.entry.title)))
           .slice(0, limit)
-          .map((x) => ({
-            title: x.p.title,
-            description: x.p.description,
-            path: x.p.path,
-            markdown: x.p.markdown,
-            kind: x.p.kind,
-            section: x.p.section,
+          .map(({ entry, score, matched }) => ({
+            id: entry.id,
+            type: entry.type || entry.kind,
+            kind: entry.kind || entry.type,
+            title: entry.title,
+            description: entry.description,
+            snippet: makeSnippet(entry),
+            path: entry.path,
+            url: entry.url,
+            markdown: entry.markdown,
+            markdown_url: entry.markdown_url,
+            section: entry.section,
+            matched_terms: matched,
+            score,
           }));
         return { content: text({ query: args.query, count: hits.length, results: hits }) };
       }

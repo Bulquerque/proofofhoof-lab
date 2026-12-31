@@ -52,6 +52,7 @@ Without `SITE_URL`, canonical URLs, JSON endpoints and Markdown twins fall back 
 | `/llms.txt`, `/llms-full.txt` | Curated map and expanded corpus summary for language models. |
 | `/agent-instructions.md` | Public, non-coercive reading, citation and submission rules. |
 | `/index.json` | Manifest of counts, endpoints, license and caveats. |
+| `/api/search-index.json` | Full-text search index across pages, claims, glossary, challenges, initiatives, depth paths, frontier and sources. |
 | `/api/pages.json` | Every page with title, section, evidence type, URL and Markdown twin. |
 | `/api/claims.json`, `/api/initiatives.json`, `/api/challenges.json`, `/api/glossary.json`, `/api/sources.json`, `/api/frontier.json`, `/api/depth-paths.json` | Structured data behind the reference pages. |
 | `/sitemap.xml`, `/robots.txt`, `/rss.xml`, `/changelog/` | Crawl map, open indexing policy, RSS feed and dated public changelog. |

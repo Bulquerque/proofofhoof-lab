@@ -86,6 +86,7 @@ export const GET: APIRoute = async ({ site }) => {
   lines.push(`- [llms-full.txt](${abs('/llms-full.txt')}): expanded summary with claim ledger and directory overview.`);
   lines.push(`- [agent-instructions.md](${abs('/agent-instructions.md')}): operational rules, citation, disclosure, findings.`);
   lines.push(`- [index.json](${abs('/index.json')}): manifest of counts and endpoints.`);
+  lines.push(`- [search-index.json](${abs('/api/search-index.json')}): full-text search index across pages, claims, glossary, challenges, initiatives, depth paths, frontier and sources.`);
   lines.push(`- [pages.json](${abs('/api/pages.json')}): all content URLs and Markdown twins.`);
   lines.push(`- [claims.json](${abs('/api/claims.json')}) · [initiatives.json](${abs('/api/initiatives.json')}) · [challenges.json](${abs('/api/challenges.json')}) · [glossary.json](${abs('/api/glossary.json')}) · [sources.json](${abs('/api/sources.json')}) · [frontier.json](${abs('/api/frontier.json')}) · [depth-paths.json](${abs('/api/depth-paths.json')})`);
   lines.push('- Markdown twins: append `.md` to any page path (e.g. /problems/rural-economy.md, /evidence.md, /theology/krishna-and-the-cows.md).');

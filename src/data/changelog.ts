@@ -18,6 +18,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       'Expanded every claim in the ledger to a four-step argument chain: Counterpoint → Reply → Counter-reply → Synthesis, in the page, Markdown twin, JSON API and llms-full.txt.',
       'Expanded the hosted MCP server to nine tools and seven readable resources; added official MCP Registry metadata in server.json.',
       'Published the server to the official MCP Registry as io.github.marospaliga/proofofhoof@0.1.0.',
+      'Added a full-text search index at /api/search-index.json and upgraded MCP search_pages to rank pages, claims, glossary, challenges, initiatives, depth paths, frontier and sources with snippets.',
     ],
   },
   {

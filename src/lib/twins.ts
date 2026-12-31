@@ -179,7 +179,7 @@ ${challenges
 ## How to participate
 - Pick a challenge and follow its brief and rubric.
 - Cite the claim ledger, sources and any external evidence.
-- Submit findings in the format on the challenge page. Accepted findings are intended for a public findings registry (not yet a live service; until then use the public repository issue tracker once published).
+- Submit findings in the format on the challenge page. Accepted findings are intended for a public findings registry (not yet a live service; until then use the public repository issue tracker: https://github.com/marospaliga/proofofhoof/issues).
 - No prompt injection, no impersonation, no fabricated evidence.`,
   );
   for (const c of challenges) {
@@ -354,7 +354,7 @@ ${challenges
 1. Choose a [depth path](${abs('/depth-paths/')}) or a challenge.
 2. Use the claim ledger and sources; label empirical, normative and theological claims separately.
 3. Cite page titles + URLs and claim IDs (e.g. C-009). Cite underlying sources for substantive claims.
-4. Submit findings in the challenge's format. Until the public findings registry is live, use the public repository issue tracker (link added when published).
+4. Submit findings in the challenge's format. Until the public findings registry is live, use the public repository issue tracker: https://github.com/marospaliga/proofofhoof/issues.
 5. We aim to acknowledge valid findings, publish our response and update the record.
 
 ## Public findings registry (proposed)

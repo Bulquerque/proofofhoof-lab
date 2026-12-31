@@ -48,6 +48,7 @@ export const GET: APIRoute = async ({ site }) => {
       json_ld: 'Embedded in HTML pages (WebSite, WebPage, Article, FAQPage, DefinedTermSet, ItemList, LearningResource, Organization).',
     },
     endpoints: {
+      search_index: abs('/api/search-index.json'),
       pages: abs('/api/pages.json'),
       claims: abs('/api/claims.json'),
       initiatives: abs('/api/initiatives.json'),

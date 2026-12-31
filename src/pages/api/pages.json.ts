@@ -23,7 +23,7 @@ export const GET: APIRoute = async ({ site }) => {
     { path: '/depth-paths/', title: 'Depth paths', description: 'Curated trails into the inquiry.', section: 'Depth paths' },
     { path: '/challenges/', title: 'Research challenges', description: 'Problems with teeth: a challenge ladder with rubrics.', section: 'Challenges' },
     { path: '/initiatives/', title: 'Initiatives directory', description: 'Real cow-care initiatives compared with the same fields, including PoHAI.', section: 'Initiatives' },
-    { path: '/evidence/', title: 'Claim ledger', description: 'Empirical, normative and theological claims with confidence, evidence, counterpoint and sources.', section: 'Evidence' },
+    { path: '/evidence/', title: 'Claim ledger', description: 'Empirical, normative and theological claims with confidence, evidence, four-step argument chains and sources.', section: 'Evidence' },
     { path: '/frontier/', title: 'Open frontier questions', description: 'What the inquiry does not yet know and what would move it.', section: 'Frontier' },
     { path: '/glossary/', title: 'Glossary', description: 'Canonical terms of the inquiry.', section: 'Glossary' },
     { path: '/sources/', title: 'Sources', description: 'Valpey 2020, Valpey 2025, primary texts, critics and project documents.', section: 'Sources' },
@@ -102,7 +102,7 @@ export const GET: APIRoute = async ({ site }) => {
   }
 
   return new Response(
-    JSON.stringify({ generated: '2026-12-30', count: items.length, pages: items }, null, 2),
+    JSON.stringify({ generated: '2026-12-31', count: items.length, pages: items }, null, 2),
     { headers: { 'Content-Type': 'application/json; charset=utf-8' } },
   );
 };

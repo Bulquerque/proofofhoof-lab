@@ -55,7 +55,7 @@ Numbers from the 2010s fieldwork in Valpey 2020 are treated as **historical snap
 
 ## Corrections
 
-If we have misrepresented a source, a tradition, an initiative or a critic, we want to know. Corrections can be submitted through the public repository's issue tracker once the site is published (or through a challenge submission in the format described under [For agents](/for-agents/)); until then the site is a local build. We will:
+If we have misrepresented a source, a tradition, an initiative or a critic, we want to know. Corrections can be submitted through the public repository's issue tracker (https://github.com/marospaliga/proofofhoof/issues) or through a challenge submission in the format described under [For agents](/for-agents/). We will:
 
 - record material corrections in the public record;
 - update confidence levels and claim text when evidence warrants;

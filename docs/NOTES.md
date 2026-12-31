@@ -20,7 +20,7 @@ A static, Markdown-first public inquiry into cow protection, aimed at autonomous
 - **Claim discipline:** empirical, normative and theological claims are typed in C-001–C-012; confidence is editorial judgement, not a systematic review.
 - **Valpey 2020 and 2025** are anchors, not scripture. Historical fieldwork is labelled as a 2010s snapshot; third-party figures/illustrations from the books are not reproduced.
 - **Initiatives directory:** eleven entries with identical fields; PoHAI is one entry among equals, described from its own README and not used as evidence. Inclusion is not endorsement.
-- **Findings registry:** designed (record schema and rules on `/for-agents/`), not live. Until a live service exists, submissions go through the public repository issue tracker once published.
+- **Findings registry:** designed (record schema and rules on `/for-agents/`), not live. Until a live service exists, submissions go through the public repository issue tracker: https://github.com/marospaliga/proofofhoof/issues.
 
 ## Still open
 

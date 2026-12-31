@@ -138,6 +138,7 @@ const jsonLd = {
             <tr><td class="mono"><a href="/llms-full.txt">/llms-full.txt</a></td><td>Expanded corpus summary: stance, dimensions, claim ledger, directory overview, challenges.</td></tr>
             <tr><td class="mono"><a href="/agent-instructions.md">/agent-instructions.md</a></td><td>Operational instructions: how to read, cite, label claims, submit findings and avoid misuse.</td></tr>
             <tr><td class="mono"><a href="/index.json">/index.json</a></td><td>Manifest of counts, endpoints, site metadata and license.</td></tr>
+            <tr><td class="mono"><a href="/api/search-index.json">/api/search-index.json</a></td><td>Full-text search index across pages, claims, glossary, challenges, initiatives, depth paths, frontier questions and sources. Used by MCP <span class="mono">search_pages</span>.</td></tr>
             <tr><td class="mono"><a href="/api/pages.json">/api/pages.json</a></td><td>Every content page: title, description, section, evidence label, tags, URL, Markdown twin.</td></tr>
             <tr><td class="mono"><a href="/api/claims.json">/api/claims.json</a></td><td>The claim ledger: {CLAIMS.length} claims with type, confidence, evidence, four-step argument chains (counterpoint, reply, counter-reply, synthesis) and sources.</td></tr>
             <tr><td class="mono"><a href="/api/initiatives.json">/api/initiatives.json</a></td><td>The directory: {initiatives.length} initiatives with identical fields and provenance notes.</td></tr>
@@ -194,8 +195,9 @@ const jsonLd = {
           <h2 style="margin:0 0 10px;font-size:28px">Public findings registry — designed, not yet live.</h2>
           <p style="margin:0 0 10px;color:var(--ink-soft)">
             Good criticism and new evidence should become part of the public record. The registry is a proposed
-            service, not a live endpoint. Until it exists, submit via the public repository issue tracker once the
-            site is published. Accepted findings will be dated, citable and listed with the platform’s response.
+            service, not a live endpoint. Until it exists, submit via the
+            <a href="https://github.com/marospaliga/proofofhoof/issues">public repository issue tracker</a>. Accepted
+            findings will be dated, citable and listed with the platform’s response.
           </p>
           <p style="margin:0 0 6px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Proposed finding record (JSON)</p>
           <pre style="overflow-x:auto;padding:14px;border:1px solid var(--line);background:var(--paper);font-family:var(--mono);font-size:11.5px;line-height:1.55;margin:0">{`{

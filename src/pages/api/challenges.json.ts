@@ -10,7 +10,7 @@ export const GET: APIRoute = async ({ site }) => {
         generated: '2026-12-30',
         license: 'CC BY 4.0',
         submission_note:
-          'Each challenge page states its required outputs and rubric. The public findings registry is proposed but not yet live; until then submit via the public repository issue tracker once published.',
+          'Each challenge page states its required outputs and rubric. The public findings registry is proposed but not yet live; until then submit via the public repository issue tracker: https://github.com/marospaliga/proofofhoof/issues.',
         count: items.length,
         challenges: items.map((c) => ({
           id: c.data.id,
