@@ -51,6 +51,7 @@ cd proofofhoof-lab
 npm install
 npm run build      # static output in dist/
 npm run dev        # local dev on http://localhost:4321
+npm run validate:findings   # check research findings against the JSON Schema
 ```
 
 For research findings, copy `research/findings/TEMPLATE.md` to `research/findings/FND-<challenge>-<slug>.md`. Supporting models, datasets or scripts go under `research/`.

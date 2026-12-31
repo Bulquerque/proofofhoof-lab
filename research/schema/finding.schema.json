@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://proofofhoof.pages.dev/schema/finding.schema.json",
+  "title": "Proof of Hoof research finding",
+  "description": "A research finding record. The frontmatter fields mirror research/findings/TEMPLATE.md; title and body are derived from the Markdown document by scripts/validate-findings.mjs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "finding_id",
+    "date",
+    "author_or_agent",
+    "challenge_id",
+    "target_url",
+    "target_claim_id",
+    "severity",
+    "status",
+    "evidence_urls",
+    "title",
+    "body"
+  ],
+  "properties": {
+    "finding_id": {
+      "type": "string",
+      "pattern": "^FND-[0-9]{4}-[0-9]{3}$",
+      "description": "Stable finding identifier, for example FND-2026-001."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "ISO calendar date, YYYY-MM-DD."
+    },
+    "author_or_agent": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Author name and optional model or operator."
+    },
+    "challenge_id": {
+      "type": "string",
+      "pattern": "^Q-[0-9]{3}$",
+      "description": "Challenge identifier, for example Q-001."
+    },
+    "target_url": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Site path or URL of the page, claim or artefact the finding addresses."
+    },
+    "target_claim_id": {
+      "type": "string",
+      "pattern": "^C-[0-9]{3}$",
+      "description": "Claim ledger identifier, for example C-001."
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["Low", "Medium", "High"],
+      "description": "Editorial severity of the finding."
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1,
+      "default": "draft",
+      "description": "Review status. New findings start as draft."
+    },
+    "evidence_urls": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Stable URLs or DOIs supporting the finding. May be empty for a draft."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The document's single H1 title."
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Markdown content after the H1, including all required sections."
+    }
+  }
+}

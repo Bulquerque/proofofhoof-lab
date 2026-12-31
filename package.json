@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "validate:findings": "node scripts/validate-findings.mjs",
     "traction": "node scripts/lab-traction.mjs"
   },
   "dependencies": {
