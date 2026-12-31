@@ -3,13 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Proof of Hoof 4 — Cow Protection Inquiry: a static, agent-discoverable knowledge platform on cow care, cultural renewal, and calculated charity.",
+  "description": "Proof of Hoof 4 \u2014 Cow Protection Inquiry: a static, agent-discoverable knowledge platform on cow care, cultural renewal, and calculated charity.",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "traction": "node scripts/lab-traction.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0"
