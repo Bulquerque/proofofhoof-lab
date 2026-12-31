@@ -1,0 +1,30 @@
+{
+  "sources": [
+    {
+      "id": "valpey2020",
+      "author": "Kenneth R. Valpey",
+      "year": "2020",
+      "title": "Cow Care in Hindu Animal Ethics",
+      "kind": "book",
+      "publisher": "Palgrave Macmillan",
+      "doi": "10.1007/978-3-030-28408-4",
+      "url": "https://doi.org/10.1007/978-3-030-28408-4",
+      "license": "CC BY 4.0",
+      "openAccess": true,
+      "citation": "Valpey, Kenneth R. Cow Care in Hindu Animal Ethics. Palgrave Macmillan, 2020.",
+      "note": "Fieldwork-based survey of cow care.",
+      "usedFor": ["Cow care field survey", "Goshala economics"]
+    },
+    {
+      "id": "article-2024",
+      "author": "A. Researcher",
+      "year": "2024",
+      "title": "Shelter design for rescued cows",
+      "kind": "article",
+      "publisher": "Journal of Animal Welfare",
+      "citation": "Researcher, A. Shelter design for rescued cows. 2024.",
+      "note": "Article about shelter ventilation.",
+      "usedFor": ["Shelter design"]
+    }
+  ]
+}

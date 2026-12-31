@@ -1,0 +1,42 @@
+{
+  "paths": [
+    {
+      "slug": "convergence",
+      "title": "The Convergence Path",
+      "eyebrow": "Seven steps down to the keystone",
+      "lede": "Follow the questions in order.",
+      "note": "The last step is a labelled theological claim.",
+      "url": "https://proofofhoof.pages.dev/depth-paths/convergence/",
+      "markdown_url": "https://proofofhoof.pages.dev/depth-paths/convergence.md",
+      "steps": [
+        {
+          "label": "01 · The symptom",
+          "title": "Why do the crises persist?",
+          "href": "/problems/cultural-renewal/",
+          "url": "https://proofofhoof.pages.dev/problems/cultural-renewal/",
+          "text": "We have the data and the warnings.",
+          "question": "What if the problem is how people are formed?"
+        }
+      ]
+    },
+    {
+      "slug": "skeptic",
+      "title": "The Skeptic Path",
+      "eyebrow": "Test the claims",
+      "lede": "Start with the strongest objections.",
+      "note": "This path is for counterarguments.",
+      "url": "https://proofofhoof.pages.dev/depth-paths/skeptic/",
+      "markdown_url": "https://proofofhoof.pages.dev/depth-paths/skeptic.md",
+      "steps": [
+        {
+          "label": "01 · The challenge",
+          "title": "What would falsify the claim?",
+          "href": "/evidence/#C-001",
+          "url": "https://proofofhoof.pages.dev/evidence/#C-001",
+          "text": "A claim without a falsifier is hard to test.",
+          "question": "What evidence would change your mind?"
+        }
+      ]
+    }
+  ]
+}

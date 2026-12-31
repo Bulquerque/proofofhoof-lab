@@ -1,0 +1,3 @@
+# Cow Protection Inquiry — llms-full.txt
+
+Fixture expanded corpus summary.

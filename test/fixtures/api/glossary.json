@@ -1,0 +1,20 @@
+{
+  "terms": [
+    {
+      "term": "Ahimsa",
+      "slug": "ahimsa",
+      "transliteration": "ahiṃsā",
+      "definition": "Non-harm toward living beings.",
+      "seeAlso": ["go-seva"],
+      "url": "https://proofofhoof.pages.dev/glossary/#ahimsa"
+    },
+    {
+      "term": "Go-seva",
+      "slug": "go-seva",
+      "transliteration": "go-sevā",
+      "definition": "Service to cows.",
+      "seeAlso": ["ahimsa"],
+      "url": "https://proofofhoof.pages.dev/glossary/#go-seva"
+    }
+  ]
+}
