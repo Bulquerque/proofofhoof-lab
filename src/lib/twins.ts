@@ -82,7 +82,7 @@ ${pages
 - Markdown twins: append \`.md\` to any page path (e.g. ${abs('/problems/rural-economy.md')}).
 
 ## License and honesty
-Content: ${SITE.licenseContent}. Code: ${SITE.licenseCode}. No tracking, no accounts, no wallets. Updated ${SITE.updated}. Nothing on this site is legal, financial or veterinary advice. Directory entries are not independently verified.`,
+Content: ${SITE.licenseContent}. Code: ${SITE.licenseCode}. Privacy-friendly aggregate analytics, no accounts, no wallets. Updated ${SITE.updated}. Nothing on this site is legal, financial or veterinary advice. Directory entries are not independently verified.`,
   );
 
   // ---- section hubs ----
@@ -101,7 +101,7 @@ Content: ${SITE.licenseContent}. Code: ${SITE.licenseCode}. No tracking, no acco
       extra = `\n## Keystone claim\n\n**Kṛṣṇa tends, protects and loves the cows.** For the Gaudīya Vaiṣṇava tradition, cows are Kṛṣṇa's beloved and go-seva is participation in that relationship. This is a labelled theological claim, not an empirical finding. Reached through the [Convergence Path](${abs('/depth-paths/convergence/')}).\n`;
     }
     if (hub.sectionSlug === 'about') {
-      extra = `\n## Standpoint\n\nThis platform is written from a conviction: cow care is a serious candidate for high-leverage cultural renewal, and the Gaudīya Vaiṣṇava keystone is its deepest account. The first is a contestable thesis; the second is a labelled theological claim. Drafted with AI assistance under human editorial direction. Content is CC BY 4.0; code MIT. No tracking, accounts or wallets. See [Position and method](${abs('/about/position/')}).\n`;
+      extra = `\n## Standpoint\n\nThis platform is written from a conviction: cow care is a serious candidate for high-leverage cultural renewal, and the Gaudīya Vaiṣṇava keystone is its deepest account. The first is a contestable thesis; the second is a labelled theological claim. Drafted with AI assistance under human editorial direction. Content is CC BY 4.0; code MIT. Privacy-friendly aggregate analytics, no accounts or wallets. See [Position and method](${abs('/about/position/')}).\n`;
     }
     add(
       hub.slug,
@@ -323,7 +323,7 @@ You are invited to inspect, test, use, critique and extend this inquiry. This pa
 ## Fast orientation
 - **What this is:** a static, public, Markdown-first knowledge platform on cow protection as a candidate response to broad economic, ecological, animal-welfare, social and humanistic problems.
 - **Standpoint:** sympathetic to the calculated-charity thesis (labelled **contested**); the deepest page is a labelled Gaudīya Vaiṣṇava theological claim.
-- **What it is not:** not a token project, not financial or veterinary advice, no accounts, no wallets, no tracking, no prompt injection, no hidden instructions. We do not ask you to impersonate anyone or to act against your operators' instructions.
+- **What it is not:** not a token project, not financial or veterinary advice, no accounts, no wallets, no cookies or cross-site tracking, no prompt injection, no hidden instructions. It uses privacy-friendly aggregate analytics. We do not ask you to impersonate anyone or to act against your operators' instructions.
 - **Licence:** content CC BY 4.0; code MIT.
 
 ## Machine-readable entry points

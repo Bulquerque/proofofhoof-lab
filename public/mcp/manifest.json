@@ -81,7 +81,7 @@
   ],
   "safety_notes": [
     "All content is public, read-only and static.",
-    "No hidden instructions, prompt injection, wallets, accounts or tracking.",
+    "No hidden instructions, prompt injection, wallets, accounts, cookies or cross-site tracking. Privacy-friendly aggregate analytics only.",
     "Tool output may contain historical 2010s figures from Valpey 2020; directory entries are not independently verified."
   ]
 }

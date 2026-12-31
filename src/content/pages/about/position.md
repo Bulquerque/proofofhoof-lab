@@ -64,7 +64,7 @@ If we have misrepresented a source, a tradition, an initiative or a critic, we w
 
 ## Privacy, funding and independence
 
-- **No accounts, no tracking, no reader-side JavaScript required.** This is a static site. We do not collect personal data.
+- **No accounts, no cookies, no cross-site tracking, no reader-side JavaScript required to read content.** This is a static site. We use privacy-friendly aggregate analytics and do not build personal profiles.
 - **No tokens, wallets, NFTs or financial instruments.** Nothing here is a solicitation to buy anything. The platform has no financial relationship with any listed initiative and does not accept referral payments.
 - **PoHAI** is listed in the [directory](/initiatives/) under the same fields as every other entry, as a technology initiative. Its inclusion is not an endorsement, and no attestations, tokens or ratings from other Proof of Hoof projects are treated as evidence on this site.
 - **Read-only relationship to sibling projects.** The sibling POH projects (the registry POH3, charter POH2, chain POH1) are not modified by this platform. This site is its own public knowledge layer.

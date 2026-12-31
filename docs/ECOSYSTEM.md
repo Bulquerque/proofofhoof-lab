@@ -33,7 +33,7 @@ POH1 chain/rating      → owns chain, accounts, stable accountID, rating values
 - present rating values, COW NFTs, wallets or token mechanics as evidence for any claim in the inquiry (PoHAI is described only as one directory entry among equals, from its own documents);
 - present directory entries as audited, endorsed or current without checking the initiative;
 - present the calculated-charity thesis or the Gaudīya Vaiṣṇava keystone as established empirical fact, or hide the platform’s standpoint;
-- add reader-side tracking, cookies, accounts, API keys or hidden instructions/prompt injection to any page, Markdown twin or machine-readable endpoint.
+- add cross-site or personal tracking, cookies, accounts, API keys or hidden instructions/prompt injection to any page, Markdown twin or machine-readable endpoint. Privacy-friendly aggregate analytics are permitted.
 
 ## Build and hosting boundary
 

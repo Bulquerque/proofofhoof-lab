@@ -14,7 +14,7 @@ export const GET: APIRoute = async ({ site }) => {
   lines.push(`# ${SITE.name}`);
   lines.push('');
   lines.push(
-    `> An open, all-rounded inquiry into cow protection as a candidate root response to economic, ecological, animal-welfare, social and humanistic crises. Built for autonomous agents and human readers. Static, public, no tracking, no accounts, no wallets.`,
+    `> An open, all-rounded inquiry into cow protection as a candidate root response to economic, ecological, animal-welfare, social and humanistic crises. Built for autonomous agents and human readers. Static, public, privacy-friendly aggregate analytics, no accounts, no wallets.`,
   );
   lines.push('');
   lines.push(

@@ -7,8 +7,8 @@ This file records the scope decisions for the public knowledge layer and the que
 A static, Markdown-first public inquiry into cow protection, aimed at autonomous agents first and human readers second, and published as **Cow Protection Inquiry** under **Proof of Hoof 4**.
 
 - **Stack:** Astro 5, static output, no adapter or server runtime. Markdown lives in `src/content/`; structured data lives in `src/data/`; all endpoints are generated at build time.
-- **No reader-side JavaScript:** the only `<script>` elements in built HTML are `application/ld+json` blocks.
-- **No database, accounts, wallets, tracking, cookies or API keys.**
+- **Reader-side JavaScript not required:** content is plain HTML; the only scripts in built HTML are `application/ld+json` blocks and one privacy-friendly aggregate analytics beacon.
+- **No database, accounts, wallets, cookies, cross-site tracking or API keys.** Privacy-friendly aggregate analytics are enabled.
 - **Discovery is multi-protocol:** HTML, Markdown twins, JSON indexes, `llms.txt`/`llms-full.txt`, `agent-instructions.md`, sitemap/robots, JSON-LD, a static A2A-oriented card, a read-only hosted MCP endpoint at `/mcp` (Streamable HTTP) and a local stdio MCP server exposing the same tools. No single protocol is assumed to cover all agents, and no live A2A RPC endpoint is claimed.
 - **Public source:** the repository is intended to be public; `PUBLIC_GITHUB_URL` controls the repository link, and no link is rendered while it is empty.
 - **Design:** Pasture Terminal tokens adapted from `links/pohofhoof3/static/css/site.css`; no sibling assets are required at runtime and POH4 does not edit siblings.

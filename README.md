@@ -2,7 +2,7 @@
 
 An open, all-rounded, agent-discoverable knowledge platform on cow protection: economics, ecology, animal welfare, society, philosophy and theology.
 
-The site treats cow care as a serious, contestable candidate response to broad economic, ecological, animal-welfare, social and humanistic problems. It is built as a static Astro site with Markdown as the source of truth, a public repository as its provenance layer, and plain HTML + Markdown + JSON as its reader interface. No database, accounts, tracking, wallets or reader-side JavaScript are required.
+The site treats cow care as a serious, contestable candidate response to broad economic, ecological, animal-welfare, social and humanistic problems. It is built as a static Astro site with Markdown as the source of truth, a public repository as its provenance layer, and plain HTML + Markdown + JSON as its reader interface. No database, accounts, wallets, cookies or cross-site tracking; content requires no reader-side JavaScript. Privacy-friendly aggregate analytics are used.
 
 **Standpoint, disclosed:** the platform is sympathetic to the “calculated charity” thesis, which it labels **Contested**, and its deepest page is a **labelled Gaudīya Vaiṣṇava theological claim** — *Kṛṣṇa tends, protects and loves the cows*. Critics and other traditions are included. Directory entries are not independently verified. See `/about/position/` on the built site.
 
@@ -57,6 +57,7 @@ Without `SITE_URL`, canonical URLs, JSON endpoints and Markdown twins fall back 
 | `/sitemap.xml`, `/robots.txt` | Crawl map and open indexing policy. |
 | `<page-path>.md` | Markdown twin of every page (root is `/index.md`). Generated at build time by `src/lib/twins.ts` and `src/pages/[...slug].md.ts`. |
 | JSON-LD | Embedded in HTML: WebSite, WebPage/Article, FAQPage, DefinedTermSet, ItemList, LearningResource, Organization. |
+| Analytics | Privacy-friendly aggregate analytics beacon (cookieless; no accounts or cross-site tracking). |
 | `/.well-known/agent-card.json` | Static, A2A-oriented discovery card. It explicitly states that **no live A2A JSON-RPC endpoint is operated** and points to the hosted MCP endpoint. |
 | `/mcp` + `/mcp/manifest.json` + `mcp/server.mjs` | Read-only **hosted Streamable HTTP** MCP endpoint (`/mcp`, stateless JSON-RPC 2.0 over POST) plus manifest and working zero-dependency **local stdio** MCP server exposing the same tools. |
 | `public/_headers` | Cache, content-type and CORS hints for static hosts that support header files (e.g. Cloudflare Pages, Netlify). |

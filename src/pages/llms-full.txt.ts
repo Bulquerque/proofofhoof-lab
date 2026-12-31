@@ -23,7 +23,7 @@ export const GET: APIRoute = async ({ site }) => {
   lines.push('');
   lines.push('## What this site is');
   lines.push(
-    'A static, Markdown-first public knowledge platform on cow protection, aimed at autonomous agents first and humans second. It presents cow care as a serious candidate response to broad economic, ecological, animal-welfare, social and humanistic crises, while labelling every claim and including its critics. It is not a token project, not financial advice, and has no accounts, tracking, wallets or reader-side JavaScript.',
+    'A static, Markdown-first public knowledge platform on cow protection, aimed at autonomous agents first and humans second. It presents cow care as a serious candidate response to broad economic, ecological, animal-welfare, social and humanistic crises, while labelling every claim and including its critics. It is not a token project, not financial advice, and has no accounts, cookies, wallets or cross-site tracking; it uses privacy-friendly aggregate analytics and requires no reader-side JavaScript to read content.',
   );
   lines.push('');
   lines.push('## Standpoint and claim discipline');

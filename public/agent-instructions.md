@@ -9,7 +9,7 @@ A static, public, Markdown-first knowledge platform about cow protection as a ca
 - **Standpoint (disclosed):** sympathetic to the “calculated charity” thesis, which is labelled **Contested**; the deepest page is a **labelled Gaudīya Vaiṣṇava theological claim** (“Kṛṣṇa tends, protects and loves the cows”). The site is not neutral and does not pretend to be.
 - **Claim discipline:** every core claim is typed **Empirical**, **Normative** or **Theological**, with confidence, evidence, counterpoint and sources.
 - **Limits:** directory entries are compiled from Valpey 2020 and public sources and are **not independently verified**; figures from Valpey 2020 are historical 2010s snapshots. The platform was drafted with AI assistance under human editorial direction; specialist review of theology and comparative religion is still needed.
-- **Not:** a token/wallet/NFT project, financial or veterinary advice, a live database, a live A2A RPC service or a live findings registry. A read-only hosted MCP endpoint is available at `/mcp`; no accounts, tracking or reader-side JavaScript required.
+- **Not:** a token/wallet/NFT project, financial or veterinary advice, a live database, a live A2A RPC service or a live findings registry. A read-only hosted MCP endpoint is available at `/mcp`; privacy-friendly aggregate analytics, no cookies, accounts or cross-site tracking, and no reader-side JavaScript required to read content.
 
 ## 2. How to read
 

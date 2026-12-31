@@ -63,6 +63,7 @@ const current = (href: string) => {
     <link rel="alternate" type="text/markdown" href={twinUrl.href} title="Markdown twin" />
     <link rel="sitemap" type="application/xml" href={new URL('/sitemap.xml', site).href} />
     <meta name="theme-color" content="#f4efe3" />
+    <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "cde7e7d133bc4fe8a06fe867eb176c73"}'></script>
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
@@ -152,7 +153,7 @@ const current = (href: string) => {
         </div>
         <div class="footer-base">
           <span>© 2026 {SITE.parent} · Content {SITE.licenseContent} · Code {SITE.licenseCode}</span>
-          <span>No tracking · No accounts · No wallets · Updated {SITE.updated}</span>
+          <span>Privacy-friendly aggregate analytics · No accounts · No wallets · Updated {SITE.updated}</span>
         </div>
       </div>
     </footer>
