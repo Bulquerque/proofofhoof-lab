@@ -97,6 +97,17 @@ export const TOOLS = [
     },
   },
   {
+    name: 'get_claim',
+    description: 'Return one claim with its argument, related links and cited source records.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        id: { type: 'string', description: 'Claim ID such as C-009.' },
+      },
+      required: ['id'],
+    },
+  },
+  {
     name: 'list_initiatives',
     description: 'List initiatives directory entries, optionally filtered by kind or country. Entries are not independently verified.',
     inputSchema: {
@@ -287,6 +298,18 @@ export function createMcpCore({ loadJson, readText }) {
         if (args.type) claims = claims.filter((c) => c.type === args.type);
         if (args.confidence) claims = claims.filter((c) => c.confidence === args.confidence);
         return { content: text({ count: claims.length, note: data.note, claims }) };
+      }
+      case 'get_claim': {
+        const id = typeof args.id === 'string' ? args.id.trim().toUpperCase() : '';
+        if (!id) return { content: text('Claim id is required (e.g. C-009).'), isError: true };
+        const { claims, note } = await loadJson('claims.json');
+        const claim = claims.find((entry) => entry.id === id);
+        if (!claim) return { content: text(`Unknown claim id: ${id}`), isError: true };
+        const { sources } = await loadJson('sources.json');
+        const cited = claim.sources.map(
+          (key) => sources.find((source) => source.id === key) ?? { id: key, missing: true },
+        );
+        return { content: text({ note, claim, sources: cited }) };
       }
       case 'list_initiatives': {
         const data = await loadJson('initiatives.json');

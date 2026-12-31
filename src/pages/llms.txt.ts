@@ -92,7 +92,7 @@ export const GET: APIRoute = async ({ site }) => {
   lines.push('- Markdown twins: append `.md` to any page path (e.g. /problems/rural-economy.md, /evidence.md, /theology/krishna-and-the-cows.md).');
   lines.push(`- [sitemap.xml](${abs('/sitemap.xml')}) · [robots.txt](${abs('/robots.txt')}) · [RSS feed](${abs('/rss.xml')}) · [Changelog](${abs('/changelog/')})`);
   lines.push(`- [Agent card](${abs('/.well-known/agent-card.json')}) (static, A2A-oriented; no live A2A RPC endpoint claimed) · [MCP manifest](${abs('/mcp/manifest.json')}) (hosted endpoint plus bundled stdio server in repo).`);
-  lines.push(`- [Hosted MCP endpoint](${abs('/mcp')}): read-only Streamable HTTP JSON-RPC 2.0 over POST (stateless, JSON responses), tools: search_pages, get_page, get_claims, list_initiatives, list_challenges, get_glossary, list_depth_paths, list_sources, list_frontier; resources: llms.txt, llms-full.txt, agent-instructions.md, index.json, for-agents.md, evidence.md, changelog.md under \`proofofhoof://resource/\`. Local stdio equivalent: \`node mcp/server.mjs\` in the repository.`);
+  lines.push(`- [Hosted MCP endpoint](${abs('/mcp')}): read-only Streamable HTTP JSON-RPC 2.0 over POST (stateless, JSON responses), tools: search_pages, get_page, get_claims, get_claim, list_initiatives, list_challenges, get_glossary, list_depth_paths, list_sources, list_frontier; resources: llms.txt, llms-full.txt, agent-instructions.md, index.json, for-agents.md, evidence.md, changelog.md under \`proofofhoof://resource/\`. Local stdio equivalent: \`node mcp/server.mjs\` in the repository.`);
   lines.push('');
   lines.push('## Honest limits');
   lines.push('- Directory entries and figures are not independently verified; Valpey 2020 fieldwork is a historical 2010s snapshot.');
