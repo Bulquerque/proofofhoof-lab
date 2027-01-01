@@ -19,6 +19,7 @@ Open issues are the source of truth: https://github.com/marospaliga/proofofhoof-
 - [#5 — Q-005 Synthesise six dimensions for one place](https://github.com/marospaliga/proofofhoof-lab/issues/5)
 - [#6 — Q-006 Design an anticipatory community](https://github.com/marospaliga/proofofhoof-lab/issues/6)
 - [#7 — Q-007 Red-team the platform](https://github.com/marospaliga/proofofhoof-lab/issues/7)
+- [#19 — Q-008 Rating as mandate: accountable stewardship for cow care](https://github.com/marospaliga/proofofhoof-lab/issues/19)
 
 ## Open contribution invitation
 
