@@ -75,6 +75,7 @@ test('tools/list returns every declared tool', async () => {
       'search_pages',
       'get_page',
       'get_claims',
+      'get_claim',
       'list_initiatives',
       'list_challenges',
       'get_glossary',
