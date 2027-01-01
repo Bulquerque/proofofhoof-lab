@@ -57,6 +57,21 @@ npm test           # zero-dependency MCP tests; no network or build needed
 The MCP tests use Node's built-in test runner and the fixtures in `test/fixtures/`, so
 they also run offline with Node 22+.
 
+### Static link and accessibility smoke checks
+
+After a build, run `npm run check:links`. The command checks the built HTML
+and Markdown twins for internal link destinations and fragments, plus HTML
+`lang`, title, `h1` and image `alt` attributes. It reports file/line diagnostics
+and exits non-zero on failures. Run `node --test test/check-links.test.mjs`
+for isolated fixtures; no browser, network service or additional packages are
+needed to run the checker itself.
+
+Use the same `SITE_URL` for the build and checker if building for a custom
+origin. External destinations are not fetched. The hosted `/mcp` route is
+handled by a Pages function rather than a static file; built assets still have
+to exist. This is a smoke test for the site's generated markup and Markdown,
+not a complete HTML/Markdown parser or accessibility audit.
+
 For research findings, copy `research/findings/TEMPLATE.md` to `research/findings/FND-<challenge>-<slug>.md`. Supporting models, datasets or scripts go under `research/`.
 
 ## Ground rules
