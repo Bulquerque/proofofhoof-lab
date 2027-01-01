@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "test": "node --test",
     "traction": "node scripts/lab-traction.mjs"
   },
   "dependencies": {

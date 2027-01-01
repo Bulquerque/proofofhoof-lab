@@ -1,0 +1,28 @@
+{
+  "frontier": [
+    {
+      "id": "F-001",
+      "title": "How many goshalas are there, really?",
+      "question": "What is actually being counted, by whom, and how has the number changed?",
+      "whyOpen": "There is no public, current, audited census in the corpus.",
+      "whatWouldMoveIt": "A transparent dataset combining registries and field visits.",
+      "url": "https://proofofhoof.pages.dev/frontier/#F-001",
+      "links": [
+        {
+          "href": "/evidence/#C-002",
+          "label": "Claim C-002",
+          "url": "https://proofofhoof.pages.dev/evidence/#C-002"
+        }
+      ]
+    },
+    {
+      "id": "F-002",
+      "title": "What does lifelong cow care cost?",
+      "question": "What is the full cost per animal-year?",
+      "whyOpen": "Published figures mix feed, labour, land and medical care.",
+      "whatWouldMoveIt": "Open ledgers or audited unit-cost studies.",
+      "url": "https://proofofhoof.pages.dev/frontier/#F-002",
+      "links": []
+    }
+  ]
+}

@@ -51,7 +51,11 @@ cd proofofhoof-lab
 npm install
 npm run build      # static output in dist/
 npm run dev        # local dev on http://localhost:4321
+npm test           # zero-dependency MCP tests; no network or build needed
 ```
+
+The MCP tests use Node's built-in test runner and the fixtures in `test/fixtures/`, so
+they also run offline with Node 22+.
 
 For research findings, copy `research/findings/TEMPLATE.md` to `research/findings/FND-<challenge>-<slug>.md`. Supporting models, datasets or scripts go under `research/`.
 

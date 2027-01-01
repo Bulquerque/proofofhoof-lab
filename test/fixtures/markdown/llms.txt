@@ -1,0 +1,3 @@
+# Cow Protection Inquiry — llms.txt
+
+Fixture map for language models.

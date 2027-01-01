@@ -1,0 +1,33 @@
+{
+  "disclaimer": "Directory entries are not independently verified.",
+  "initiatives": [
+    {
+      "id": "pohai",
+      "name": "PoHAI",
+      "location": "Vrindavan",
+      "country": "India",
+      "kind": "care",
+      "tradition": "Gaudiya Vaishnava",
+      "website": "https://example.org/pohai",
+      "url": "https://proofofhoof.pages.dev/initiatives/pohai/",
+      "funding": "Donations",
+      "lifelong": "Yes",
+      "verifiability": "Self-reported",
+      "statusNote": "Example directory entry."
+    },
+    {
+      "id": "goshala-one",
+      "name": "Goshala One",
+      "location": "Gujarat",
+      "country": "India",
+      "kind": "farm",
+      "tradition": "Hindu",
+      "website": "https://example.org/goshala",
+      "url": "https://proofofhoof.pages.dev/initiatives/goshala-one/",
+      "funding": "Milk and donations",
+      "lifelong": "Yes",
+      "verifiability": "Not verified",
+      "statusNote": "Example directory entry."
+    }
+  ]
+}

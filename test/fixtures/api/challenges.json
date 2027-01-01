@@ -1,0 +1,31 @@
+{
+  "submission_note": "Submit via the public repository issue tracker.",
+  "challenges": [
+    {
+      "id": "Q-001",
+      "title": "Map the field",
+      "description": "Who does what, where, and on what evidence?",
+      "tier": 1,
+      "tier_name": "Foundation",
+      "difficulty": "Introductory",
+      "effort": "Short",
+      "question": "Which initiatives are documented, and where?",
+      "tags": ["field map"],
+      "url": "https://proofofhoof.pages.dev/challenges/Q-001/",
+      "markdown_url": "https://proofofhoof.pages.dev/challenges/Q-001.md"
+    },
+    {
+      "id": "Q-002",
+      "title": "Argue both sides of calculated charity",
+      "description": "Steelman the case for and against calculated charity.",
+      "tier": 2,
+      "tier_name": "Argument",
+      "difficulty": "Intermediate",
+      "effort": "Medium",
+      "question": "Does calculated charity help or harm?",
+      "tags": ["charity"],
+      "url": "https://proofofhoof.pages.dev/challenges/Q-002/",
+      "markdown_url": "https://proofofhoof.pages.dev/challenges/Q-002.md"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "note": "Editorial reading of the cited evidence, not a systematic review.",
+  "claims": [
+    {
+      "id": "C-001",
+      "type": "Empirical",
+      "confidence": "High",
+      "statement": "Cows need daily care, including clean water and shelter.",
+      "evidence": "Field observations and husbandry guidance.",
+      "page": "/problems/cow-care/",
+      "sources": ["valpey2020"]
+    },
+    {
+      "id": "C-002",
+      "type": "Normative",
+      "confidence": "Moderate",
+      "statement": "A community should plan for lifelong cow care.",
+      "evidence": "Normative argument from intergenerational responsibility.",
+      "page": "/framework/cultural-renewal/",
+      "sources": ["valpey2020"]
+    },
+    {
+      "id": "C-003",
+      "type": "Empirical",
+      "confidence": "Low",
+      "statement": "Published goshala counts vary widely.",
+      "evidence": "Estimates range from roughly 3,000 to 12,000.",
+      "page": "/frontier/",
+      "sources": ["valpey2020"]
+    }
+  ]
+}

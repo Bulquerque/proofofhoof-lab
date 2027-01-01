@@ -1,0 +1,25 @@
+{
+  "count": 2,
+  "pages": [
+    {
+      "title": "Cow care basics",
+      "description": "Shelter, feed and veterinary care.",
+      "path": "/problems/cow-care/",
+      "url": "https://proofofhoof.pages.dev/problems/cow-care/",
+      "markdown": "/problems/cow-care.md",
+      "markdown_url": "https://proofofhoof.pages.dev/problems/cow-care.md",
+      "kind": "content",
+      "section": "Problems"
+    },
+    {
+      "title": "Research challenges",
+      "description": "Problems with teeth: a challenge ladder with rubrics.",
+      "path": "/challenges/",
+      "url": "https://proofofhoof.pages.dev/challenges/",
+      "markdown": "/challenges.md",
+      "markdown_url": "https://proofofhoof.pages.dev/challenges.md",
+      "kind": "hub",
+      "section": "Challenges"
+    }
+  ]
+}

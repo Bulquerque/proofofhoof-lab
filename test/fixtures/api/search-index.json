@@ -1,0 +1,47 @@
+{
+  "count": 3,
+  "entries": [
+    {
+      "id": "page:cow-care",
+      "type": "page",
+      "kind": "content",
+      "title": "Cow care basics",
+      "description": "Shelter, feed and veterinary care.",
+      "text": "Cow care means shelter, feed, clean water and veterinary attention. Ahimsa and go-seva shape the inquiry.",
+      "path": "/problems/cow-care/",
+      "url": "https://proofofhoof.pages.dev/problems/cow-care/",
+      "markdown": "/problems/cow-care.md",
+      "markdown_url": "https://proofofhoof.pages.dev/problems/cow-care.md",
+      "section": "Problems",
+      "tags": ["cow care", "ahimsa"]
+    },
+    {
+      "id": "claim:C-001",
+      "type": "claim",
+      "kind": "claim",
+      "title": "C-001 — Cows need daily care",
+      "description": "Empirical claim · confidence: High",
+      "text": "Cows need daily care, including clean water and shelter. Evidence from field observations.",
+      "path": "/evidence/#C-001",
+      "url": "https://proofofhoof.pages.dev/evidence/#C-001",
+      "markdown": "/evidence.md",
+      "markdown_url": "https://proofofhoof.pages.dev/evidence.md",
+      "section": "Evidence",
+      "claim_type": "Empirical",
+      "confidence": "High"
+    },
+    {
+      "id": "source:valpey2020",
+      "type": "source",
+      "kind": "source",
+      "title": "Kenneth R. Valpey (2020) — Cow Care in Hindu Animal Ethics",
+      "description": "Valpey, Kenneth R. Cow Care in Hindu Animal Ethics. Palgrave Macmillan, 2020.",
+      "text": "Cow Care in Hindu Animal Ethics surveys cow care and goshalas.",
+      "path": "/sources/#valpey2020",
+      "url": "https://proofofhoof.pages.dev/sources/#valpey2020",
+      "markdown": "/sources.md",
+      "markdown_url": "https://proofofhoof.pages.dev/sources.md",
+      "section": "Sources"
+    }
+  ]
+}
