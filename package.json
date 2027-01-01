@@ -11,6 +11,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --test",
+    "validate:findings": "node scripts/validate-findings.mjs",
     "check:links": "node scripts/check-links.mjs",
     "traction": "node scripts/lab-traction.mjs"
   },

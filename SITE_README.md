@@ -51,7 +51,8 @@ cd proofofhoof-lab
 npm install
 npm run build      # static output in dist/
 npm run dev        # local dev on http://localhost:4321
-npm test           # zero-dependency MCP tests; no network or build needed
+npm test                    # zero-dependency MCP tests; no network or build needed
+npm run validate:findings   # check research findings against the JSON Schema
 ```
 
 The MCP tests use Node's built-in test runner and the fixtures in `test/fixtures/`, so
