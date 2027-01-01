@@ -49,6 +49,17 @@
       }
     },
     {
+      "name": "get_claim",
+      "description": "Return one claim with its argument, related links and cited source records.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "description": "Claim ID such as C-009." }
+        },
+        "required": ["id"]
+      }
+    },
+    {
       "name": "list_initiatives",
       "description": "List directory entries, optionally filtered by kind or country.",
       "inputSchema": {
